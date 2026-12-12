@@ -100,7 +100,10 @@ V Windows najprej zaženi `./gradi.sh` (namestitev vgradi paket, ki ga ta zgradi
   [docs/LICENCA.md](docs/LICENCA.md). Pravno obvestilo in blagovne znamke: [PRAVNO.md](PRAVNO.md).
 - Prispevki: [CONTRIBUTING.md](CONTRIBUTING.md). Podpisovanje: [SIGNING.md](SIGNING.md).
 
+## Code signing policy (podpisovanje kode)
+
 Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+Vloge, kaj se podpiše in zasebnost: [SIGNING.md](SIGNING.md).
 
 Razvoj: [docs/RAZVOJNA-NAVODILA.md](docs/RAZVOJNA-NAVODILA.md).
 

@@ -64,7 +64,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          body: "3D CAD Preview – preview pane and thumbnails for CAD files in Windows File Explorer. Run 3D-CAD-Preview-*-setup.exe (no administrator rights). The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached. / Predogled in sličice CAD datotek v Raziskovalcu. Zaženi 3D-CAD-Preview-*-setup.exe (brez skrbniških pravic). Izvorna koda knjižnic LGPL je priložena."
+          body: "3D CAD Preview – preview pane and thumbnails for CAD files in Windows File Explorer. Run 3D-CAD-Preview-*-setup.exe (no administrator rights). The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached. / Predogled in sličice CAD datotek v Raziskovalcu. Zaženi 3D-CAD-Preview-*-setup.exe (brez skrbniških pravic). Izvorna koda knjižnic LGPL je priložena. Code signing policy: https://github.com/luxtyum/3d-cad-preview/blob/main/SIGNING.md"
           files: |
             izdaja/*.exe
             occt-import-js-41e47089-z-OCCT-izvorna-koda.tar.gz

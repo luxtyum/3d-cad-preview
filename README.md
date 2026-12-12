@@ -101,7 +101,10 @@ On Windows run `./gradi.sh` first (the installer embeds the package it builds).
   [docs/LICENCA.md](docs/LICENCA.md). Legal notice and trademarks: [PRAVNO.md](PRAVNO.md).
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Code signing: [SIGNING.md](SIGNING.md).
 
+## Code signing policy
+
 Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+Team roles, what is signed and the privacy policy: [SIGNING.md](SIGNING.md).
 
 Developer documentation (build notes, code comments) is in Slovenian.
 
