@@ -384,16 +384,28 @@ func (c *Cut) text(k float64) string {
 		t = append(t, count(c.Parts, "kos", "kosa", "kosi", "kosov"))
 	}
 	if len(c.Holes) > 0 {
-		var h []string
+		// Luknje z enakim izpisanim premerom so ena skupina (krogi iz mnogokotnikov se
+		// razlikujejo v zadnjih decimalkah).
+		var d []string
+		var n []int
 		all := 0
-		for i, x := range c.Holes {
+		for _, x := range c.Holes {
 			all += x.n
+			o := ln(math.Round(x.d*k*100) / 100)
+			if i := len(d) - 1; i >= 0 && d[i] == o {
+				n[i] += x.n
+				continue
+			}
+			d, n = append(d, o), append(n, x.n)
+		}
+		var h []string
+		for i := range d {
 			if i < 5 {
-				h = append(h, fmt.Sprintf("%d× Ø%s", x.n, ln(math.Round(x.d*k*100)/100)))
+				h = append(h, fmt.Sprintf("%d× Ø%s", n[i], d[i]))
 			}
 		}
 		s := T("luknje {1}", strings.Join(h, ", "))
-		if len(c.Holes) > 5 {
+		if len(d) > 5 {
 			s += " " + T("… (skupaj {1})", fmt.Sprint(all))
 		}
 		t = append(t, s)

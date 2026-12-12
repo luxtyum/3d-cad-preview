@@ -257,3 +257,11 @@ func TestEnotaGumb(t *testing.T) {
 		t.Fatal(a, "|", b)
 	}
 }
+
+// Krogi iz mnogokotnikov imajo malo različne premere; izpis jih združi v eno skupino.
+func TestLuknjeEnakegaPremera(t *testing.T) {
+	c := &Cut{Is: true, Loops: 9, Parts: 1, Holes: []hole{{14, 4}, {14.0000003, 4}, {70, 1}}}
+	if s := c.text(1); !strings.Contains(s, "8× Ø14") || strings.Contains(s, "4× Ø14") {
+		t.Fatalf("luknje niso združene: %q", s)
+	}
+}

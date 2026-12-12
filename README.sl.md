@@ -1,21 +1,100 @@
+<div align="center">
+
+<img src="docs/slike/ikona.png" width="120" alt="3D CAD Preview">
+
 # 3D CAD Preview
 
-Predogled in sličice CAD datotek v Raziskovalcu (Windows) z merami, najmanjšim surovcem in
-podatki za razrez – brezplačno in odprtokodno (licenca MIT). Vmesnik je v 34 jezikih.
+**Poglej v CAD datoteke kar v Raziskovalcu –<br>3D modeli in risbe z merami, najmanjšim surovcem in podatki za razrez.**
 
-*[English](README.md)*
+<a href="https://github.com/luxtyum/3d-cad-preview/releases/latest"><img src="https://img.shields.io/github/v/release/luxtyum/3d-cad-preview?label=prenos&color=C9A24D&style=for-the-badge" alt="Prenos"></a>
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0D1726?style=for-the-badge&logo=windows" alt="Windows 10 in 11">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/luxtyum/3d-cad-preview?label=licenca&color=29C6E6&style=for-the-badge" alt="Licenca MIT"></a>
+<br>
+<img src="https://img.shields.io/badge/jeziki-34-0D1726" alt="34 jezikov">
+<img src="https://img.shields.io/badge/omre%C5%BEje-brez-0D1726" alt="Brez omrežja">
+<img src="https://img.shields.io/badge/skrbni%C5%A1ke%20pravice-niso%20potrebne-0D1726" alt="Brez skrbniških pravic">
+<a href="https://github.com/luxtyum/3d-cad-preview/releases"><img src="https://img.shields.io/github/downloads/luxtyum/3d-cad-preview/total?label=prenosi&color=0D1726" alt="Prenosi"></a>
 
-Projekt je razvil LUXTYUM (luxtyum.si) kot odprtokodno pobudo za širšo javnost.
+<br>
+
+<img src="docs/slike/sl/znak.png" width="760" alt="3D CAD Preview prikaže 3D model z najmanjšim surovcem">
+
+*[English](README.md)* · [Navodila](docs/NAVODILA.md) · [Prenos](https://github.com/luxtyum/3d-cad-preview/releases/latest)
+
+</div>
+
+---
+
+Izberi CAD datoteko v Raziskovalcu in **podokno Predogled** jo pokaže – zavrti jo, izmeri,
+poglej, kakšen surovec potrebuješ zanjo. CAD programa ni treba imeti nameščenega. Sličice
+pokažejo model v vseh pogledih map. Brezplačno in odprtokodno, izdelal
+[LUXTYUM](https://luxtyum.si) za vse.
+
+## Vsebina
+
+- [Zmožnosti](#zmožnosti)
+- [Galerija](#galerija)
+- [Prenos in namestitev](#prenos-in-namestitev)
+- [Vrste datotek](#vrste-datotek)
+- [Uporaba](#uporaba)
+- [Hitrost](#hitrost)
+- [Zasebnost](#zasebnost)
+- [Gradnja in preizkusi](#gradnja-in-preizkusi)
+- [Licence in viri](#licence-in-viri)
+- [Code signing policy (podpisovanje kode)](#code-signing-policy-podpisovanje-kode)
+- [Podpora](#podpora)
+
+## Zmožnosti
+
+- Predogled in sličice v Raziskovalcu za **STEP, IGES, ACIS, Parasolid, SolidWorks,
+  CATIA V5, Pro/ENGINEER, STL, 3MF, AMF, OBJ, DXF in DWG**.
+- **Najmanjši surovec** za vsak 3D model: kvader ali valj, po oseh ali poševno, z
+  nastavljivim dodatkom. Klik na ravno ploskev postavi surovec na to ploskev.
+- **Risbe (DXF, DWG):** klik na črto jo izmeri, izbor kontur, dolžina reza, luknje,
+  površina in masa jekla; **nesklenjene konture so označene** z rdečimi krogi.
+- Barve iz datotek 3MF, AMF, OBJ in STL; temna in svetla tema; milimetri ali palci.
+- **34 jezikov**, namestitev brez skrbniških pravic, po omrežju ne pošilja **ničesar**.
+- Lastni bralniki za DWG, ACIS, Parasolid, SolidWorks, CATIA in Pro/ENGINEER – brez plačljivih
+  knjižnic; STEP in IGES prek Open CASCADE.
+
+## Galerija
+
+<table>
+<tr>
+<td width="50%"><img src="docs/slike/sl/step.png" alt="Model STEP s surovcem"><br><sub><b>STEP</b> – javni preizkusni model NIST, kvader z dodatkom</sub></td>
+<td width="50%"><img src="docs/slike/sl/zobnik.png" alt="Zobnik 3MF"><br><sub><b>3MF</b> – zobnik z najmanjšim valjem</sub></td>
+</tr>
+<tr>
+<td><img src="docs/slike/sl/prirobnica.png" alt="Prirobnica DXF z zapolnjenimi konturami"><br><sub><b>DXF</b> – prirobnica: zapolnjene konture, luknje, dolžina reza, masa jekla</sub></td>
+<td><img src="docs/slike/sl/odprta.png" alt="Risba DXF z nesklenjenimi konturami"><br><sub><b>DXF</b> – nesklenjene konture rdeče, izmerjena črta</sub></td>
+</tr>
+</table>
+
+**Sličice** v vseh pogledih Raziskovalca:
+
+<p>
+<img src="docs/slike/slicica-znak-luxtyum.png" width="128" alt="sličica">
+<img src="docs/slike/slicica-step.png" width="128" alt="sličica">
+<img src="docs/slike/slicica-zobnik.png" width="128" alt="sličica">
+<img src="docs/slike/slicica-nosilec.png" width="128" alt="sličica">
+<img src="docs/slike/slicica-prirobnica.png" width="128" alt="sličica">
+<img src="docs/slike/slicica-ploscica.png" width="128" alt="sličica">
+</p>
+
+Vse slike izriše program sam iz naših modelov ([`docs/slike`](docs/slike), skript
+`izdelaj.sh`) in enega javnega preizkusnega modela NIST (javna last).
 
 ## Prenos in namestitev
 
-Namestitveni program `3D-CAD-Preview-<različica>-setup.exe` prenesi z
-[Izdaje (Releases)](https://github.com/luxtyum/3d-cad-preview/releases) in ga zaženi.
+1. Prenesi **`3D-CAD-Preview-<različica>-setup.exe`** z
+   [Izdaje (Releases)](https://github.com/luxtyum/3d-cad-preview/releases/latest).
+2. Zaženi ga in izberi jezik, vrste datotek in največjo velikost datoteke (program izmeri
+   računalnik in predlaga velikost, ki se odpre v približno 10 s).
+3. V Raziskovalcu vklopi podokno Predogled (**Pogled → Podokno za predogled** ali `Alt+P`)
+   in izberi CAD datoteko.
 
 - Skrbniške pravice niso potrebne; program se namesti samo za trenutnega uporabnika.
-- Ob namestitvi izbereš jezik, vrste datotek in največjo velikost datoteke (program
-  izmeri računalnik in predlaga velikost, ki se odpre v približno 10 s).
-- Odstraniš ga v Nastavitvah → Aplikacije.
+- Odstraniš ga v **Nastavitvah → Aplikacije**; prejšnji predogledi se vrnejo.
 - Dokler namestitveni program ni podpisan, Windows ob zagonu pokaže opozorilo SmartScreen
   (»Več informacij« → »Vseeno zaženi«).
 - Program se je prej imenoval »CAD predogled«; nova namestitev staro samodejno odstrani.
@@ -33,16 +112,31 @@ Namestitveni program `3D-CAD-Preview-<različica>-setup.exe` prenesi z
 | 3D tisk, mreže | .stl .3mf .amf .obj | 3D z barvami |
 | Risbe | .dxf .dwg | 2D z merjenjem, izborom kontur in podatki za razrez |
 
-Pri vseh 3D modelih se izpiše najmanjši surovec (kvader ali valj, po oseh ali poševno)
-z nastavljivim dodatkom. S klikom na ravno ploskev modela surovec leži na njej. Pri risbah
-lahko nesklenjene konture skriješ z gumbom »Nesklenjene«, sklenjene pa zapolniš z
-»Zapolni konture«. Datoteko, večjo od nastavljene meje, odpreš v podoknu z gumbom
-»Vseeno odpri«. Enote: milimetri ali palci.
+## Uporaba
+
+**[Navodila](docs/NAVODILA.md)** pokažejo vsak korak s slikami. Na kratko:
+
+| | 3D modeli | Risbe (DXF, DWG) |
+|---|---|---|
+| Vlečenje | vrtenje | premik |
+| Klik | surovec na ravni ploskvi | mera črte, loka ali kroga |
+| Ctrl+klik / Ctrl+vlečenje | – | izbor kontur, surovec za izbor |
+| Desni gumb | premik | premik |
+| Kolešček | povečava | povečava |
+| Dvoklik | začetni pogled | prilagodi risbo |
+
+<p align="center">
+<img src="docs/slike/sl/ploskev.png" width="45%" alt="Surovec na kliknjeni ploskvi">
+<img src="docs/slike/sl/izbor.png" width="45%" alt="Izbrane konture s surovcem">
+</p>
 
 ## Hitrost
 
 Približni časi prvega odprtja (podokno Predogled) na procesorju AMD Ryzen 5 5600X
 (6 jeder, 2020). Na starejših ali prenosnih procesorjih računaj 1,5- do 3-krat več.
+
+<details>
+<summary>Pokaži tabelo</summary>
 
 | Vrsta | Velikost datoteke | Čas |
 |---|---|---|
@@ -64,20 +158,20 @@ Približni časi prvega odprtja (podokno Predogled) na procesorju AMD Ryzen 5 56
 \* Hitro jedro program uporabi, če je na računalniku nameščen A3D STEP Preview; sicer
 model prebere OCCT v WebAssembly (približno 7 s na MB).
 
-Sličice imajo omejitev 45 s. Datoteke, večje od nastavljene največje velikosti
-(privzeto 20 MB), program ne odpira.
+</details>
+
+Sličice imajo omejitev 45 s. Datotek, večjih od nastavljene največje velikosti
+(privzeto 20 MB), program ne odpre samodejno; podokno ponudi »Vseeno odpri«.
 
 ## Zasebnost
 
 Program ne pošilja ničesar po omrežju. Nastavitve so shranjene samo v registru
 trenutnega uporabnika.
 
-## Gradnja
+## Gradnja in preizkusi
 
 Glej [GRADNJA.md](GRADNJA.md). Na kratko: `./gradi.sh` (Go 1.25, clang, lld, llvm-windres);
 gradnja je ponovljiva bit za bitom.
-
-## Preizkusi
 
 ```
 go test ./...
@@ -85,6 +179,7 @@ vzorci/prenesi.sh && go test -run TestCATIAVzorci -v .   # 20 javnih modelov CAT
 ```
 
 V Windows najprej zaženi `./gradi.sh` (namestitev vgradi paket, ki ga ta zgradi).
+Razvoj: [docs/RAZVOJNA-NAVODILA.md](docs/RAZVOJNA-NAVODILA.md).
 
 ## Licence in viri
 
@@ -98,18 +193,20 @@ V Windows najprej zaženi `./gradi.sh` (namestitev vgradi paket, ki ga ta zgradi
   [cadmpeg](https://github.com/cadmpeg/cadmpeg) (CC-BY-4.0).
 - Vse knjižnice in licence: mapa `licence/` (`TRETJE-OSEBE.txt`), GRADNJA.md in
   [docs/LICENCA.md](docs/LICENCA.md). Pravno obvestilo in blagovne znamke: [PRAVNO.md](PRAVNO.md).
-- Prispevki: [CONTRIBUTING.md](CONTRIBUTING.md). Podpisovanje: [SIGNING.md](SIGNING.md).
+- Prispevki: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Code signing policy (podpisovanje kode)
 
 Free code signing provided by SignPath.io, certificate by SignPath Foundation.
 Vloge, kaj se podpiše in zasebnost: [SIGNING.md](SIGNING.md).
 
-Razvoj: [docs/RAZVOJNA-NAVODILA.md](docs/RAZVOJNA-NAVODILA.md).
-
 ## Podpora
 
 Če ti je projekt koristen, lahko njegov razvoj podpreš s kavo. Vsi prispevki so povsem
 prostovoljni in se porabijo za razvoj in stroške projekta.
 
-[☕ Buy Me a Coffee](https://buymeacoffee.com/luxtyum)
+<a href="https://buymeacoffee.com/luxtyum"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-podpora-C9A24D?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Buy Me a Coffee"></a>
+
+---
+
+<div align="center"><sub>Izdelal <a href="https://luxtyum.si">LUXTYUM</a> · odprta koda za vse</sub></div>

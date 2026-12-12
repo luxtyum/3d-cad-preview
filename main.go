@@ -10,6 +10,7 @@ package main
 //   <program> - - <velikost>     sličica TGA na standardni izhod
 // Ročno:
 //   <program> --slika <datoteka> <izhod.png> [širina višina]
+//            CADP_DEJANJA="k x y; c x y; v x0 y0 x1 y1; g n x y" ponovi klike (slike za navodila)
 //   <program> --pripravi         vnaprej prevede vgrajeni jedri (naredi namestitev)
 
 import (
@@ -20,6 +21,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 )
 
 const version = "1.5.1"
@@ -139,6 +141,10 @@ func runPicture(a []string) int {
 		err = savePNG(a[1], thumbnail(m, 256))
 	} else {
 		v.SetModel(m, err)
+		if d := os.Getenv("CADP_DEJANJA"); d != "" {
+			v.Render(false) // razporedi gumbe
+			dejanja(v, d)
+		}
 		if err2 := savePNG(a[1], v.Render(false)); err2 != nil {
 			err = err2
 		}
@@ -148,4 +154,37 @@ func runPicture(a []string) int {
 		return 3
 	}
 	return 0
+}
+
+// Zaporedje dejanj miške za slike v navodilih (docs/NAVODILA.md):
+// k x y – klik, c x y – Ctrl+klik, v x0 y0 x1 y1 – vlečenje (z Ctrl, če se začne s C),
+// g n x y – n zarez kolesca. Dejanja loči podpičje.
+func dejanja(v *View, s string) {
+	for _, d := range strings.Split(s, ";") {
+		f := strings.Fields(d)
+		if len(f) == 0 {
+			continue
+		}
+		n := make([]int, len(f)-1)
+		for i := range n {
+			n[i], _ = strconv.Atoi(f[i+1])
+		}
+		switch {
+		case (f[0] == "k" || f[0] == "c") && len(n) == 2:
+			v.Ctrl = f[0] == "c"
+			v.Down(1, n[0], n[1])
+			v.Up()
+		case (f[0] == "v" || f[0] == "C") && len(n) == 4:
+			v.Ctrl = f[0] == "C"
+			v.Down(1, n[0], n[1])
+			for i := 1; i <= 8; i++ {
+				v.Move(n[0]+(n[2]-n[0])*i/8, n[1]+(n[3]-n[1])*i/8)
+			}
+			v.Up()
+		case f[0] == "g" && len(n) == 3:
+			v.Wheel(float64(n[0]), n[1], n[2])
+		}
+		v.Ctrl = false
+		v.Render(false)
+	}
 }

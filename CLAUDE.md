@@ -57,7 +57,8 @@ assets/              occt.wasm, xt_schema.inc, pisava
 third_party/         wazero (s popravkom wazero-izjeme.patch), golang.org/x/sys
 licence/             licence knjižnic, PRAVNO-OBVESTILO.txt, NOTICE.txt
 vzorci/              catia.txt (20 javnih modelov za preizkus), prenesi.sh
-docs/                RAZVOJNA-NAVODILA.md, LICENCA.md
+docs/                RAZVOJNA-NAVODILA.md, LICENCA.md, GUIDE.md + NAVODILA.md (slikovna navodila),
+                     slike/ (slike za README in navodila: izdelaj.sh, lastni modeli v slike/modeli)
 .github/             izdaja.yml (gradnja + podpis SignPath), FUNDING.yml
 ```
 
@@ -86,7 +87,9 @@ go build -o /tmp/cad . && /tmp/cad --slika model.step /tmp/a.png 1000 560
 ```
 
 Spremenljivke za preizkuse: `CADP_JEZIK=de` (jezik), `CADP_ENOTA=in` (palci),
-`CADP_CACHE=/pot` (predpomnilnik jeder). Podrobnosti gradnje knjižnic: `GRADNJA.md`.
+`CADP_CACHE=/pot` (predpomnilnik jeder), `CADP_DEJANJA="k x y; c x y; v x0 y0 x1 y1; g n x y"`
+(`--slika` ponovi klike: slike za navodila). Slike v `docs/slike` po spremembi prikaza
+izdelaj znova: `docs/slike/izdelaj.sh /tmp/cad`. Podrobnosti gradnje knjižnic: `GRADNJA.md`.
 
 ## 5. Pravila za spremembe
 
