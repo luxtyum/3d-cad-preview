@@ -1,0 +1,13 @@
+Bralnik CATIA (catia.go) je napisan po javni specifikaciji formata iz projekta cadmpeg:
+docs/formats/catia.md in docs/layouts/catia.md v repozitoriju https://github.com/cadmpeg/cadmpeg
+
+Avtorji: projekt cadmpeg (avtorji repozitorija cadmpeg/cadmpeg na GitHubu).
+Licenca specifikacije: Creative Commons Attribution 4.0 International (CC-BY-4.0),
+https://creativecommons.org/licenses/by/4.0/legalcode (v repozitoriju: LICENSE-docs).
+
+Spremembe: specifikacija ni kopirana ne prevedena; uporabljena je kot vir za lastno
+implementacijo bralnika. Koda projekta cadmpeg (Apache-2.0) ni uporabljena.
+
+The CATIA reader (catia.go) was written from the cadmpeg format specification
+(https://github.com/cadmpeg/cadmpeg, docs/formats/catia.md), licensed under CC-BY-4.0.
+The specification was not copied; it was used as a reference for our own implementation.

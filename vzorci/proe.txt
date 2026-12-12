@@ -1,0 +1,14 @@
+# Javni modeli Pro/ENGINEER (NIST Engineering Design Model Repository, javna last ZDA;
+# demonstracijski modeli PTC iz let 1995–2001). Datoteke niso v paketu; prenese jih prenesi.sh.
+# repozitorij|zapis (commit)|pot|trikotniki (0 = brez 3D, a brez zrušitve)|mere v mm
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V18/des_ex/assembly/tol-boxes/tol_box1.prt.1|49152|50.8|50.8|50.8
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V18/des_ex/mold/bently-mold/fr_pin.prt.2|29196|19.1|54.4|19.0
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V18/des_ex/mold/bently-mold/hole1.prt.2|29130|7.6|7.6|25.4
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V18/des_ex/mold/bracket-mold/bracket_moldbase.prt.1|49152|152.4|101.6|101.6
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V20/NC_Training_Rel20/DEMO/part_square_4in.prt.1|49152|101.6|101.6|1.5
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V20/NC_Training_Rel20/DEMO/punch_2000_rnd.prt.1|29236|50.8|127.0|50.8
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V20/prod_appl/assoc_demo/mold/prt0002.prt.1|49152|188.5|302.1|180.0
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V20/web_demos/models/shtmtl_auto/part_triang_sqcrn.prt.1|52540|38.1|38.1|5.1
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V20/web_demos/models/zlevel/bolt.prt.1|107616|12.9|12.9|88.9
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/V20/web_demos/models/corner_break/ebox_wrk.prt.1|0|0|0|0
+usnistgov/engineering-design-models|dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a|models/PTC/Legos/gear_8.prt.3|0|0|0|0

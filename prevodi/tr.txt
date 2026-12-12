@@ -1,0 +1,135 @@
+Kesim {1} mm
+Kesim {1} m
+delikler {1}
+… (toplam {1})
+alan {1}
+çelik mm kalınlık başına {1} kg
+Dikkat: {1} (kırmızı daireler)
+konturlar
+parçalar
+yardımcı çizgiler
+açık konturlar
+çift çizgiler
+dosya okunamıyor
+Eksik: {2} yüzeyden {1} tanesi eksik
+Daire  Ø{1}
+Yarıçap {1}
+Çevre {1}
+Yay  R{1}
+Çap Ø{1}
+Yay uzunluğu {1}
+açı {1}
+Çizgi  {1}
+Eğri  {1}
+Nokta
+Merkez
+Konum
+Kontur kapalı değil, uzunluk {1}
+Kontur: çevre {1}
+Katman {1}
+Yuvarlatmalar yaklaşık gösteriliyor: {1}
+dosyada 3B gövde yok
+bu programın 3B biçimi herkese açık değil
+{1}  ·  dosyada saklanan resim ({2})
+inç
+fit
+Yükleniyor …
+Önizleme yapılamıyor: {1}
+Yükleniyor … {1} sn
+Sürükle: döndür  ·  Sağ tuş: kaydır  ·  Tekerlek: yakınlaştır  ·  Çift tık: sıfırla
+Çizgiye tıkla: ölçüler  ·  Ctrl+tık veya Ctrl+çerçeve: kontur seçimi  ·  Sürükle: kaydır  ·  Tekerlek: yakınlaştır  ·  Çift tık: sığdır
+Sürükle: kaydır  ·  Tekerlek: yakınlaştır  ·  Çift tık: sığdır
+İzometrik
+Ön
+Üst
+Sağ
+Kenarlar
+Sığdır
+Koyu
+Açık
+Çoklu seçim
+Seçimi temizle
+Ham malzeme
+Prizma
+Levha
+Silindir
+Daire
+Eksenlere göre
+En küçük
+Pay {1} mm
+Eksen {1} mm
+Eksen {1}
+paysız
+kenar başına {1} mm pay
+levha {1} × {2} mm
+daire Ø{1} mm
+birim yazılmamış, mm olarak hesaplanıyor
+prizma {1} × {2} × {3} mm
+silindir Ø{1} × {2} mm
+en küçük, eksenlere eğik
+eksenlerle hizalı
+Ham malzeme: {1}
+Seçim için ham malzeme ({1}):
+Seçim için ham malzeme:
+STL'nin birimi yok, mm olarak hesaplanıyor
+veya {1}
+Merkezler arası
+Paraleller arası
+Merkezden çizgiye
+En kısa mesafe
+DWG dosyası okunamıyor
+geçerli bir DXF dosyası değil
+çizimde gösterilebilir öğe yok
+dosya bozuk veya alışılmadık
+dosya boş
+dosyada saklanan resim yok ve 3B biçimi herkese açık değil
+dosya biçimi desteklenmiyor
+dosyada yüzey yok
+bozuk ağ
+Pro/ENGINEER dosyasında yüzey yok
+geçerli bir SAT dosyası değil
+ACIS dosyası boş
+ACIS dosyasında desteklenen yüzey yok
+SolidWorks dosyası değil
+dosyada saklanan gövde yok
+Parasolid dosyası değil
+Dosya ayarlanan sınırdan büyük (MB):
+Dosya okunamıyor.
+3D CAD Preview: program başlatılamıyor.
+Önizleme durdu (kod
+3D CAD Preview kurulumu
+Geri
+İptal
+Dil
+Programın ve kurulumun dilini seçin.
+İleri
+Dosya Gezgini hangi dosyaları göstersin?
+Seçilen dosya türleri için Dosya Gezgini'nde önizleme bölmesi ve küçük resimler. Yönetici hakları gerekmez.
+Tümünü seç
+Tümünü temizle
+Kur
+Kuruluyor …
+Kurulum tamamlandı.
+Değişikliklerin görünmesi için Dosya Gezgini yeniden başlatılmalı.
+Dosya Gezgini'ni yeniden başlat (önerilir)
+Bilgisayarı yeniden başlat
+Şimdi değil
+Bitir
+En büyük dosya boyutu: {1} MB
+Bilgisayarın hızı ölçülüyor …
+Önerilen: {1} MB'a kadar (bir STEP dosyası yaklaşık 10 saniyede açılır). Daha büyük dosyalar gösterilmez.
+En az bir dosya türü seçin.
+Kurulum başarısız oldu: {1}
+3D CAD Preview'i gerçekten kaldırmak istiyor musunuz?
+3D CAD Preview kaldırıldı. Değişiklikler Dosya Gezgini yeniden başlatıldıktan sonra görünür.
+Birimler:
+milimetre (mm)
+inç (in)
+OBJ'nin birimi yok, mm olarak hesaplanıyor
+Açık konturlar
+Yine de aç
+Yüzeye göre
+seçilen yüzeyde
+Sürükle: döndür  ·  Yüzeye tıkla: ham malzeme üzerinde  ·  Sağ tuş: kaydır  ·  Tekerlek: yakınlaştır
+Özelliklerden gövdeler (son gövde dosyada kayıtlı değil)
+Konturları doldur

@@ -1,0 +1,7 @@
+# Gradnja
+*.exe
+*.dll
+*.syso
+namestitev/vgrajeno/
+# Vzorci, ki niso naši (prenese jih vzorci/prenesi.sh)
+/vzorci-catia/

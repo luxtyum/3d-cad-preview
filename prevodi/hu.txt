@@ -1,0 +1,135 @@
+Vágás {1} mm
+Vágás {1} m
+furatok {1}
+… (összesen {1})
+terület {1}
+acél {1} kg vastagság-milliméterenként
+Figyelem: {1} (piros körök)
+kontúrok
+alkatrészek
+segédvonalak
+nyitott kontúrok
+kettőzött vonalak
+a fájl nem olvasható
+Hiányos: {2} lapból {1} hiányzik
+Kör  Ø{1}
+Sugár {1}
+Kerület {1}
+Ív  R{1}
+Átmérő Ø{1}
+Ívhossz {1}
+szög {1}
+Vonal  {1}
+Görbe  {1}
+Pont
+Középpont
+Helyzet
+A kontúr nem zárt, hossz {1}
+Kontúr: kerület {1}
+Réteg {1}
+Lekerekítések közelítőleg ábrázolva: {1}
+a fájlban nincs 3D test
+a program 3D formátuma nem nyilvános
+{1}  ·  a fájlban tárolt kép ({2})
+hüvelyk
+láb
+Betöltés …
+Az előnézet nem lehetséges: {1}
+Betöltés … {1} s
+Húzás: forgatás  ·  Jobb gomb: mozgatás  ·  Görgő: nagyítás  ·  Dupla kattintás: alaphelyzet
+Kattints egy vonalra: méretek  ·  Ctrl+kattintás vagy Ctrl+keret: kontúrok kijelölése  ·  Húzás: mozgatás  ·  Görgő: nagyítás  ·  Dupla kattintás: igazítás
+Húzás: mozgatás  ·  Görgő: nagyítás  ·  Dupla kattintás: igazítás
+Izometrikus
+Elölnézet
+Felülnézet
+Jobbról
+Élek
+Igazítás
+Sötét
+Világos
+Több kijelölése
+Kijelölés törlése
+Nyersdarab
+Hasáb
+Lemez
+Henger
+Kör
+Tengelyek szerint
+Legkisebb
+Ráhagyás {1} mm
+Tengely {1} mm
+Tengely {1}
+ráhagyás nélkül
+ráhagyás oldalanként {1} mm
+lemez {1} × {2} mm
+kör Ø{1} mm
+nincs megadva mértékegység, mm-ben számolva
+hasáb {1} × {2} × {3} mm
+henger Ø{1} × {2} mm
+legkisebb, ferde a tengelyekhez
+a tengelyekhez igazítva
+Nyersdarab: {1}
+Nyersdarab a kijelöléshez ({1}):
+Nyersdarab a kijelöléshez:
+Az STL-nek nincs mértékegysége, mm-ben számolva
+vagy {1}
+Középpontok között
+Párhuzamosok között
+Középponttól a vonalig
+Legrövidebb távolság
+a DWG fájl nem olvasható
+érvénytelen DXF fájl
+a rajzon nincs megjeleníthető elem
+a fájl sérült vagy szokatlan
+a fájl üres
+a fájlban nincs tárolt kép, és 3D formátuma nem nyilvános
+a fájlformátum nem támogatott
+a fájlban nincsenek lapok
+sérült háló
+a Pro/ENGINEER fájlban nincsenek lapok
+érvénytelen SAT fájl
+az ACIS fájl üres
+az ACIS fájlban nincsenek támogatott lapok
+nem SolidWorks fájl
+a fájlban nincs tárolt test
+nem Parasolid fájl
+A fájl nagyobb a beállított korlátnál (MB):
+A fájl nem olvasható.
+3D CAD Preview: a program nem indítható el.
+Az előnézet leállt (kód
+A 3D CAD Preview telepítése
+Vissza
+Mégse
+Nyelv
+Válaszd ki a program és a telepítés nyelvét.
+Tovább
+Mely fájlokat mutassa a Fájlkezelő?
+Előnézeti ablaktábla és miniatűrök a Fájlkezelőben a kijelölt fájltípusokhoz. Rendszergazdai jog nem szükséges.
+Mind kijelölése
+Mind törlése
+Telepítés
+Telepítés folyamatban …
+A telepítés befejeződött.
+A változások megjelenéséhez újra kell indítani a Fájlkezelőt.
+A Fájlkezelő újraindítása (ajánlott)
+A számítógép újraindítása
+Most nem
+Befejezés
+Legnagyobb fájlméret: {1} MB
+A számítógép sebességének mérése …
+Ajánlott: legfeljebb {1} MB (egy STEP fájl kb. 10 másodperc alatt nyílik meg). A nagyobb fájlok nem jelennek meg.
+Jelölj ki legalább egy fájltípust.
+A telepítés sikertelen: {1}
+Biztosan eltávolítod a 3D CAD Preview programot?
+A 3D CAD Preview eltávolítva. A változások a Fájlkezelő újraindítása után láthatók.
+Mértékegység:
+milliméter (mm)
+hüvelyk (in)
+Az OBJ-nek nincs mértékegysége, mm-ben számolva
+Nyitott kontúrok
+Megnyitás mégis
+Lap szerint
+a kiválasztott lapon
+Húzás: forgatás  ·  Kattintás egy lapra: nyersdarab rajta  ·  Jobb gomb: mozgatás  ·  Görgő: nagyítás
+Testek a jellemzőkből (a végleges test nincs a fájlban tárolva)
+Kontúrok kitöltése

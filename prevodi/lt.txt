@@ -1,0 +1,135 @@
+Pjūvis {1} mm
+Pjūvis {1} m
+skylės {1}
+… (iš viso {1})
+plotas {1}
+plienas {1} kg vienam storio mm
+Dėmesio: {1} (raudoni apskritimai)
+kontūrai
+detalės
+pagalbinės linijos
+atviri kontūrai
+pasikartojančios linijos
+failo nepavyksta nuskaityti
+Neišsamu: trūksta {1} iš {2} paviršių
+Apskritimas  Ø{1}
+Spindulys {1}
+Perimetras {1}
+Lankas  R{1}
+Skersmuo Ø{1}
+Lanko ilgis {1}
+kampas {1}
+Linija  {1}
+Kreivė  {1}
+Taškas
+Centras
+Padėtis
+Kontūras neuždarytas, ilgis {1}
+Kontūras: perimetras {1}
+Sluoksnis {1}
+Apvalinimai rodomi apytiksliai: {1}
+faile nėra 3D kūno
+šios programos 3D formatas nėra viešas
+{1}  ·  faile įrašytas vaizdas ({2})
+coliai
+pėdos
+Įkeliama …
+Peržiūra neįmanoma: {1}
+Įkeliama … {1} s
+Tempti: sukti  ·  Dešinysis mygtukas: stumti  ·  Ratukas: mastelis  ·  Dukart spustelėti: atkurti
+Spustelėkite liniją: matmenys  ·  Ctrl+spustelėjimas arba Ctrl+rėmelis: kontūrų pasirinkimas  ·  Tempti: stumti  ·  Ratukas: mastelis  ·  Dukart spustelėti: talpinti
+Tempti: stumti  ·  Ratukas: mastelis  ·  Dukart spustelėti: talpinti
+Izometrija
+Iš priekio
+Iš viršaus
+Iš dešinės
+Briaunos
+Talpinti
+Tamsus
+Šviesus
+Pasirinkti kelis
+Valyti pasirinkimą
+Ruošinys
+Gretasienis
+Plokštė
+Cilindras
+Apskritimas
+Pagal ašis
+Mažiausias
+Užlaida {1} mm
+Ašis {1} mm
+Ašis {1}
+be užlaidos
+užlaida {1} mm kiekvienai pusei
+plokštė {1} × {2} mm
+apskritimas Ø{1} mm
+vienetas nenurodytas, skaičiuoju mm
+gretasienis {1} × {2} × {3} mm
+cilindras Ø{1} × {2} mm
+mažiausias, pasviręs ašių atžvilgiu
+sulygiuotas su ašimis
+Ruošinys: {1}
+Ruošinys pasirinkimui ({1}):
+Ruošinys pasirinkimui:
+STL neturi vieneto, skaičiuoju mm
+arba {1}
+Tarp centrų
+Tarp lygiagrečių
+Nuo centro iki linijos
+Trumpiausias atstumas
+DWG failo nepavyksta nuskaityti
+netinkamas DXF failas
+brėžinyje nėra rodomų elementų
+failas sugadintas arba neįprastas
+failas tuščias
+faile nėra įrašyto vaizdo, o jo 3D formatas nėra viešas
+failo formatas nepalaikomas
+faile nėra paviršių
+sugadintas tinklas
+Pro/ENGINEER faile nėra paviršių
+netinkamas SAT failas
+ACIS failas tuščias
+ACIS faile nėra palaikomų paviršių
+tai ne SolidWorks failas
+faile nėra įrašyto kūno
+tai ne Parasolid failas
+Failas didesnis už nustatytą ribą (MB):
+Failo nepavyksta nuskaityti.
+3D CAD Preview: programos nepavyksta paleisti.
+Peržiūra sustojo (kodas
+3D CAD Preview diegimas
+Atgal
+Atšaukti
+Kalba
+Pasirinkite programos ir diegimo kalbą.
+Toliau
+Kokius failus turi rodyti Failų naršyklė?
+Peržiūros sritis ir miniatiūros Failų naršyklėje pasirinktiems failų tipams. Administratoriaus teisių nereikia.
+Pažymėti visus
+Atžymėti visus
+Įdiegti
+Diegiama …
+Diegimas baigtas.
+Kad pakeitimai būtų matomi, reikia iš naujo paleisti Failų naršyklę.
+Iš naujo paleisti Failų naršyklę (rekomenduojama)
+Iš naujo paleisti kompiuterį
+Ne dabar
+Baigti
+Didžiausias failo dydis: {1} MB
+Matuojamas kompiuterio greitis …
+Rekomenduojama: iki {1} MB (STEP failas atsidaro maždaug per 10 sekundžių). Didesni failai nerodomi.
+Pasirinkite bent vieną failo tipą.
+Diegimas nepavyko: {1}
+Ar tikrai norite pašalinti 3D CAD Preview?
+3D CAD Preview pašalintas. Pakeitimai bus matomi iš naujo paleidus Failų naršyklę.
+Matavimo vienetai:
+milimetrai (mm)
+coliai (in)
+OBJ neturi vieneto, skaičiuoju mm
+Atviri kontūrai
+Vis tiek atidaryti
+Pagal paviršių
+ant pasirinkto paviršiaus
+Tempti: sukti  ·  Spustelėti paviršių: ruošinys ant jo  ·  Dešinysis mygtukas: stumti  ·  Ratukas: mastelis
+Kūnai iš elementų (galutinis kūnas faile neišsaugotas)
+Užpildyti kontūrus

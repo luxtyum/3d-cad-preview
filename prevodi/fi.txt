@@ -1,0 +1,135 @@
+Leikkaus {1} mm
+Leikkaus {1} m
+reiät {1}
+… (yhteensä {1})
+pinta-ala {1}
+teräs {1} kg paksuuden millimetriä kohden
+Huomio: {1} (punaiset ympyrät)
+ääriviivat
+osat
+apuviivat
+avoimet ääriviivat
+kaksoisviivat
+tiedostoa ei voi lukea
+Puutteellinen: {1}/{2} pintaa puuttuu
+Ympyrä  Ø{1}
+Säde {1}
+Kehä {1}
+Kaari  R{1}
+Halkaisija Ø{1}
+Kaaren pituus {1}
+kulma {1}
+Viiva  {1}
+Käyrä  {1}
+Piste
+Keskipiste
+Sijainti
+Ääriviiva ei ole suljettu, pituus {1}
+Ääriviiva: kehä {1}
+Taso {1}
+Pyöristykset näytetty likimääräisesti: {1}
+tiedostossa ei ole 3D-kappaletta
+tämän ohjelman 3D-muoto ei ole julkinen
+{1}  ·  tiedostoon tallennettu kuva ({2})
+tuumaa
+jalkaa
+Ladataan …
+Esikatselu ei ole mahdollinen: {1}
+Ladataan … {1} s
+Vedä: kierrä  ·  Oikea painike: siirrä  ·  Rulla: zoomaa  ·  Kaksoisnapsautus: palauta
+Napsauta viivaa: mitat  ·  Ctrl+napsautus tai Ctrl+kehys: valitse ääriviivoja  ·  Vedä: siirrä  ·  Rulla: zoomaa  ·  Kaksoisnapsautus: sovita
+Vedä: siirrä  ·  Rulla: zoomaa  ·  Kaksoisnapsautus: sovita
+Isometrinen
+Edestä
+Ylhäältä
+Oikealta
+Särmät
+Sovita
+Tumma
+Vaalea
+Valitse useita
+Tyhjennä valinta
+Aihio
+Särmiö
+Levy
+Sylinteri
+Ympyrä
+Akselien suuntainen
+Pienin
+Lisä {1} mm
+Akseli {1} mm
+Akseli {1}
+ei lisää
+lisä {1} mm sivua kohden
+levy {1} × {2} mm
+ympyrä Ø{1} mm
+yksikköä ei ole tallennettu, lasketaan millimetreinä
+särmiö {1} × {2} × {3} mm
+sylinteri Ø{1} × {2} mm
+pienin, vino akseleihin nähden
+akselien suuntainen
+Aihio: {1}
+Aihio valinnalle ({1}):
+Aihio valinnalle:
+STL:llä ei ole yksikköä, lasketaan millimetreinä
+tai {1}
+Keskipisteiden välillä
+Yhdensuuntaisten välillä
+Keskipisteestä viivaan
+Lyhin etäisyys
+DWG-tiedostoa ei voi lukea
+virheellinen DXF-tiedosto
+piirustuksessa ei ole näytettäviä osia
+tiedosto on vioittunut tai epätavallinen
+tiedosto on tyhjä
+tiedostossa ei ole kuvaa, eikä sen 3D-muoto ole julkinen
+tiedostomuotoa ei tueta
+tiedostossa ei ole pintoja
+vioittunut verkko
+Pro/ENGINEER-tiedostossa ei ole pintoja
+virheellinen SAT-tiedosto
+ACIS-tiedosto on tyhjä
+ACIS-tiedostossa ei ole tuettuja pintoja
+ei ole SolidWorks-tiedosto
+tiedostossa ei ole tallennettua kappaletta
+ei ole Parasolid-tiedosto
+Tiedosto on asetettua rajaa suurempi (Mt):
+Tiedostoa ei voi lukea.
+3D CAD Preview: ohjelmaa ei voi käynnistää.
+Esikatselu pysähtyi (koodi
+3D CAD Preview -asennus
+Takaisin
+Peruuta
+Kieli
+Valitse ohjelman ja asennuksen kieli.
+Seuraava
+Mitä tiedostoja Resurssienhallinnan pitää näyttää?
+Esikatseluruutu ja pikkukuvat Resurssienhallinnassa valituille tiedostotyypeille. Järjestelmänvalvojan oikeuksia ei tarvita.
+Valitse kaikki
+Poista kaikki
+Asenna
+Asennetaan …
+Asennus on valmis.
+Resurssienhallinta on käynnistettävä uudelleen, jotta muutokset näkyvät.
+Käynnistä Resurssienhallinta uudelleen (suositus)
+Käynnistä tietokone uudelleen
+Ei nyt
+Valmis
+Suurin tiedostokoko: {1} Mt
+Mitataan tietokoneen nopeutta …
+Suositus: enintään {1} Mt (STEP-tiedosto avautuu noin 10 sekunnissa). Suurempia tiedostoja ei näytetä.
+Valitse vähintään yksi tiedostotyyppi.
+Asennus epäonnistui: {1}
+Haluatko varmasti poistaa 3D CAD Preview -ohjelman?
+3D CAD Preview on poistettu. Muutokset näkyvät, kun Resurssienhallinta käynnistetään uudelleen.
+Yksiköt:
+millimetrit (mm)
+tuumat (in)
+OBJ:llä ei ole yksikköä, lasketaan millimetreinä
+Avoimet ääriviivat
+Avaa silti
+Pinnan mukaan
+valitulla pinnalla
+Vedä: kierrä  ·  Napsauta pintaa: aihio sen päälle  ·  Oikea painike: siirrä  ·  Rulla: zoomaa
+Kappaleet piirteistä (lopullista kappaletta ei ole tallennettu tiedostoon)
+Täytä ääriviivat

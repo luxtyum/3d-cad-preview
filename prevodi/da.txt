@@ -1,0 +1,135 @@
+Snit {1} mm
+Snit {1} m
+huller {1}
+… (i alt {1})
+areal {1}
+stål {1} kg pr. mm tykkelse
+Bemærk: {1} (røde cirkler)
+konturer
+dele
+hjælpelinjer
+åbne konturer
+dobbelte linjer
+filen kan ikke læses
+Ufuldstændig: {1} af {2} flader mangler
+Cirkel  Ø{1}
+Radius {1}
+Omkreds {1}
+Bue  R{1}
+Diameter Ø{1}
+Buelængde {1}
+vinkel {1}
+Linje  {1}
+Kurve  {1}
+Punkt
+Centrum
+Position
+Konturen er ikke lukket, længde {1}
+Kontur: omkreds {1}
+Lag {1}
+Afrundinger vist omtrentligt: {1}
+intet 3D-legeme i filen
+programmets 3D-format er ikke offentligt
+{1}  ·  billede gemt i filen ({2})
+tommer
+fod
+Indlæser …
+Forhåndsvisning ikke mulig: {1}
+Indlæser … {1} s
+Træk: rotér  ·  Højre knap: panorér  ·  Hjul: zoom  ·  Dobbeltklik: nulstil
+Klik på en linje: mål  ·  Ctrl+klik eller Ctrl+ramme: vælg konturer  ·  Træk: panorér  ·  Hjul: zoom  ·  Dobbeltklik: tilpas
+Træk: panorér  ·  Hjul: zoom  ·  Dobbeltklik: tilpas
+Isometrisk
+Forfra
+Ovenfra
+Højre
+Kanter
+Tilpas
+Mørk
+Lys
+Vælg flere
+Ryd valg
+Emne
+Kasse
+Plade
+Cylinder
+Cirkel
+Langs akserne
+Mindste
+Tillæg {1} mm
+Akse {1} mm
+Akse {1}
+uden tillæg
+tillæg {1} mm pr. side
+plade {1} × {2} mm
+cirkel Ø{1} mm
+enhed ikke angivet, regner i mm
+kasse {1} × {2} × {3} mm
+cylinder Ø{1} × {2} mm
+mindste, skråt i forhold til akserne
+justeret efter akserne
+Emne: {1}
+Emne til valg ({1}):
+Emne til valg:
+STL har ingen enhed, regner i mm
+eller {1}
+Mellem centre
+Mellem parallelle linjer
+Fra centrum til linje
+Korteste afstand
+DWG-filen kan ikke læses
+ugyldig DXF-fil
+tegningen har ingen viselige elementer
+filen er beskadiget eller usædvanlig
+filen er tom
+filen har intet gemt billede, og dens 3D-format er ikke offentligt
+filformatet understøttes ikke
+filen indeholder ingen flader
+beskadiget net
+Pro/ENGINEER-filen indeholder ingen flader
+ugyldig SAT-fil
+ACIS-filen er tom
+ACIS-filen har ingen understøttede flader
+ikke en SolidWorks-fil
+filen indeholder intet gemt legeme
+ikke en Parasolid-fil
+Filen er større end den indstillede grænse (MB):
+Filen kan ikke læses.
+3D CAD Preview: programmet kan ikke startes.
+Forhåndsvisningen stoppede (kode
+Installation af 3D CAD Preview
+Tilbage
+Annuller
+Sprog
+Vælg sproget for programmet og installationen.
+Næste
+Hvilke filer skal Stifinder vise?
+Visningsrude og miniaturer i Stifinder for de valgte filtyper. Administratorrettigheder er ikke nødvendige.
+Vælg alle
+Fravælg alle
+Installer
+Installerer …
+Installationen er fuldført.
+Stifinder skal genstartes, før ændringerne vises.
+Genstart Stifinder (anbefales)
+Genstart computeren
+Ikke nu
+Udfør
+Største filstørrelse: {1} MB
+Måler computerens hastighed …
+Anbefalet: op til {1} MB (en STEP-fil åbnes på ca. 10 sekunder). Større filer vises ikke.
+Vælg mindst én filtype.
+Installationen mislykkedes: {1}
+Vil du virkelig fjerne 3D CAD Preview?
+3D CAD Preview er fjernet. Ændringerne kan ses, når Stifinder er genstartet.
+Enheder:
+millimeter (mm)
+tommer (in)
+OBJ har ingen enhed, regner i mm
+Åbne konturer
+Åbn alligevel
+Efter flade
+på den valgte flade
+Træk: rotér  ·  Klik på flade: emne på den  ·  Højre knap: panorér  ·  Hjul: zoom
+Legemer fra features (det endelige legeme er ikke gemt i filen)
+Udfyld konturer

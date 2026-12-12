@@ -1,0 +1,135 @@
+Řez {1} mm
+Řez {1} m
+otvory {1}
+… (celkem {1})
+plocha {1}
+ocel {1} kg na mm tloušťky
+Pozor: {1} (červené kruhy)
+kontury
+díly
+pomocné čáry
+otevřené kontury
+zdvojené čáry
+soubor nelze přečíst
+Neúplné: chybí {1} z {2} ploch
+Kružnice  Ø{1}
+Poloměr {1}
+Obvod {1}
+Oblouk  R{1}
+Průměr Ø{1}
+Délka oblouku {1}
+úhel {1}
+Čára  {1}
+Křivka  {1}
+Bod
+Střed
+Poloha
+Kontura není uzavřená, délka {1}
+Kontura: obvod {1}
+Hladina {1}
+Zaoblení zobrazena přibližně: {1}
+v souboru není 3D těleso
+3D formát tohoto programu není veřejný
+{1}  ·  obrázek uložený v souboru ({2})
+palců
+stop
+Načítání …
+Náhled není možný: {1}
+Načítání … {1} s
+Táhnout: otáčet  ·  Pravé tlačítko: posun  ·  Kolečko: zoom  ·  Dvojklik: obnovit
+Klikni na čáru: rozměry  ·  Ctrl+klik nebo Ctrl+okno: výběr kontur  ·  Táhnout: posun  ·  Kolečko: zoom  ·  Dvojklik: přizpůsobit
+Táhnout: posun  ·  Kolečko: zoom  ·  Dvojklik: přizpůsobit
+Izometrie
+Zepředu
+Shora
+Zprava
+Hrany
+Přizpůsobit
+Tmavé
+Světlé
+Vybrat více
+Zrušit výběr
+Polotovar
+Kvádr
+Plech
+Válec
+Kruh
+Podle os
+Nejmenší
+Přídavek {1} mm
+Osa {1} mm
+Osa {1}
+bez přídavku
+přídavek {1} mm na stranu
+plech {1} × {2} mm
+kruh Ø{1} mm
+jednotka není uvedena, počítám v mm
+kvádr {1} × {2} × {3} mm
+válec Ø{1} × {2} mm
+nejmenší, šikmo k osám
+zarovnaný s osami
+Polotovar: {1}
+Polotovar pro výběr ({1}):
+Polotovar pro výběr:
+STL nemá jednotku, počítám v mm
+nebo {1}
+Mezi středy
+Mezi rovnoběžkami
+Ze středu k čáře
+Nejkratší vzdálenost
+soubor DWG nelze přečíst
+neplatný soubor DXF
+výkres neobsahuje zobrazitelné prvky
+soubor je poškozený nebo neobvyklý
+soubor je prázdný
+soubor neobsahuje obrázek a jeho 3D formát není veřejný
+formát souboru není podporován
+soubor neobsahuje plochy
+poškozená síť
+soubor Pro/ENGINEER neobsahuje plochy
+neplatný soubor SAT
+soubor ACIS je prázdný
+soubor ACIS neobsahuje podporované plochy
+není soubor SolidWorks
+soubor neobsahuje uložené těleso
+není soubor Parasolid
+Soubor je větší než nastavený limit (MB):
+Soubor nelze přečíst.
+3D CAD Preview: program nelze spustit.
+Náhled se zastavil (kód
+Instalace programu 3D CAD Preview
+Zpět
+Zrušit
+Jazyk
+Vyberte jazyk programu a instalace.
+Další
+Které soubory má Průzkumník zobrazovat?
+Podokno náhledu a miniatury v Průzkumníku pro vybrané typy souborů. Práva správce nejsou potřeba.
+Vybrat vše
+Zrušit vše
+Instalovat
+Instaluji …
+Instalace je dokončena.
+Aby se změny projevily, je třeba restartovat Průzkumník.
+Restartovat Průzkumník (doporučeno)
+Restartovat počítač
+Teď ne
+Dokončit
+Největší velikost souboru: {1} MB
+Měřím rychlost počítače …
+Doporučeno: do {1} MB (soubor STEP se otevře asi za 10 sekund). Větší soubory se nezobrazí.
+Vyberte alespoň jeden typ souboru.
+Instalace se nezdařila: {1}
+Opravdu chcete odebrat 3D CAD Preview?
+3D CAD Preview byl odebrán. Změny se projeví po restartu Průzkumníka.
+Jednotky:
+milimetry (mm)
+palce (in)
+OBJ nemá jednotku, počítám v mm
+Otevřené kontury
+Přesto otevřít
+Podle plochy
+na vybrané ploše
+Táhnout: otáčet  ·  Klik na plochu: polotovar na ní  ·  Pravé tlačítko: posun  ·  Kolečko: zoom
+Tělesa z prvků (výsledné těleso není v souboru uloženo)
+Vyplnit obrysy

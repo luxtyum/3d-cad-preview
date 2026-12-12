@@ -1,0 +1,135 @@
+Tăiere {1} mm
+Tăiere {1} m
+găuri {1}
+… (total {1})
+arie {1}
+oțel {1} kg pe mm de grosime
+Atenție: {1} (cercuri roșii)
+contururi
+piese
+linii auxiliare
+contururi deschise
+linii duplicate
+fișierul nu poate fi citit
+Incomplet: lipsesc {1} din {2} fețe
+Cerc  Ø{1}
+Rază {1}
+Circumferință {1}
+Arc  R{1}
+Diametru Ø{1}
+Lungimea arcului {1}
+unghi {1}
+Linie  {1}
+Curbă  {1}
+Punct
+Centru
+Poziție
+Conturul nu este închis, lungime {1}
+Contur: perimetru {1}
+Strat {1}
+Racordări afișate aproximativ: {1}
+fișierul nu conține un corp 3D
+formatul 3D al acestui program nu este public
+{1}  ·  imagine salvată în fișier ({2})
+țoli
+picioare
+Se încarcă …
+Previzualizare imposibilă: {1}
+Se încarcă … {1} s
+Trage: rotire  ·  Buton dreapta: deplasare  ·  Rotiță: zoom  ·  Dublu clic: resetare
+Clic pe o linie: cote  ·  Ctrl+clic sau Ctrl+cadru: selectare contururi  ·  Trage: deplasare  ·  Rotiță: zoom  ·  Dublu clic: încadrare
+Trage: deplasare  ·  Rotiță: zoom  ·  Dublu clic: încadrare
+Izometric
+Față
+Sus
+Dreapta
+Muchii
+Încadrare
+Întunecat
+Luminos
+Selectare multiplă
+Golire selecție
+Semifabricat
+Paralelipiped
+Tablă
+Cilindru
+Cerc
+După axe
+Minim
+Adaos {1} mm
+Axă {1} mm
+Axă {1}
+fără adaos
+adaos {1} mm pe latură
+tablă {1} × {2} mm
+cerc Ø{1} mm
+unitate neindicată, calculez în mm
+paralelipiped {1} × {2} × {3} mm
+cilindru Ø{1} × {2} mm
+minim, oblic față de axe
+aliniat cu axele
+Semifabricat: {1}
+Semifabricat pentru selecție ({1}):
+Semifabricat pentru selecție:
+STL nu are unitate, calculez în mm
+sau {1}
+Între centre
+Între paralele
+De la centru la linie
+Distanța cea mai scurtă
+fișierul DWG nu poate fi citit
+fișier DXF nevalid
+desenul nu are elemente afișabile
+fișierul este deteriorat sau neobișnuit
+fișierul este gol
+fișierul nu are imagine salvată, iar formatul 3D nu este public
+format de fișier neacceptat
+fișierul nu conține fețe
+rețea deteriorată
+fișierul Pro/ENGINEER nu conține fețe
+fișier SAT nevalid
+fișierul ACIS este gol
+fișierul ACIS nu are fețe acceptate
+nu este un fișier SolidWorks
+fișierul nu conține un corp salvat
+nu este un fișier Parasolid
+Fișierul depășește limita setată (MB):
+Fișierul nu poate fi citit.
+3D CAD Preview: programul nu poate fi pornit.
+Previzualizarea s-a oprit (cod
+Instalarea 3D CAD Preview
+Înapoi
+Anulare
+Limbă
+Alegeți limba programului și a instalării.
+Înainte
+Ce fișiere să afișeze Explorer?
+Panou de previzualizare și miniaturi în Explorer pentru tipurile alese. Nu sunt necesare drepturi de administrator.
+Selectează tot
+Debifează tot
+Instalare
+Se instalează …
+Instalarea s-a încheiat.
+Pentru ca modificările să apară, Explorer trebuie repornit.
+Repornește Explorer (recomandat)
+Repornește computerul
+Nu acum
+Terminare
+Dimensiune maximă a fișierului: {1} MB
+Se măsoară viteza computerului …
+Recomandat: până la {1} MB (un fișier STEP se deschide în aproximativ 10 secunde). Fișierele mai mari nu sunt afișate.
+Alegeți cel puțin un tip de fișier.
+Instalarea a eșuat: {1}
+Sigur doriți să eliminați 3D CAD Preview?
+3D CAD Preview a fost eliminat. Modificările vor fi vizibile după repornirea Explorer.
+Unități de măsură:
+milimetri (mm)
+țoli (in)
+OBJ nu are unitate, calculez în mm
+Contururi deschise
+Deschide oricum
+După față
+pe fața selectată
+Trage: rotire  ·  Clic pe o față: semifabricat pe ea  ·  Buton dreapta: deplasare  ·  Rotiță: zoom
+Corpuri din operații (corpul final nu este salvat în fișier)
+Umple contururile

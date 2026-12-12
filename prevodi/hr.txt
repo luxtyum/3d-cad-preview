@@ -1,0 +1,135 @@
+Rez {1} mm
+Rez {1} m
+rupe {1}
+… (ukupno {1})
+površina {1}
+čelik {1} kg po mm debljine
+Pozor: {1} (crveni krugovi)
+kontura
+dijelova
+pomoćnih linija
+otvorenih kontura
+dvostrukih linija
+datoteku nije moguće pročitati
+Nepotpuno: nedostaje {1} od {2} ploha
+Krug  Ø{1}
+Polumjer {1}
+Opseg {1}
+Luk  R{1}
+Promjer Ø{1}
+Duljina luka {1}
+kut {1}
+Linija  {1}
+Krivulja  {1}
+Točka
+Središte
+Položaj
+Kontura nije zatvorena, duljina {1}
+Kontura: opseg {1}
+Sloj {1}
+Približno prikazana zaobljenja: {1}
+u datoteci nema 3D tijela
+3D format ovog programa nije javan
+{1}  ·  slika spremljena u datoteci ({2})
+inča
+stopa
+Učitavanje …
+Pregled nije moguć: {1}
+Učitavanje … {1} s
+Povuci: okreni  ·  Desna tipka: pomakni  ·  Kotačić: zumiranje  ·  Dvoklik: vrati
+Klikni liniju: mjere  ·  Ctrl+klik ili Ctrl+okvir: odabir kontura  ·  Povuci: pomakni  ·  Kotačić: zumiranje  ·  Dvoklik: prilagodi
+Povuci: pomakni  ·  Kotačić: zumiranje  ·  Dvoklik: prilagodi
+Izometrija
+Sprijeda
+Odozgo
+Desno
+Rubovi
+Prilagodi
+Tamno
+Svijetlo
+Odaberi više
+Poništi odabir
+Pripremak
+Kvadar
+Ploča
+Valjak
+Krug
+Po osima
+Najmanji
+Dodatak {1} mm
+Os {1} mm
+Os {1}
+bez dodatka
+dodatak {1} mm po strani
+ploča {1} × {2} mm
+krug Ø{1} mm
+jedinica nije zapisana, računam u mm
+kvadar {1} × {2} × {3} mm
+valjak Ø{1} × {2} mm
+najmanji, koso prema osima
+poravnat s osima
+Pripremak: {1}
+Pripremak za odabir ({1}):
+Pripremak za odabir:
+STL nema jedinicu, računam u mm
+ili {1}
+Između središta
+Između paralela
+Od središta do linije
+Najkraća udaljenost
+DWG datoteku nije moguće pročitati
+nije valjana DXF datoteka
+crtež nema prikazivih elemenata
+datoteka je oštećena ili neobična
+datoteka je prazna
+u datoteci nema spremljene slike, a 3D format nije javan
+format datoteke nije podržan
+u datoteci nema ploha
+oštećena mreža
+u Pro/ENGINEER datoteci nema ploha
+nije valjana SAT datoteka
+ACIS datoteka je prazna
+u ACIS datoteci nema podržanih ploha
+nije SolidWorks datoteka
+u datoteci nema spremljenog tijela
+nije Parasolid datoteka
+Datoteka je veća od postavljene granice (MB):
+Datoteku nije moguće pročitati.
+3D CAD Preview: program nije moguće pokrenuti.
+Pregled se zaustavio (kod
+Instalacija programa 3D CAD Preview
+Natrag
+Odustani
+Jezik
+Odaberite jezik programa i instalacije.
+Dalje
+Koje datoteke Explorer treba prikazivati?
+Pregled i sličice u Exploreru za odabrane vrste datoteka. Administratorska prava nisu potrebna.
+Odaberi sve
+Poništi sve
+Instaliraj
+Instaliranje …
+Instalacija je završena.
+Da bi se promjene prikazale, treba ponovno pokrenuti Explorer.
+Ponovno pokreni Explorer (preporučeno)
+Ponovno pokreni računalo
+Ne sada
+Završi
+Najveća veličina datoteke: {1} MB
+Mjerim brzinu računala …
+Preporučeno: do {1} MB (STEP datoteka otvara se za oko 10 sekundi). Veće datoteke se ne prikazuju.
+Odaberite barem jednu vrstu datoteka.
+Instalacija nije uspjela: {1}
+Želite li zaista ukloniti 3D CAD Preview?
+3D CAD Preview je uklonjen. Promjene će biti vidljive nakon ponovnog pokretanja Explorera.
+Mjerne jedinice:
+milimetri (mm)
+inči (in)
+OBJ nema jedinicu, računam u mm
+Otvorene konture
+Svejedno otvori
+Po plohi
+na odabranoj plohi
+Povuci: okreni  ·  Klik na plohu: pripremak na njoj  ·  Desna tipka: pomakni  ·  Kotačić: zumiranje
+Tijela iz značajki (konačno tijelo nije spremljeno u datoteci)
+Ispuni konture

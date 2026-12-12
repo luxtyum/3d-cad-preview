@@ -1,0 +1,135 @@
+Taglio {1} mm
+Taglio {1} m
+fori {1}
+… (totale {1})
+area {1}
+acciaio {1} kg per mm di spessore
+Attenzione: {1} (cerchi rossi)
+contorni
+pezzi
+linee ausiliarie
+contorni aperti
+linee doppie
+impossibile leggere il file
+Incompleto: mancano {1} di {2} facce
+Cerchio  Ø{1}
+Raggio {1}
+Circonferenza {1}
+Arco  R{1}
+Diametro Ø{1}
+Lunghezza arco {1}
+angolo {1}
+Linea  {1}
+Curva  {1}
+Punto
+Centro
+Posizione
+Contorno non chiuso, lunghezza {1}
+Contorno: perimetro {1}
+Livello {1}
+Raccordi mostrati in modo approssimato: {1}
+nessun corpo 3D nel file
+il formato 3D di questo programma non è pubblico
+{1}  ·  immagine salvata nel file ({2})
+pollici
+piedi
+Caricamento …
+Anteprima non possibile: {1}
+Caricamento … {1} s
+Trascina: ruota  ·  Tasto destro: sposta  ·  Rotellina: zoom  ·  Doppio clic: ripristina
+Clic su una linea: misure  ·  Ctrl+clic o Ctrl+riquadro: seleziona contorni  ·  Trascina: sposta  ·  Rotellina: zoom  ·  Doppio clic: adatta
+Trascina: sposta  ·  Rotellina: zoom  ·  Doppio clic: adatta
+Isometrica
+Fronte
+Alto
+Destra
+Spigoli
+Adatta
+Scuro
+Chiaro
+Selezione multipla
+Annulla selezione
+Grezzo
+Parallelepipedo
+Lamiera
+Cilindro
+Cerchio
+Allineato agli assi
+Minimo
+Sovrametallo {1} mm
+Asse {1} mm
+Asse {1}
+senza sovrametallo
+sovrametallo {1} mm per lato
+lamiera {1} × {2} mm
+cerchio Ø{1} mm
+unità non indicata, calcolo in mm
+parallelepipedo {1} × {2} × {3} mm
+cilindro Ø{1} × {2} mm
+minimo, obliquo rispetto agli assi
+allineato agli assi
+Grezzo: {1}
+Grezzo per la selezione ({1}):
+Grezzo per la selezione:
+STL non ha unità, calcolo in mm
+oppure {1}
+Tra i centri
+Tra le parallele
+Dal centro alla linea
+Distanza minima
+impossibile leggere il file DWG
+file DXF non valido
+il disegno non contiene elementi visualizzabili
+il file è danneggiato o insolito
+il file è vuoto
+il file non contiene un'immagine e il suo formato 3D non è pubblico
+formato di file non supportato
+il file non contiene facce
+mesh danneggiata
+il file Pro/ENGINEER non contiene facce
+file SAT non valido
+il file ACIS è vuoto
+il file ACIS non contiene facce supportate
+non è un file SolidWorks
+il file non contiene un corpo salvato
+non è un file Parasolid
+Il file supera il limite impostato (MB):
+Impossibile leggere il file.
+3D CAD Preview: impossibile avviare il programma.
+L'anteprima si è interrotta (codice
+Installazione di 3D CAD Preview
+Indietro
+Annulla
+Lingua
+Scegli la lingua del programma e dell'installazione.
+Avanti
+Quali file deve mostrare Esplora file?
+Riquadro di anteprima e miniature in Esplora file per i tipi selezionati. Non servono diritti di amministratore.
+Seleziona tutto
+Deseleziona tutto
+Installa
+Installazione …
+Installazione completata.
+Per vedere le modifiche bisogna riavviare Esplora file.
+Riavvia Esplora file (consigliato)
+Riavvia il computer
+Non ora
+Fine
+Dimensione massima del file: {1} MB
+Misuro la velocità del computer …
+Consigliato: fino a {1} MB (un file STEP si apre in circa 10 secondi). I file più grandi non vengono mostrati.
+Seleziona almeno un tipo di file.
+Installazione non riuscita: {1}
+Vuoi davvero rimuovere 3D CAD Preview?
+3D CAD Preview è stata rimossa. Le modifiche saranno visibili dopo il riavvio di Esplora file.
+Unità di misura:
+millimetri (mm)
+pollici (in)
+OBJ non ha unità, calcolo in mm
+Contorni aperti
+Apri comunque
+Sulla faccia
+sulla faccia selezionata
+Trascina: ruota  ·  Clic su una faccia: grezzo su di essa  ·  Tasto destro: sposta  ·  Rotellina: zoom
+Corpi dalle feature (il corpo finale non è salvato nel file)
+Riempi contorni

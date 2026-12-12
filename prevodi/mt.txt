@@ -1,0 +1,135 @@
+Qtugħ {1} mm
+Qtugħ {1} m
+toqob {1}
+… (total {1})
+erja {1}
+azzar {1} kg għal kull mm ħxuna
+Attenzjoni: {1} (ċrieki ħomor)
+kontorni
+partijiet
+linji awżiljarji
+kontorni miftuħa
+linji doppji
+il-fajl ma jistax jinqara
+Mhux komplut: neqsin {1} minn {2} uċuħ
+Ċirku  Ø{1}
+Raġġ {1}
+Ċirkonferenza {1}
+Ark  R{1}
+Dijametru Ø{1}
+Tul tal-ark {1}
+angolu {1}
+Linja  {1}
+Kurva  {1}
+Punt
+Ċentru
+Pożizzjoni
+Il-kontorn mhux magħluq, tul {1}
+Kontorn: perimetru {1}
+Saff {1}
+Arrotondamenti murija bejn wieħed u ieħor: {1}
+m'hemmx korp 3D fil-fajl
+il-format 3D ta' dan il-programm mhux pubbliku
+{1}  ·  stampa maħżuna fil-fajl ({2})
+pulzieri
+piedi
+Qed jitgħabba …
+Previżjoni mhux possibbli: {1}
+Qed jitgħabba … {1} s
+Iġbed: dawwar  ·  Buttuna leminija: ċaqlaq  ·  Rota: żum  ·  Klikk doppju: irrisettja
+Ikklikkja linja: qisien  ·  Ctrl+klikk jew Ctrl+qafas: agħżel kontorni  ·  Iġbed: ċaqlaq  ·  Rota: żum  ·  Klikk doppju: daħħal kollox
+Iġbed: ċaqlaq  ·  Rota: żum  ·  Klikk doppju: daħħal kollox
+Iżometriku
+Quddiem
+Fuq
+Lemin
+Truf
+Daħħal kollox
+Skur
+Ċar
+Agħżel aktar
+Neħħi l-għażla
+Materjal mhux maħdum
+Kaxxa
+Pjanċa
+Ċilindru
+Ċirku
+Mal-assi
+L-iżgħar
+Marġni {1} mm
+Assi {1} mm
+Assi {1}
+mingħajr marġni
+marġni {1} mm għal kull naħa
+pjanċa {1} × {2} mm
+ċirku Ø{1} mm
+l-unità mhix miktuba, nikkalkula f'mm
+kaxxa {1} × {2} × {3} mm
+ċilindru Ø{1} × {2} mm
+l-iżgħar, oblikwu mal-assi
+allinjat mal-assi
+Materjal mhux maħdum: {1}
+Materjal għall-għażla ({1}):
+Materjal għall-għażla:
+STL m'għandux unità, nikkalkula f'mm
+jew {1}
+Bejn iċ-ċentri
+Bejn linji paralleli
+Miċ-ċentru sal-linja
+L-iqsar distanza
+il-fajl DWG ma jistax jinqara
+mhux fajl DXF validu
+it-tpinġija m'għandhiex elementi li jintwerew
+il-fajl huwa mħassar jew mhux tas-soltu
+il-fajl huwa vojt
+il-fajl m'għandux stampa u l-format 3D tiegħu mhux pubbliku
+il-format tal-fajl mhux appoġġjat
+il-fajl ma fihx uċuħ
+malja mħassra
+il-fajl Pro/ENGINEER ma fihx uċuħ
+mhux fajl SAT validu
+il-fajl ACIS huwa vojt
+il-fajl ACIS m'għandux uċuħ appoġġjati
+mhux fajl SolidWorks
+il-fajl ma fihx korp maħżun
+mhux fajl Parasolid
+Il-fajl huwa akbar mil-limitu (MB):
+Il-fajl ma jistax jinqara.
+3D CAD Preview: il-programm ma jistax jibda.
+Il-previżjoni waqfet (kodiċi
+Installazzjoni ta' 3D CAD Preview
+Lura
+Ikkanċella
+Lingwa
+Agħżel il-lingwa tal-programm u tal-installazzjoni.
+Li jmiss
+Liema fajls għandu juri l-Esploratur?
+Previżjoni u minjaturi fl-Esploratur għat-tipi magħżula. M'hemmx bżonn ta' drittijiet ta' amministratur.
+Agħżel kollox
+Neħħi kollox
+Installa
+Qed jinstalla …
+L-installazzjoni lesta.
+Biex jidhru l-bidliet, l-Esploratur irid jerġa' jinbeda.
+Erġa' ibda l-Esploratur (rakkomandat)
+Erġa' ibda l-kompjuter
+Mhux issa
+Lest
+L-akbar daqs tal-fajl: {1} MB
+Qed inkejjel il-veloċità tal-kompjuter …
+Rakkomandat: sa {1} MB (fajl STEP jinfetaħ f'madwar 10 sekondi). Fajls akbar ma jintwerewx.
+Agħżel mill-inqas tip wieħed ta' fajl.
+L-installazzjoni ma rnexxietx: {1}
+Żgur li trid tneħħi 3D CAD Preview?
+3D CAD Preview tneħħa. Il-bidliet jidhru wara li jerġa' jinbeda l-Esploratur.
+Unitajiet:
+millimetri (mm)
+pulzieri (in)
+OBJ m'għandux unità, nikkalkula f'mm
+Kontorni miftuħa
+Iftaħ xorta waħda
+Skont il-wiċċ
+fuq il-wiċċ magħżul
+Iġbed: dawwar  ·  Ikklikkja wiċċ: materjal mhux maħdum fuqu  ·  Buttuna leminija: ċaqlaq  ·  Rota: żum
+Korpi mill-features (il-korp finali mhux maħżun fil-fajl)
+Imla l-kontorni

@@ -1,0 +1,19 @@
+3D CAD Preview – komponente tretjih oseb / Third-party components
+
+Naša koda: MIT (MIT-3D-CAD-Preview.txt), Copyright (c) 2026 LUXTYUM (luxtyum.si).
+
+Komponenta                  | Licenca                          | Obvestilo v tej mapi                      | Izvorna koda
+----------------------------|----------------------------------|-------------------------------------------|---------------------------------------------
+occt-import-js              | LGPL-2.1                         | LGPL-2.1-occt-import-js.txt,              | github.com/kovacsv/occt-import-js @41e47089,
+                            |                                  | OCCT-in-occt-import-js-COPYRIGHT.txt      | priloga vsake izdaje
+Open CASCADE Technology     | LGPL-2.1 z izjemo Open CASCADE   | LGPL-2.1-Open-CASCADE.txt,                | dev.opencascade.org, priloga vsake izdaje
+                            |                                  | OCCT_LGPL_EXCEPTION.txt                   |
+Emscripten, musl, libc++    | MIT / Apache-2.0 + LLVM-exception| MIT-Emscripten-musl.txt                   | github.com/emscripten-core/emscripten
+wazero (spremenjen)         | Apache-2.0                       | Apache-2.0-wazero.txt, NOTICE-wazero.txt  | third_party/wazero, wazero-izjeme.patch
+golang.org/x/sys            | BSD-3-Clause                     | BSD-golang-sys.txt, PATENTS-golang-sys.txt| third_party/sys
+Shema Parasolid XT          | MIT                              | MIT-step-preview.txt                      | github.com/Poliakh/step-preview
+Pisava DejaVu Sans Condensed| Bitstream Vera (prosta)          | pisava-DejaVu.txt                         | dejavu-fonts.github.io
+Specifikacija CATIA cadmpeg | CC-BY-4.0 (samo vir, ni kode)    | CC-BY-4.0-cadmpeg-specifikacija.txt       | github.com/cadmpeg/cadmpeg
+
+Bralnik DWG je naša koda (po javni specifikaciji Open Design Alliance 5.4.1).
+Ta program uporablja Open CASCADE Technology. / This software uses Open CASCADE Technology.

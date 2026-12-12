@@ -1,0 +1,135 @@
+Découpe {1} mm
+Découpe {1} m
+trous {1}
+… (total {1})
+surface {1}
+acier {1} kg par mm d'épaisseur
+Attention : {1} (cercles rouges)
+contours
+pièces
+lignes auxiliaires
+contours ouverts
+lignes en double
+impossible de lire le fichier
+Incomplet : {1} faces sur {2} manquent
+Cercle  Ø{1}
+Rayon {1}
+Circonférence {1}
+Arc  R{1}
+Diamètre Ø{1}
+Longueur de l'arc {1}
+angle {1}
+Ligne  {1}
+Courbe  {1}
+Point
+Centre
+Position
+Contour non fermé, longueur {1}
+Contour : périmètre {1}
+Calque {1}
+Congés affichés de façon approchée : {1}
+aucun corps 3D dans le fichier
+le format 3D de ce logiciel n'est pas public
+{1}  ·  image enregistrée dans le fichier ({2})
+pouces
+pieds
+Chargement …
+Aperçu impossible : {1}
+Chargement … {1} s
+Glisser : pivoter  ·  Bouton droit : déplacer  ·  Molette : zoom  ·  Double-clic : réinitialiser
+Cliquer une ligne : cotes  ·  Ctrl+clic ou Ctrl+cadre : sélection de contours  ·  Glisser : déplacer  ·  Molette : zoom  ·  Double-clic : ajuster
+Glisser : déplacer  ·  Molette : zoom  ·  Double-clic : ajuster
+Isométrique
+Face
+Dessus
+Droite
+Arêtes
+Ajuster
+Sombre
+Clair
+Sélection multiple
+Effacer la sélection
+Brut
+Pavé
+Tôle
+Cylindre
+Disque
+Selon les axes
+Minimal
+Surépaisseur {1} mm
+Axe {1} mm
+Axe {1}
+sans surépaisseur
+surépaisseur {1} mm par côté
+tôle {1} × {2} mm
+disque Ø{1} mm
+unité non indiquée, calcul en mm
+pavé {1} × {2} × {3} mm
+cylindre Ø{1} × {2} mm
+minimal, oblique par rapport aux axes
+aligné sur les axes
+Brut : {1}
+Brut pour la sélection ({1}) :
+Brut pour la sélection :
+STL n'a pas d'unité, calcul en mm
+ou {1}
+Entre les centres
+Entre les parallèles
+Du centre à la ligne
+Distance minimale
+impossible de lire le fichier DWG
+fichier DXF non valide
+le dessin ne contient aucun élément affichable
+le fichier est endommagé ou inhabituel
+le fichier est vide
+le fichier ne contient pas d'image et son format 3D n'est pas public
+format de fichier non pris en charge
+le fichier ne contient aucune face
+maillage endommagé
+le fichier Pro/ENGINEER ne contient aucune face
+fichier SAT non valide
+le fichier ACIS est vide
+le fichier ACIS ne contient aucune face prise en charge
+ce n'est pas un fichier SolidWorks
+le fichier ne contient aucun corps enregistré
+ce n'est pas un fichier Parasolid
+Le fichier dépasse la limite définie (Mo) :
+Impossible de lire le fichier.
+3D CAD Preview : impossible de démarrer le programme.
+L'aperçu s'est arrêté (code
+Installation de 3D CAD Preview
+Retour
+Annuler
+Langue
+Choisissez la langue du programme et de l'installation.
+Suivant
+Quels fichiers l'Explorateur doit-il afficher ?
+Volet de visualisation et miniatures dans l'Explorateur pour les types choisis. Aucun droit d'administrateur n'est nécessaire.
+Tout cocher
+Tout décocher
+Installer
+Installation …
+L'installation est terminée.
+Pour que les changements apparaissent, il faut redémarrer l'Explorateur.
+Redémarrer l'Explorateur (recommandé)
+Redémarrer l'ordinateur
+Pas maintenant
+Terminer
+Taille maximale du fichier : {1} Mo
+Mesure de la vitesse de l'ordinateur …
+Recommandé : jusqu'à {1} Mo (un fichier STEP s'ouvre en 10 secondes environ). Les fichiers plus grands ne sont pas affichés.
+Choisissez au moins un type de fichier.
+L'installation a échoué : {1}
+Voulez-vous vraiment supprimer 3D CAD Preview ?
+3D CAD Preview a été supprimé. Les changements seront visibles après le redémarrage de l'Explorateur.
+Unités :
+millimètres (mm)
+pouces (in)
+OBJ n'a pas d'unité, calcul en mm
+Contours ouverts
+Ouvrir quand même
+Sur la face
+sur la face sélectionnée
+Glisser : pivoter  ·  Clic sur une face : brut posé dessus  ·  Bouton droit : déplacer  ·  Molette : zoom
+Corps issus des fonctions (le corps final n'est pas enregistré dans le fichier)
+Remplir les contours

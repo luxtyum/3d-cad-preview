@@ -1,0 +1,135 @@
+Cắt {1} mm
+Cắt {1} m
+lỗ {1}
+… (tổng {1})
+diện tích {1}
+thép {1} kg cho mỗi mm độ dày
+Chú ý: {1} (vòng tròn đỏ)
+đường viền
+chi tiết
+đường phụ
+đường viền hở
+đường trùng
+không thể đọc tệp
+Chưa đầy đủ: thiếu {1} trên {2} mặt
+Đường tròn  Ø{1}
+Bán kính {1}
+Chu vi {1}
+Cung  R{1}
+Đường kính Ø{1}
+Độ dài cung {1}
+góc {1}
+Đoạn thẳng  {1}
+Đường cong  {1}
+Điểm
+Tâm
+Vị trí
+Đường viền chưa khép kín, dài {1}
+Đường viền: chu vi {1}
+Lớp {1}
+Bo tròn được hiển thị gần đúng: {1}
+tệp không có khối 3D
+định dạng 3D của chương trình này không công khai
+{1}  ·  hình ảnh lưu trong tệp ({2})
+inch
+feet
+Đang tải …
+Không thể xem trước: {1}
+Đang tải … {1} giây
+Kéo: xoay  ·  Nút phải: di chuyển  ·  Con lăn: thu phóng  ·  Nhấp đúp: đặt lại
+Nhấp vào đường: kích thước  ·  Ctrl+nhấp hoặc Ctrl+khung: chọn đường viền  ·  Kéo: di chuyển  ·  Con lăn: thu phóng  ·  Nhấp đúp: vừa khung
+Kéo: di chuyển  ·  Con lăn: thu phóng  ·  Nhấp đúp: vừa khung
+Đẳng cự
+Trước
+Trên
+Phải
+Cạnh
+Vừa khung
+Tối
+Sáng
+Chọn nhiều
+Bỏ chọn
+Phôi
+Hộp
+Tấm
+Trụ
+Tròn
+Theo trục
+Nhỏ nhất
+Lượng dư {1} mm
+Trục {1} mm
+Trục {1}
+không có lượng dư
+lượng dư {1} mm mỗi bên
+tấm {1} × {2} mm
+tròn Ø{1} mm
+không ghi đơn vị, tính theo mm
+hộp {1} × {2} × {3} mm
+trụ Ø{1} × {2} mm
+nhỏ nhất, xiên so với trục
+thẳng hàng với trục
+Phôi: {1}
+Phôi cho phần chọn ({1}):
+Phôi cho phần chọn:
+STL không có đơn vị, tính theo mm
+hoặc {1}
+Giữa hai tâm
+Giữa hai đường song song
+Từ tâm đến đường
+Khoảng cách ngắn nhất
+không thể đọc tệp DWG
+không phải tệp DXF hợp lệ
+bản vẽ không có phần tử hiển thị được
+tệp bị hỏng hoặc bất thường
+tệp trống
+tệp không có hình ảnh và định dạng 3D không công khai
+định dạng tệp không được hỗ trợ
+tệp không có mặt nào
+lưới bị hỏng
+tệp Pro/ENGINEER không có mặt nào
+không phải tệp SAT hợp lệ
+tệp ACIS trống
+tệp ACIS không có mặt được hỗ trợ
+không phải tệp SolidWorks
+tệp không có khối được lưu
+không phải tệp Parasolid
+Tệp lớn hơn giới hạn đã đặt (MB):
+Không thể đọc tệp.
+3D CAD Preview: không thể khởi động chương trình.
+Xem trước đã dừng (mã
+Cài đặt 3D CAD Preview
+Quay lại
+Hủy
+Ngôn ngữ
+Chọn ngôn ngữ cho chương trình và trình cài đặt.
+Tiếp
+File Explorer nên xem trước những tệp nào?
+Ngăn xem trước và hình thu nhỏ trong File Explorer cho các loại tệp đã chọn. Không cần quyền quản trị.
+Chọn tất cả
+Bỏ chọn tất cả
+Cài đặt
+Đang cài đặt …
+Cài đặt hoàn tất.
+Cần khởi động lại File Explorer để thấy thay đổi.
+Khởi động lại File Explorer (khuyên dùng)
+Khởi động lại máy tính
+Để sau
+Hoàn tất
+Kích thước tệp tối đa: {1} MB
+Đang đo tốc độ máy tính …
+Khuyên dùng: tối đa {1} MB (tệp STEP mở trong khoảng 10 giây). Tệp lớn hơn sẽ không hiển thị.
+Hãy chọn ít nhất một loại tệp.
+Cài đặt thất bại: {1}
+Bạn có chắc muốn gỡ 3D CAD Preview?
+Đã gỡ 3D CAD Preview. Thay đổi sẽ hiển thị sau khi khởi động lại File Explorer.
+Đơn vị:
+milimét (mm)
+inch (in)
+OBJ không có đơn vị, tính theo mm
+Đường viền hở
+Vẫn mở
+Theo mặt
+trên mặt đã chọn
+Kéo: xoay  ·  Nhấp vào mặt: phôi trên mặt đó  ·  Nút phải: di chuyển  ·  Con lăn: thu phóng
+Khối từ các tính năng (khối cuối cùng không được lưu trong tệp)
+Tô kín đường viền

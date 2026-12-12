@@ -1,0 +1,70 @@
+# Gradnja in podpis namestitvenega programa (SignPath Foundation, brezplačno za odprto kodo).
+# Zažene se ob oznaki v1.5, v1.6 … ; podpisan .exe se priloži izdaji na GitHubu.
+# Skrivnosti v nastavitvah repozitorija: SIGNPATH_API_TOKEN; spremenljivke: SIGNPATH_ORGANIZATION_ID.
+# Dokler SignPath ni nastavljen (ni skrivnosti), se izdaji priloži nepodpisan .exe.
+name: izdaja
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gradnja:
+    runs-on: ubuntu-24.04
+    env:
+      IMA_PODPIS: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - name: Orodja (clang, lld, llvm)
+        run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+      - name: Preizkusi
+        run: go test ./...
+      - name: Gradnja
+        run: |
+          ln -sf "$(command -v llvm-windres)" /usr/local/bin/llvm-windres-18 || true
+          ./gradi.sh 3D-CAD-Preview-setup.exe
+      - id: nepodpisan
+        uses: actions/upload-artifact@v4
+        with:
+          name: nepodpisan
+          path: 3D-CAD-Preview-setup.exe
+      - name: Podpis (SignPath)
+        if: env.IMA_PODPIS == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: 3d-cad-preview
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: namestitev
+          github-artifact-id: ${{ steps.nepodpisan.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: podpisan
+      - name: Ime datoteke za izdajo
+        run: |
+          mkdir izdaja
+          v="${GITHUB_REF_NAME#v}"
+          if [ "$IMA_PODPIS" = true ]; then src=podpisan/*.exe; else src=3D-CAD-Preview-setup.exe; fi
+          cp $src "izdaja/3D-CAD-Preview-$v-setup.exe"
+          sha256sum izdaja/*.exe
+      - name: Izvorna koda knjižnic LGPL (occt-import-js z Open CASCADE)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          git clone --quiet https://github.com/kovacsv/occt-import-js.git occt-src
+          git -C occt-src checkout --quiet 41e470890ae0f9dc69ac50ffd5fc73e03576f4eb
+          # OCCT se je preselil z git.dev.opencascade.org na GitHub (isti commit d2abb6d8).
+          git -C occt-src -c url.https://github.com/Open-Cascade-SAS/OCCT.git.insteadOf=https://git.dev.opencascade.org/repos/occt.git submodule update --init --recursive --quiet
+          test "$(git -C occt-src/occt rev-parse HEAD)" = d2abb6d844231cb8f29be6894440874a4700e4a5
+          tar --exclude=.git -czf occt-import-js-41e47089-z-OCCT-izvorna-koda.tar.gz occt-src
+      - name: Izdaja
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          body: "3D CAD Preview – preview pane and thumbnails for CAD files in Windows File Explorer. Run 3D-CAD-Preview-*-setup.exe (no administrator rights). The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached. / Predogled in sličice CAD datotek v Raziskovalcu. Zaženi 3D-CAD-Preview-*-setup.exe (brez skrbniških pravic). Izvorna koda knjižnic LGPL je priložena."
+          files: |
+            izdaja/*.exe
+            occt-import-js-41e47089-z-OCCT-izvorna-koda.tar.gz

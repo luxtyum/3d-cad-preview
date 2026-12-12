@@ -1,0 +1,135 @@
+Schnitt {1} mm
+Schnitt {1} m
+Bohrungen {1}
+… (insgesamt {1})
+Fläche {1}
+Stahl {1} kg pro mm Dicke
+Achtung: {1} (rote Kreise)
+Konturen
+Teile
+Hilfslinien
+offene Konturen
+doppelte Linien
+die Datei kann nicht gelesen werden
+Unvollständig: {1} von {2} Flächen fehlen
+Kreis  Ø{1}
+Radius {1}
+Umfang {1}
+Bogen  R{1}
+Durchmesser Ø{1}
+Bogenlänge {1}
+Winkel {1}
+Linie  {1}
+Kurve  {1}
+Punkt
+Mittelpunkt
+Lage
+Kontur ist nicht geschlossen, Länge {1}
+Kontur: Umfang {1}
+Layer {1}
+Rundungen angenähert dargestellt: {1}
+kein 3D-Körper in der Datei
+das 3D-Format dieses Programms ist nicht öffentlich
+{1}  ·  in der Datei gespeichertes Bild ({2})
+Zoll
+Fuß
+Wird geladen …
+Vorschau nicht möglich: {1}
+Wird geladen … {1} s
+Ziehen: drehen  ·  Rechte Taste: verschieben  ·  Mausrad: zoomen  ·  Doppelklick: zurücksetzen
+Linie anklicken: messen  ·  Strg+Klick oder Strg+Rahmen: Konturen wählen  ·  Ziehen: verschieben  ·  Mausrad: zoomen  ·  Doppelklick: einpassen
+Ziehen: verschieben  ·  Mausrad: zoomen  ·  Doppelklick: einpassen
+Isometrie
+Vorne
+Oben
+Rechts
+Kanten
+Einpassen
+Dunkel
+Hell
+Mehrfachauswahl
+Auswahl aufheben
+Rohteil
+Quader
+Platte
+Zylinder
+Kreis
+Achsparallel
+Kleinstes
+Aufmaß {1} mm
+Achse {1} mm
+Achse {1}
+ohne Aufmaß
+Aufmaß {1} mm pro Seite
+Platte {1} × {2} mm
+Kreis Ø{1} mm
+Einheit nicht gespeichert, gerechnet in mm
+Quader {1} × {2} × {3} mm
+Zylinder Ø{1} × {2} mm
+kleinstes, schräg zu den Achsen
+achsparallel
+Rohteil: {1}
+Rohteil für Auswahl ({1}):
+Rohteil für Auswahl:
+STL hat keine Einheit, gerechnet in mm
+oder {1}
+Zwischen Mittelpunkten
+Zwischen Parallelen
+Vom Mittelpunkt zur Linie
+Kürzester Abstand
+die DWG-Datei kann nicht gelesen werden
+keine gültige DXF-Datei
+die Zeichnung enthält keine darstellbaren Elemente
+die Datei ist beschädigt oder ungewöhnlich
+die Datei ist leer
+die Datei enthält kein Bild, und ihr 3D-Format ist nicht öffentlich
+Dateiformat wird nicht unterstützt
+die Datei enthält keine Flächen
+beschädigtes Netz
+die Pro/ENGINEER-Datei enthält keine Flächen
+keine gültige SAT-Datei
+die ACIS-Datei ist leer
+die ACIS-Datei enthält keine unterstützten Flächen
+keine SolidWorks-Datei
+die Datei enthält keinen gespeicherten Körper
+keine Parasolid-Datei
+Die Datei ist größer als das eingestellte Limit (MB):
+Die Datei kann nicht gelesen werden.
+3D CAD Preview: Das Programm kann nicht gestartet werden.
+Die Vorschau wurde beendet (Code
+Installation von 3D CAD Preview
+Zurück
+Abbrechen
+Sprache
+Wählen Sie die Sprache des Programms und der Installation.
+Weiter
+Welche Dateien soll der Explorer anzeigen?
+Vorschaufenster und Miniaturansichten im Explorer für die gewählten Dateitypen. Administratorrechte sind nicht nötig.
+Alle wählen
+Alle abwählen
+Installieren
+Wird installiert …
+Die Installation ist abgeschlossen.
+Damit die Änderungen sichtbar werden, muss der Explorer neu gestartet werden.
+Explorer neu starten (empfohlen)
+Computer neu starten
+Nicht jetzt
+Fertig
+Größte Dateigröße: {1} MB
+Geschwindigkeit des Computers wird gemessen …
+Empfohlen: bis {1} MB (eine STEP-Datei öffnet sich in etwa 10 Sekunden). Größere Dateien werden nicht angezeigt.
+Wählen Sie mindestens einen Dateityp.
+Installation fehlgeschlagen: {1}
+Möchten Sie 3D CAD Preview wirklich entfernen?
+3D CAD Preview wurde entfernt. Die Änderungen werden nach einem Neustart des Explorers sichtbar.
+Maßeinheit:
+Millimeter (mm)
+Zoll (in)
+OBJ hat keine Einheit, gerechnet in mm
+Offene Konturen
+Trotzdem öffnen
+Nach Fläche
+auf der gewählten Fläche
+Ziehen: drehen  ·  Klick auf Fläche: Rohteil darauf  ·  Rechte Taste: verschieben  ·  Mausrad: zoomen
+Körper aus Features (der Endkörper ist nicht in der Datei gespeichert)
+Konturen füllen

@@ -1,0 +1,135 @@
+Griezums {1} mm
+Griezums {1} m
+caurumi {1}
+… (kopā {1})
+laukums {1}
+tērauds {1} kg uz mm biezuma
+Uzmanību: {1} (sarkani apļi)
+kontūras
+detaļas
+palīglīnijas
+atvērtas kontūras
+dubultas līnijas
+failu nevar nolasīt
+Nepilnīgs: trūkst {1} no {2} virsmām
+Aplis  Ø{1}
+Rādiuss {1}
+Apkārtmērs {1}
+Loks  R{1}
+Diametrs Ø{1}
+Loka garums {1}
+leņķis {1}
+Līnija  {1}
+Līkne  {1}
+Punkts
+Centrs
+Novietojums
+Kontūra nav slēgta, garums {1}
+Kontūra: perimetrs {1}
+Slānis {1}
+Noapaļojumi parādīti aptuveni: {1}
+failā nav 3D ķermeņa
+šīs programmas 3D formāts nav publisks
+{1}  ·  failā saglabāts attēls ({2})
+collas
+pēdas
+Ielādē …
+Priekšskatījums nav iespējams: {1}
+Ielādē … {1} s
+Velc: griezt  ·  Labā poga: pārvietot  ·  Ritenis: tālummaiņa  ·  Dubultklikšķis: atiestatīt
+Noklikšķini uz līnijas: izmēri  ·  Ctrl+klikšķis vai Ctrl+rāmis: kontūru izvēle  ·  Velc: pārvietot  ·  Ritenis: tālummaiņa  ·  Dubultklikšķis: ietilpināt
+Velc: pārvietot  ·  Ritenis: tālummaiņa  ·  Dubultklikšķis: ietilpināt
+Izometrija
+No priekšas
+No augšas
+No labās
+Šķautnes
+Ietilpināt
+Tumšs
+Gaišs
+Izvēlēties vairākas
+Notīrīt izvēli
+Sagatave
+Paralēlskaldnis
+Plāksne
+Cilindrs
+Aplis
+Pa asīm
+Mazākā
+Uzlaide {1} mm
+Ass {1} mm
+Ass {1}
+bez uzlaides
+uzlaide {1} mm katrā pusē
+plāksne {1} × {2} mm
+aplis Ø{1} mm
+mērvienība nav norādīta, rēķinu mm
+paralēlskaldnis {1} × {2} × {3} mm
+cilindrs Ø{1} × {2} mm
+mazākā, slīpi pret asīm
+izlīdzināta ar asīm
+Sagatave: {1}
+Sagatave izvēlei ({1}):
+Sagatave izvēlei:
+STL nav mērvienības, rēķinu mm
+vai {1}
+Starp centriem
+Starp paralēlēm
+No centra līdz līnijai
+Īsākais attālums
+DWG failu nevar nolasīt
+nederīgs DXF fails
+zīmējumā nav attēlojamu elementu
+fails ir bojāts vai neparasts
+fails ir tukšs
+failā nav saglabāta attēla, un tā 3D formāts nav publisks
+faila formāts netiek atbalstīts
+failā nav virsmu
+bojāts tīkls
+Pro/ENGINEER failā nav virsmu
+nederīgs SAT fails
+ACIS fails ir tukšs
+ACIS failā nav atbalstītu virsmu
+tas nav SolidWorks fails
+failā nav saglabāta ķermeņa
+tas nav Parasolid fails
+Fails ir lielāks par iestatīto ierobežojumu (MB):
+Failu nevar nolasīt.
+3D CAD Preview: programmu nevar palaist.
+Priekšskatījums apstājās (kods
+3D CAD Preview instalēšana
+Atpakaļ
+Atcelt
+Valoda
+Izvēlieties programmas un instalēšanas valodu.
+Tālāk
+Kādus failus rādīt Failu pārlūkā?
+Priekšskatījuma rūts un sīktēli Failu pārlūkā izvēlētajiem failu tipiem. Administratora tiesības nav vajadzīgas.
+Atlasīt visu
+Notīrīt visu
+Instalēt
+Instalē …
+Instalēšana pabeigta.
+Lai izmaiņas būtu redzamas, jārestartē Failu pārlūks.
+Restartēt Failu pārlūku (ieteicams)
+Restartēt datoru
+Ne tagad
+Pabeigt
+Lielākais faila izmērs: {1} MB
+Mēra datora ātrumu …
+Ieteicams: līdz {1} MB (STEP fails atveras aptuveni 10 sekundēs). Lielāki faili netiek rādīti.
+Izvēlieties vismaz vienu faila tipu.
+Instalēšana neizdevās: {1}
+Vai tiešām noņemt 3D CAD Preview?
+3D CAD Preview ir noņemts. Izmaiņas būs redzamas pēc Failu pārlūka restartēšanas.
+Mērvienības:
+milimetri (mm)
+collas (in)
+OBJ nav mērvienības, rēķinu mm
+Atvērtas kontūras
+Tomēr atvērt
+Pa virsmu
+uz izvēlētās virsmas
+Velc: griezt  ·  Klikšķis uz virsmas: sagatave uz tās  ·  Labā poga: pārvietot  ·  Ritenis: tālummaiņa
+Ķermeņi no elementiem (galīgais ķermenis failā nav saglabāts)
+Aizpildīt kontūras

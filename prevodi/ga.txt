@@ -1,0 +1,135 @@
+Gearradh {1} mm
+Gearradh {1} m
+poill {1}
+… (iomlán {1})
+achar {1}
+cruach {1} kg in aghaidh an mm tiús
+Aire: {1} (ciorcail dhearga)
+comhrianta
+páirteanna
+línte cúnta
+comhrianta oscailte
+línte dúblacha
+ní féidir an comhad a léamh
+Neamhiomlán: {1} as {2} dromchla in easnamh
+Ciorcal  Ø{1}
+Ga {1}
+Imlíne {1}
+Stua  R{1}
+Trastomhas Ø{1}
+Fad an stua {1}
+uillinn {1}
+Líne  {1}
+Cuar  {1}
+Pointe
+Lár
+Suíomh
+Níl an comhrian dúnta, fad {1}
+Comhrian: imlíne {1}
+Ciseal {1}
+Cuair taispeánta go garbh: {1}
+níl corp 3D sa chomhad
+níl formáid 3D an ríomhchláir seo poiblí
+{1}  ·  pictiúr stóráilte sa chomhad ({2})
+orlach
+troigh
+Á lódáil …
+Ní féidir réamhamharc a thaispeáint: {1}
+Á lódáil … {1} s
+Tarraing: rothlaigh  ·  Cnaipe deas: bog  ·  Roth: zúmáil  ·  Déchliceáil: athshocraigh
+Cliceáil líne: tomhais  ·  Ctrl+cliceáil nó Ctrl+fráma: roghnaigh comhrianta  ·  Tarraing: bog  ·  Roth: zúmáil  ·  Déchliceáil: oiriúnaigh
+Tarraing: bog  ·  Roth: zúmáil  ·  Déchliceáil: oiriúnaigh
+Isiméadrach
+Tosach
+Barr
+Deas
+Imill
+Oiriúnaigh
+Dorcha
+Geal
+Roghnaigh níos mó
+Glan an rogha
+Stoc
+Bosca
+Pláta
+Sorcóir
+Ciorcal
+De réir na n-aiseanna
+Is lú
+Liúntas {1} mm
+Ais {1} mm
+Ais {1}
+gan liúntas
+liúntas {1} mm in aghaidh an taoibh
+pláta {1} × {2} mm
+ciorcal Ø{1} mm
+níl aonad stóráilte, ag ríomh in mm
+bosca {1} × {2} × {3} mm
+sorcóir Ø{1} × {2} mm
+is lú, fiar ar na haiseanna
+ailínithe leis na haiseanna
+Stoc: {1}
+Stoc don rogha ({1}):
+Stoc don rogha:
+Níl aonad ag STL, ag ríomh in mm
+nó {1}
+Idir na láir
+Idir línte comhthreomhara
+Ón lár go dtí an líne
+An fad is giorra
+ní féidir an comhad DWG a léamh
+ní comhad DXF bailí é
+níl eilimintí le taispeáint sa líníocht
+tá an comhad damáistithe nó neamhghnách
+tá an comhad folamh
+níl pictiúr sa chomhad agus níl a fhormáid 3D poiblí
+ní thacaítear leis an bhformáid chomhaid
+níl dromchlaí sa chomhad
+mogalra damáistithe
+níl dromchlaí sa chomhad Pro/ENGINEER
+ní comhad SAT bailí é
+tá an comhad ACIS folamh
+níl dromchlaí tacaithe sa chomhad ACIS
+ní comhad SolidWorks é
+níl corp stóráilte sa chomhad
+ní comhad Parasolid é
+Tá an comhad níos mó ná an teorainn (MB):
+Ní féidir an comhad a léamh.
+3D CAD Preview: ní féidir an ríomhchlár a thosú.
+Stop an réamhamharc (cód
+Suiteáil 3D CAD Preview
+Siar
+Cealaigh
+Teanga
+Roghnaigh teanga an ríomhchláir agus na suiteála.
+Ar aghaidh
+Cé na comhaid ba chóir don Taiscéalaí a thaispeáint?
+Pána réamhamhairc agus mionsamhlacha sa Taiscéalaí do na cineálacha roghnaithe. Níl cearta riarthóra ag teastáil.
+Roghnaigh gach ceann
+Glan gach ceann
+Suiteáil
+Á shuiteáil …
+Tá an tsuiteáil críochnaithe.
+Ní mór an Taiscéalaí a atosú chun na hathruithe a fheiceáil.
+Atosaigh an Taiscéalaí (molta)
+Atosaigh an ríomhaire
+Ní anois
+Críochnaigh
+Méid uasta comhaid: {1} MB
+Luas an ríomhaire á thomhas …
+Molta: suas le {1} MB (osclaítear comhad STEP i thart ar 10 soicind). Ní thaispeántar comhaid níos mó.
+Roghnaigh cineál comhaid amháin ar a laghad.
+Theip ar an tsuiteáil: {1}
+An bhfuil tú cinnte gur mian leat 3D CAD Preview a bhaint?
+Baineadh 3D CAD Preview. Beidh na hathruithe le feiceáil tar éis an Taiscéalaí a atosú.
+Aonaid:
+milliméadair (mm)
+orlaí (in)
+Níl aonad ag OBJ, ag ríomh in mm
+Comhrianta oscailte
+Oscail mar sin féin
+De réir aghaidhe
+ar an aghaidh roghnaithe
+Tarraing: rothlaigh  ·  Cliceáil ar aghaidh: stoc uirthi  ·  Cnaipe deas: bog  ·  Roth: zúmáil
+Coirp ó ghnéithe (níl an corp deiridh sábháilte sa chomhad)
+Líon na comhrianta

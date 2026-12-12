@@ -1,0 +1,135 @@
+Corte {1} mm
+Corte {1} m
+agujeros {1}
+… (total {1})
+área {1}
+acero {1} kg por mm de espesor
+Atención: {1} (círculos rojos)
+contornos
+piezas
+líneas auxiliares
+contornos abiertos
+líneas duplicadas
+no se puede leer el archivo
+Incompleto: faltan {1} de {2} caras
+Círculo  Ø{1}
+Radio {1}
+Circunferencia {1}
+Arco  R{1}
+Diámetro Ø{1}
+Longitud del arco {1}
+ángulo {1}
+Línea  {1}
+Curva  {1}
+Punto
+Centro
+Posición
+El contorno no está cerrado, longitud {1}
+Contorno: perímetro {1}
+Capa {1}
+Redondeos mostrados de forma aproximada: {1}
+no hay cuerpo 3D en el archivo
+el formato 3D de este programa no es público
+{1}  ·  imagen guardada en el archivo ({2})
+pulgadas
+pies
+Cargando …
+Vista previa no disponible: {1}
+Cargando … {1} s
+Arrastrar: girar  ·  Botón derecho: desplazar  ·  Rueda: zoom  ·  Doble clic: restablecer
+Clic en una línea: medidas  ·  Ctrl+clic o Ctrl+ventana: seleccionar contornos  ·  Arrastrar: desplazar  ·  Rueda: zoom  ·  Doble clic: ajustar
+Arrastrar: desplazar  ·  Rueda: zoom  ·  Doble clic: ajustar
+Isométrica
+Frente
+Superior
+Derecha
+Aristas
+Ajustar
+Oscuro
+Claro
+Selección múltiple
+Borrar selección
+Material en bruto
+Prisma
+Chapa
+Cilindro
+Círculo
+Según ejes
+Mínimo
+Creces {1} mm
+Eje {1} mm
+Eje {1}
+sin creces
+creces {1} mm por lado
+chapa {1} × {2} mm
+círculo Ø{1} mm
+unidad no indicada, se calcula en mm
+prisma {1} × {2} × {3} mm
+cilindro Ø{1} × {2} mm
+mínimo, oblicuo a los ejes
+alineado con los ejes
+Material en bruto: {1}
+Material en bruto para la selección ({1}):
+Material en bruto para la selección:
+STL no tiene unidad, se calcula en mm
+o {1}
+Entre centros
+Entre paralelas
+Del centro a la línea
+Distancia mínima
+no se puede leer el archivo DWG
+no es un archivo DXF válido
+el dibujo no tiene elementos visibles
+el archivo está dañado o es inusual
+el archivo está vacío
+el archivo no tiene imagen guardada y su formato 3D no es público
+formato de archivo no compatible
+el archivo no contiene caras
+malla dañada
+el archivo Pro/ENGINEER no contiene caras
+no es un archivo SAT válido
+el archivo ACIS está vacío
+el archivo ACIS no tiene caras compatibles
+no es un archivo SolidWorks
+el archivo no contiene un cuerpo guardado
+no es un archivo Parasolid
+El archivo supera el límite establecido (MB):
+No se puede leer el archivo.
+3D CAD Preview: no se puede iniciar el programa.
+La vista previa se detuvo (código
+Instalación de 3D CAD Preview
+Atrás
+Cancelar
+Idioma
+Elija el idioma del programa y de la instalación.
+Siguiente
+¿Qué archivos debe mostrar el Explorador?
+Panel de vista previa y miniaturas en el Explorador para los tipos elegidos. No se necesitan permisos de administrador.
+Seleccionar todo
+Desmarcar todo
+Instalar
+Instalando …
+La instalación ha terminado.
+Para ver los cambios hay que reiniciar el Explorador.
+Reiniciar el Explorador (recomendado)
+Reiniciar el equipo
+Ahora no
+Finalizar
+Tamaño máximo de archivo: {1} MB
+Midiendo la velocidad del equipo …
+Recomendado: hasta {1} MB (un archivo STEP se abre en unos 10 segundos). Los archivos mayores no se muestran.
+Seleccione al menos un tipo de archivo.
+La instalación ha fallado: {1}
+¿Desea quitar 3D CAD Preview?
+3D CAD Preview se ha quitado. Los cambios se verán después de reiniciar el Explorador.
+Unidades:
+milímetros (mm)
+pulgadas (in)
+OBJ no tiene unidad, se calcula en mm
+Contornos abiertos
+Abrir de todos modos
+Según cara
+sobre la cara seleccionada
+Arrastrar: girar  ·  Clic en una cara: material en bruto sobre ella  ·  Botón derecho: desplazar  ·  Rueda: zoom
+Cuerpos de las operaciones (el cuerpo final no está guardado en el archivo)
+Rellenar contornos

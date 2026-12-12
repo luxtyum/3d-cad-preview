@@ -1,0 +1,19 @@
+Branje STEP in IGES: assets/occt.wasm
+
+occt-import-js, Copyright (c) Viktor Kovács (kovacsv)
+https://github.com/kovacsv/occt-import-js (commit 41e470890ae0f9dc69ac50ffd5fc73e03576f4eb)
+Licenca: GNU LGPL 2.1 (LGPL-2.1-occt-import-js.txt)
+
+Open CASCADE Technology, Copyright (c) OPEN CASCADE SAS
+https://dev.opencascade.org
+Licenca: GNU LGPL 2.1 z izjemo Open CASCADE (LGPL-2.1-Open-CASCADE.txt, OCCT_LGPL_EXCEPTION.txt)
+
+Ta program uporablja Open CASCADE Technology. / This software uses Open CASCADE Technology.
+
+Spremembe: dist/occt-import-js.wasm je pretvorjen z orodjem wasm-opt (--translate-to-exnref),
+ukaz je v GRADNJA.md. Knjižnico lahko zamenjate: datoteko occt.wasm postavite v mapo programa
+(%LOCALAPPDATA%\Programs\3D CAD Preview\occt.wasm) ali zamenjajte assets/occt.wasm in program
+zgradite znova z ./gradi.sh. Izvorna koda knjižnice je priložena vsaki izdaji na GitHubu.
+
+You may replace the library: put your own occt.wasm next to 3dcadpreview.exe, or replace
+assets/occt.wasm and rebuild with ./gradi.sh. Library sources are attached to each release.

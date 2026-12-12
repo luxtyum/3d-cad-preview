@@ -1,0 +1,135 @@
+Lõige {1} mm
+Lõige {1} m
+augud {1}
+… (kokku {1})
+pindala {1}
+teras {1} kg paksuse millimeetri kohta
+Tähelepanu: {1} (punased ringid)
+kontuurid
+detailid
+abijooned
+avatud kontuurid
+topeltjooned
+faili ei saa lugeda
+Puudulik: puudub {1} pinda {2}-st
+Ring  Ø{1}
+Raadius {1}
+Ümbermõõt {1}
+Kaar  R{1}
+Läbimõõt Ø{1}
+Kaare pikkus {1}
+nurk {1}
+Joon  {1}
+Kõver  {1}
+Punkt
+Keskpunkt
+Asukoht
+Kontuur ei ole suletud, pikkus {1}
+Kontuur: ümbermõõt {1}
+Kiht {1}
+Ümardused näidatud ligikaudselt: {1}
+failis pole 3D-keha
+selle programmi 3D-vorming pole avalik
+{1}  ·  failis salvestatud pilt ({2})
+tolli
+jalga
+Laadimine …
+Eelvaade pole võimalik: {1}
+Laadimine … {1} s
+Lohista: pööra  ·  Parem nupp: nihuta  ·  Ratas: suumi  ·  Topeltklõps: lähtesta
+Klõpsa joonel: mõõdud  ·  Ctrl+klõps või Ctrl+raam: vali kontuurid  ·  Lohista: nihuta  ·  Ratas: suumi  ·  Topeltklõps: sobita
+Lohista: nihuta  ·  Ratas: suumi  ·  Topeltklõps: sobita
+Isomeetria
+Eest
+Ülalt
+Paremalt
+Servad
+Sobita
+Tume
+Hele
+Vali mitu
+Tühjenda valik
+Toorik
+Risttahukas
+Plaat
+Silinder
+Ring
+Telgede järgi
+Väikseim
+Varu {1} mm
+Telg {1} mm
+Telg {1}
+ilma varuta
+varu {1} mm külje kohta
+plaat {1} × {2} mm
+ring Ø{1} mm
+ühik puudub, arvutan millimeetrites
+risttahukas {1} × {2} × {3} mm
+silinder Ø{1} × {2} mm
+väikseim, telgede suhtes kaldu
+telgedega joondatud
+Toorik: {1}
+Toorik valikule ({1}):
+Toorik valikule:
+STL-il pole ühikut, arvutan millimeetrites
+või {1}
+Keskpunktide vahel
+Paralleelide vahel
+Keskpunktist jooneni
+Lühim kaugus
+DWG-faili ei saa lugeda
+vigane DXF-fail
+joonisel pole kuvatavaid elemente
+fail on kahjustatud või ebatavaline
+fail on tühi
+failis pole salvestatud pilti ja selle 3D-vorming pole avalik
+failivormingut ei toetata
+failis pole pindu
+kahjustatud võrk
+Pro/ENGINEER-failis pole pindu
+vigane SAT-fail
+ACIS-fail on tühi
+ACIS-failis pole toetatud pindu
+see pole SolidWorksi fail
+failis pole salvestatud keha
+see pole Parasolidi fail
+Fail on seatud piirist suurem (MB):
+Faili ei saa lugeda.
+3D CAD Preview: programmi ei saa käivitada.
+Eelvaade peatus (kood
+3D CAD Preview paigaldamine
+Tagasi
+Loobu
+Keel
+Vali programmi ja paigalduse keel.
+Edasi
+Milliseid faile peab File Explorer näitama?
+Eelvaatepaan ja pisipildid File Exploreris valitud failitüüpidele. Administraatori õigusi pole vaja.
+Vali kõik
+Tühjenda kõik
+Paigalda
+Paigaldamine …
+Paigaldus on lõpetatud.
+Muudatuste nägemiseks tuleb File Explorer taaskäivitada.
+Taaskäivita File Explorer (soovitatav)
+Taaskäivita arvuti
+Mitte praegu
+Lõpeta
+Suurim faili suurus: {1} MB
+Mõõdan arvuti kiirust …
+Soovitatav: kuni {1} MB (STEP-fail avaneb umbes 10 sekundiga). Suuremaid faile ei näidata.
+Vali vähemalt üks failitüüp.
+Paigaldus ebaõnnestus: {1}
+Kas soovid tõesti 3D CAD Preview eemaldada?
+3D CAD Preview on eemaldatud. Muudatused on näha pärast File Exploreri taaskäivitamist.
+Mõõtühikud:
+millimeetrid (mm)
+tollid (in)
+OBJ-il pole ühikut, arvutan millimeetrites
+Avatud kontuurid
+Ava ikkagi
+Tahu järgi
+valitud tahul
+Lohista: pööra  ·  Klõps tahul: toorik sellel  ·  Parem nupp: nihuta  ·  Ratas: suumi
+Kehad elementidest (lõplikku keha pole failis salvestatud)
+Täida kontuurid

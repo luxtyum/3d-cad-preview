@@ -1,0 +1,5 @@
+3D CAD Preview
+Copyright (c) 2026 LUXTYUM (luxtyum.si)
+
+Naša koda je pod licenco MIT (LICENSE). LUXTYUM je znak avtorja in imetnika pravic.
+Knjižnice tretjih oseb in njihove licence: GRADNJA.md in mapa licence/.

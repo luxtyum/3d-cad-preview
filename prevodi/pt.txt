@@ -1,0 +1,135 @@
+Corte {1} mm
+Corte {1} m
+furos {1}
+… (total {1})
+área {1}
+aço {1} kg por mm de espessura
+Atenção: {1} (círculos vermelhos)
+contornos
+peças
+linhas auxiliares
+contornos abertos
+linhas duplicadas
+não é possível ler o ficheiro
+Incompleto: faltam {1} de {2} faces
+Círculo  Ø{1}
+Raio {1}
+Perímetro {1}
+Arco  R{1}
+Diâmetro Ø{1}
+Comprimento do arco {1}
+ângulo {1}
+Linha  {1}
+Curva  {1}
+Ponto
+Centro
+Posição
+Contorno não fechado, comprimento {1}
+Contorno: perímetro {1}
+Camada {1}
+Arredondamentos mostrados de forma aproximada: {1}
+não há corpo 3D no ficheiro
+o formato 3D deste programa não é público
+{1}  ·  imagem guardada no ficheiro ({2})
+polegadas
+pés
+A carregar …
+Pré-visualização impossível: {1}
+A carregar … {1} s
+Arrastar: rodar  ·  Botão direito: mover  ·  Roda: zoom  ·  Duplo clique: repor
+Clicar numa linha: medidas  ·  Ctrl+clique ou Ctrl+janela: selecionar contornos  ·  Arrastar: mover  ·  Roda: zoom  ·  Duplo clique: ajustar
+Arrastar: mover  ·  Roda: zoom  ·  Duplo clique: ajustar
+Isométrica
+Frente
+Topo
+Direita
+Arestas
+Ajustar
+Escuro
+Claro
+Seleção múltipla
+Limpar seleção
+Bruto
+Paralelepípedo
+Chapa
+Cilindro
+Círculo
+Pelos eixos
+Mínimo
+Sobremetal {1} mm
+Eixo {1} mm
+Eixo {1}
+sem sobremetal
+sobremetal {1} mm por lado
+chapa {1} × {2} mm
+círculo Ø{1} mm
+unidade não indicada, cálculo em mm
+paralelepípedo {1} × {2} × {3} mm
+cilindro Ø{1} × {2} mm
+mínimo, oblíquo aos eixos
+alinhado com os eixos
+Bruto: {1}
+Bruto para a seleção ({1}):
+Bruto para a seleção:
+STL não tem unidade, cálculo em mm
+ou {1}
+Entre centros
+Entre paralelas
+Do centro à linha
+Distância mínima
+não é possível ler o ficheiro DWG
+não é um ficheiro DXF válido
+o desenho não tem elementos visíveis
+o ficheiro está danificado ou é invulgar
+o ficheiro está vazio
+o ficheiro não tem imagem guardada e o formato 3D não é público
+formato de ficheiro não suportado
+o ficheiro não contém faces
+malha danificada
+o ficheiro Pro/ENGINEER não contém faces
+não é um ficheiro SAT válido
+o ficheiro ACIS está vazio
+o ficheiro ACIS não tem faces suportadas
+não é um ficheiro SolidWorks
+o ficheiro não contém um corpo guardado
+não é um ficheiro Parasolid
+O ficheiro excede o limite definido (MB):
+Não é possível ler o ficheiro.
+3D CAD Preview: não é possível iniciar o programa.
+A pré-visualização parou (código
+Instalação do 3D CAD Preview
+Voltar
+Cancelar
+Idioma
+Escolha o idioma do programa e da instalação.
+Seguinte
+Que ficheiros deve o Explorador mostrar?
+Painel de pré-visualização e miniaturas no Explorador para os tipos escolhidos. Não são precisos direitos de administrador.
+Selecionar tudo
+Desmarcar tudo
+Instalar
+A instalar …
+A instalação terminou.
+Para ver as alterações é preciso reiniciar o Explorador.
+Reiniciar o Explorador (recomendado)
+Reiniciar o computador
+Agora não
+Concluir
+Tamanho máximo do ficheiro: {1} MB
+A medir a velocidade do computador …
+Recomendado: até {1} MB (um ficheiro STEP abre em cerca de 10 segundos). Ficheiros maiores não são mostrados.
+Escolha pelo menos um tipo de ficheiro.
+A instalação falhou: {1}
+Quer mesmo remover o 3D CAD Preview?
+O 3D CAD Preview foi removido. As alterações ficam visíveis após reiniciar o Explorador.
+Unidades:
+milímetros (mm)
+polegadas (in)
+OBJ não tem unidade, cálculo em mm
+Contornos abertos
+Abrir mesmo assim
+Pela face
+na face selecionada
+Arrastar: rodar  ·  Clique numa face: bruto sobre ela  ·  Botão direito: mover  ·  Roda: zoom
+Corpos das operações (o corpo final não está guardado no ficheiro)
+Preencher contornos

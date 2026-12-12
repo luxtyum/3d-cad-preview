@@ -1,0 +1,135 @@
+Potong {1} mm
+Potong {1} m
+lubang {1}
+… (total {1})
+luas {1}
+baja {1} kg per mm ketebalan
+Perhatian: {1} (lingkaran merah)
+kontur
+komponen
+garis bantu
+kontur terbuka
+garis ganda
+berkas tidak dapat dibaca
+Tidak lengkap: {1} dari {2} permukaan hilang
+Lingkaran  Ø{1}
+Jari-jari {1}
+Keliling {1}
+Busur  R{1}
+Diameter Ø{1}
+Panjang busur {1}
+sudut {1}
+Garis  {1}
+Kurva  {1}
+Titik
+Pusat
+Posisi
+Kontur tidak tertutup, panjang {1}
+Kontur: keliling {1}
+Lapisan {1}
+Fillet ditampilkan secara perkiraan: {1}
+tidak ada benda 3D dalam berkas
+format 3D program ini tidak terbuka untuk umum
+{1}  ·  gambar yang tersimpan dalam berkas ({2})
+inci
+kaki
+Memuat …
+Pratinjau tidak dapat ditampilkan: {1}
+Memuat … {1} dtk
+Seret: putar  ·  Tombol kanan: geser  ·  Roda: perbesar  ·  Klik ganda: atur ulang
+Klik garis: ukuran  ·  Ctrl+klik atau Ctrl+bingkai: pilih kontur  ·  Seret: geser  ·  Roda: perbesar  ·  Klik ganda: paskan
+Seret: geser  ·  Roda: perbesar  ·  Klik ganda: paskan
+Isometrik
+Depan
+Atas
+Kanan
+Tepi
+Paskan
+Gelap
+Terang
+Pilih beberapa
+Hapus pilihan
+Bahan baku
+Balok
+Pelat
+Silinder
+Lingkaran
+Searah sumbu
+Terkecil
+Kelonggaran {1} mm
+Sumbu {1} mm
+Sumbu {1}
+tanpa kelonggaran
+kelonggaran {1} mm per sisi
+pelat {1} × {2} mm
+lingkaran Ø{1} mm
+satuan tidak tercatat, dihitung dalam mm
+balok {1} × {2} × {3} mm
+silinder Ø{1} × {2} mm
+terkecil, miring terhadap sumbu
+sejajar dengan sumbu
+Bahan baku: {1}
+Bahan baku untuk pilihan ({1}):
+Bahan baku untuk pilihan:
+STL tidak punya satuan, dihitung dalam mm
+atau {1}
+Antara pusat
+Antara garis sejajar
+Dari pusat ke garis
+Jarak terpendek
+berkas DWG tidak dapat dibaca
+bukan berkas DXF yang valid
+gambar tidak memiliki elemen yang dapat ditampilkan
+berkas rusak atau tidak biasa
+berkas kosong
+berkas tidak menyimpan gambar dan format 3D-nya tidak terbuka
+format berkas tidak didukung
+berkas tidak berisi permukaan
+mesh rusak
+berkas Pro/ENGINEER tidak berisi permukaan
+bukan berkas SAT yang valid
+berkas ACIS kosong
+berkas ACIS tidak memiliki permukaan yang didukung
+bukan berkas SolidWorks
+berkas tidak berisi benda yang tersimpan
+bukan berkas Parasolid
+Berkas lebih besar dari batas yang diatur (MB):
+Berkas tidak dapat dibaca.
+3D CAD Preview: program tidak dapat dijalankan.
+Pratinjau berhenti (kode
+Penginstalan 3D CAD Preview
+Kembali
+Batal
+Bahasa
+Pilih bahasa program dan penginstalan.
+Berikutnya
+Berkas apa yang perlu dipratinjau File Explorer?
+Panel pratinjau dan gambar mini di File Explorer untuk jenis berkas yang dipilih. Tidak perlu hak administrator.
+Pilih semua
+Hapus semua
+Instal
+Menginstal …
+Penginstalan selesai.
+File Explorer perlu dimulai ulang agar perubahan terlihat.
+Mulai ulang File Explorer (disarankan)
+Mulai ulang komputer
+Nanti
+Selesai
+Ukuran berkas maksimum: {1} MB
+Mengukur kecepatan komputer …
+Disarankan: hingga {1} MB (berkas STEP terbuka dalam sekitar 10 detik). Berkas yang lebih besar tidak ditampilkan.
+Pilih setidaknya satu jenis berkas.
+Penginstalan gagal: {1}
+Yakin ingin menghapus 3D CAD Preview?
+3D CAD Preview telah dihapus. Perubahan terlihat setelah File Explorer dimulai ulang.
+Satuan:
+milimeter (mm)
+inci (in)
+OBJ tidak punya satuan, dihitung dalam mm
+Kontur terbuka
+Tetap buka
+Menurut muka
+pada muka yang dipilih
+Seret: putar  ·  Klik sebuah muka: bahan baku di atasnya  ·  Tombol kanan: geser  ·  Roda: perbesar
+Benda dari fitur (benda akhir tidak tersimpan dalam berkas)
+Isi kontur

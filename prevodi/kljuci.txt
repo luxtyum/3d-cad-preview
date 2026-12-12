@@ -1,0 +1,135 @@
+Rez {1} mm
+Rez {1} m
+luknje {1}
+… (skupaj {1})
+površina {1}
+jeklo {1} kg na mm debeline
+Pozor: {1} (rdeči krogi)
+kontur
+kosov
+pomožnih črt
+nesklenjenih kontur
+podvojenih črt
+datoteke ni mogoče prebrati
+Nepopolno: manjka {1} od {2} ploskev
+Krog  Ø{1}
+Polmer {1}
+Obseg {1}
+Lok  R{1}
+Premer Ø{1}
+Dolžina loka {1}
+kot {1}
+Črta  {1}
+Krivulja  {1}
+Točka
+Središče
+Lega
+Kontura ni sklenjena, dolžina {1}
+Kontura: obseg {1}
+Sloj {1}
+Približno prikazane zaokrožitve: {1}
+3D-telesa ni v datoteki
+3D-zapis tega programa ni javen
+{1}  ·  slika, shranjena v datoteki ({2})
+palcev
+čevljev
+Nalagam …
+Predogled ni mogoč: {1}
+Nalagam … {1} s
+Vleci: vrti  ·  Desni gumb: premik  ·  Kolešček: povečava  ·  Dvoklik: ponastavi
+Klikni črto: mere  ·  Ctrl+klik ali Ctrl+okno: izbor kontur  ·  Vleci: premik  ·  Kolešček: povečava  ·  Dvoklik: prilagodi
+Vleci: premik  ·  Kolešček: povečava  ·  Dvoklik: prilagodi
+Izometrija
+Spredaj
+Zgoraj
+Desno
+Robovi
+Prilagodi
+Temno
+Svetlo
+Izberi več
+Počisti izbor
+Surovec
+Kvader
+Plošča
+Valj
+Krog
+Po oseh
+Najmanjši
+Dodatek {1} mm
+Os {1} mm
+Os {1}
+brez dodatka
+dodatek {1} mm na stran
+plošča {1} × {2} mm
+krog Ø{1} mm
+enota ni zapisana, računam v mm
+kvader {1} × {2} × {3} mm
+valj Ø{1} × {2} mm
+najmanjši, poševno na osi
+poravnan z osmi
+Surovec: {1}
+Surovec za izbor ({1}): 
+Surovec za izbor: 
+STL nima enote, računam v mm
+ali {1}
+Med središčema
+Med vzporednicama
+Od središča do črte
+Najkrajša razdalja
+datoteke DWG ni mogoče prebrati
+to ni veljavna datoteka DXF
+v risbi ni prikazljivih elementov
+datoteka je poškodovana ali neobičajna
+datoteka je prazna
+v datoteki ni shranjene slike, 3D-zapis pa ni javen
+oblika datoteke ni podprta
+v datoteki ni ploskev
+poškodovana mreža
+v datoteki Pro/ENGINEER ni ploskev
+to ni veljavna datoteka SAT
+datoteka ACIS je prazna
+v datoteki ACIS ni podprtih ploskev
+to ni datoteka SolidWorks
+v datoteki ni shranjenega telesa
+to ni datoteka Parasolid
+Datoteka je večja od nastavljene meje (MB): 
+Datoteke ni mogoče prebrati.
+3D CAD Preview: programa ni mogoče zagnati.
+Predogled se je ustavil (koda 
+Namestitev programa 3D CAD Preview
+Nazaj
+Prekliči
+Jezik
+Izberi jezik programa in namestitve.
+Naprej
+Katere datoteke naj Raziskovalec prikazuje?
+Predogled in sličice v Raziskovalcu za izbrane vrste datotek. Skrbniške pravice niso potrebne.
+Izberi vse
+Počisti vse
+Namesti
+Nameščam …
+Namestitev je končana.
+Da se spremembe pokažejo, je treba znova zagnati Raziskovalca.
+Znova zaženi Raziskovalca (priporočeno)
+Znova zaženi računalnik
+Ne zdaj
+Končaj
+Največja velikost datoteke: {1} MB
+Merim hitrost računalnika …
+Priporočeno: do {1} MB (datoteka STEP se odpre v približno 10 sekundah). Večje datoteke se ne prikažejo.
+Izberi vsaj eno vrsto datotek.
+Namestitev ni uspela: {1}
+Ali res želiš odstraniti 3D CAD Preview?
+3D CAD Preview je odstranjen. Spremembe bodo vidne po ponovnem zagonu Raziskovalca.
+Enote mer:
+milimetri (mm)
+palci (in)
+OBJ nima enote, računam v mm
+Nesklenjene
+Vseeno odpri
+Po ploskvi
+na izbrani ploskvi
+Vleci: vrti  ·  Klik na ploskev: surovec na njej  ·  Desni gumb: premik  ·  Kolešček: povečava
+Telesa iz značilk (končno telo v datoteki ni shranjeno)
+Zapolni konture

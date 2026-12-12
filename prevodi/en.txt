@@ -1,0 +1,135 @@
+Cut {1} mm
+Cut {1} m
+holes {1}
+… (total {1})
+area {1}
+steel {1} kg per mm of thickness
+Warning: {1} (red circles)
+contours
+parts
+auxiliary lines
+open contours
+duplicate lines
+the file cannot be read
+Incomplete: {1} of {2} faces missing
+Circle  Ø{1}
+Radius {1}
+Circumference {1}
+Arc  R{1}
+Diameter Ø{1}
+Arc length {1}
+angle {1}
+Line  {1}
+Curve  {1}
+Point
+Centre
+Position
+Contour is not closed, length {1}
+Contour: perimeter {1}
+Layer {1}
+Fillets shown approximately: {1}
+no 3D body in the file
+this program's 3D format is not public
+{1}  ·  picture stored in the file ({2})
+in
+ft
+Loading …
+Preview not possible: {1}
+Loading … {1} s
+Drag: rotate  ·  Right button: pan  ·  Wheel: zoom  ·  Double-click: reset
+Click a line: measure  ·  Ctrl+click or Ctrl+drag: select contours  ·  Drag: pan  ·  Wheel: zoom  ·  Double-click: fit
+Drag: pan  ·  Wheel: zoom  ·  Double-click: fit
+Isometric
+Front
+Top
+Right
+Edges
+Fit
+Dark
+Light
+Select more
+Clear selection
+Stock
+Box
+Plate
+Cylinder
+Circle
+Axis-aligned
+Smallest
+Allowance {1} mm
+Axis {1} mm
+Axis {1}
+no allowance
+allowance {1} mm per side
+plate {1} × {2} mm
+circle Ø{1} mm
+unit not stored, assuming mm
+box {1} × {2} × {3} mm
+cylinder Ø{1} × {2} mm
+smallest, oblique to the axes
+aligned with the axes
+Stock: {1}
+Stock for selection ({1}):
+Stock for selection:
+STL has no unit, assuming mm
+or {1}
+Between centres
+Between parallel lines
+From centre to line
+Shortest distance
+the DWG file cannot be read
+not a valid DXF file
+the drawing has no displayable elements
+the file is damaged or unusual
+the file is empty
+the file has no stored picture and its 3D format is not public
+file format not supported
+the file contains no faces
+damaged mesh
+the Pro/ENGINEER file contains no faces
+not a valid SAT file
+the ACIS file is empty
+the ACIS file has no supported faces
+not a SolidWorks file
+the file contains no stored body
+not a Parasolid file
+The file is larger than the set limit (MB):
+The file cannot be read.
+3D CAD Preview: the program cannot be started.
+The preview stopped (code
+3D CAD Preview setup
+Back
+Cancel
+Language
+Choose the language of the program and the setup.
+Next
+Which files should File Explorer preview?
+Preview pane and thumbnails in File Explorer for the selected file types. No administrator rights are needed.
+Select all
+Clear all
+Install
+Installing …
+Setup is complete.
+File Explorer has to be restarted for the changes to appear.
+Restart File Explorer (recommended)
+Restart the computer
+Not now
+Finish
+Largest file size: {1} MB
+Measuring the speed of this computer …
+Recommended: up to {1} MB (a STEP file opens in about 10 seconds). Larger files are not shown.
+Select at least one file type.
+Setup failed: {1}
+Do you really want to remove 3D CAD Preview?
+3D CAD Preview has been removed. The changes will be visible after File Explorer is restarted.
+Units:
+millimetres (mm)
+inches (in)
+OBJ has no unit, assuming mm
+Open contours
+Open anyway
+On face
+on the selected face
+Drag: rotate  ·  Click a face: stock on it  ·  Right button: pan  ·  Wheel: zoom
+Bodies from features (the final body is not stored in the file)
+Fill Closed Loops

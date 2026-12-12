@@ -1,0 +1,115 @@
+--- ../../../dep/wazero/internal/engine/wazevo/call_engine.go	2026-12-10 20:33:46.959132592 +0100
++++ internal/engine/wazevo/call_engine.go	2026-12-10 20:59:25.209605182 +0100
+@@ -619,9 +619,10 @@
+ 			me := mod.Engine.(*moduleEngine)
+ 			info := &me.parent.tryTableInfo[tryTableID]
+ 			returnAddress := c.execCtx.goCallReturnAddress
+-			oldTop, oldSp := c.stackTop, uintptr(unsafe.Pointer(c.execCtx.stackPointerBeforeGoCall))
+-			newSP, newFP, newTop, newStack := c.cloneStack(uintptr(len(c.stack)) + 16)
+-			adjustClonedStack(oldSp, oldTop, newSP, newFP, newTop)
++			// 3D CAD Preview: only the frames that the try body can modify are saved (the
++			// function with the try_table and the trampoline below it), not the whole stack.
++			newSP := uintptr(unsafe.Pointer(c.execCtx.stackPointerBeforeGoCall))
++			newFP, newTop := c.execCtx.framePointerBeforeGoCall, c.stackTop
+ 
+ 			// Allocate a heap buffer for locals so handlers can read throw-time values.
+ 			// Nested try_tables in the same function (ReuseLocals) share the enclosing handler's save area.
+@@ -631,17 +632,19 @@
+ 				c.execCtx.localsSaveAreaPtr = uintptr(unsafe.Pointer(&saveArea[0]))
+ 			}
+ 
+-			c.tryHandlers = append(c.tryHandlers, tryHandler{
+-				sp:             newSP,
+-				fp:             newFP,
+-				top:            newTop,
+-				returnAddress:  returnAddress,
+-				savedRegisters: c.execCtx.savedRegisters,
+-				stack:          newStack,
+-				catchClauses:   info.CatchClauses,
+-				moduleInstance: mod,
+-				localsSaveArea: saveArea,
+-			})
++			// Handler records and their buffers are reused; only the registers that
++			// compiled code can save (at most savedRegistersUsed) are copied.
++			n := len(c.tryHandlers)
++			if n < cap(c.tryHandlers) {
++				c.tryHandlers = c.tryHandlers[:n+1]
++			} else {
++				c.tryHandlers = append(c.tryHandlers, tryHandler{})
++			}
++			h := &c.tryHandlers[n]
++			h.stack = c.saveFrames(h.stack[:0], newSP, newFP)
++			h.sp, h.fp, h.top, h.returnAddress = newSP, newFP, newTop, returnAddress
++			copy(h.savedRegisters[:savedRegistersUsed], c.execCtx.savedRegisters[:savedRegistersUsed])
++			h.catchClauses, h.moduleInstance, h.localsSaveArea = info.CatchClauses, mod, saveArea
+ 			// Set clauseIdx = -1 (no exception) in execCtx for the compiled code
+ 			// to read after the trampoline returns.
+ 			c.execCtx.caughtExceptionClauseIdx = -1
+@@ -694,16 +697,14 @@
+ 				// Store the caught exception so handler code can read params.
+ 				c.pendingException = exn
+ 
+-				// Restore the cloned stack (like snapshot.doRestore).
+-				spp := *(**uint64)(unsafe.Pointer(&h.sp))
+-				c.stack = h.stack
+-				c.stackTop = h.top
++				// Restore the saved frames into the current stack.
++				newSP, newFP := c.restoreFrames(h)
++				spp := *(**uint64)(unsafe.Pointer(&newSP))
+ 				ec := &c.execCtx
+-				ec.stackBottomPtr = &c.stack[0]
+ 				ec.stackPointerBeforeGoCall = spp
+-				ec.framePointerBeforeGoCall = h.fp
++				ec.framePointerBeforeGoCall = newFP
+ 				ec.goCallReturnAddress = h.returnAddress
+-				ec.savedRegisters = h.savedRegisters
++				copy(ec.savedRegisters[:savedRegistersUsed], h.savedRegisters[:savedRegistersUsed])
+ 
+ 				// Set the matched clause index in execCtx for compiled code to read.
+ 				ec.caughtExceptionClauseIdx = int64(clauseIdx)
+@@ -714,6 +715,45 @@
+ 	return false
+ }
+ 
++// saveFrames copies the stack from sp up to and including the frame link two frames
++// above fp. Frames further up cannot change while the try body is running.
++const savedRegistersUsed = 32
++
++func (c *callEngine) saveFrames(buf []byte, sp, fp uintptr) []byte {
++	end := fp
++	for i := 0; i < 2; i++ {
++		v := uintptr(*(*uint64)(unsafe.Pointer(end))) //nolint
++		if v <= end || v >= c.stackTop {
++			break
++		}
++		end = v
++	}
++	end += 16
++	if end > c.stackTop {
++		end = c.stackTop
++	}
++	return append(buf, unsafe.Slice((*byte)(unsafe.Pointer(sp)), end-sp)...) //nolint
++}
++
++// restoreFrames writes the saved frames back. The stack may have been moved by growStack
++// since they were saved, so the linked frame pointers are relocated.
++func (c *callEngine) restoreFrames(h *tryHandler) (sp, fp uintptr) {
++	delta := c.stackTop - h.top
++	sp, fp = h.sp+delta, h.fp+delta
++	copy(unsafe.Slice((*byte)(unsafe.Pointer(sp)), len(h.stack)), h.stack) //nolint
++	if delta != 0 {
++		for p := fp; p >= sp && p+8 <= sp+uintptr(len(h.stack)); {
++			v := (*uint64)(unsafe.Pointer(p)) //nolint
++			if *v == 0 {
++				break
++			}
++			*v += uint64(delta)
++			p = uintptr(*v)
++		}
++	}
++	return
++}
++
+ // restoreLocalsSaveAreaPtr walks tryHandlers from index `from` downward
+ // and sets localsSaveAreaPtr to the first handler that owns a save area,
+ // or clears it if none is found.

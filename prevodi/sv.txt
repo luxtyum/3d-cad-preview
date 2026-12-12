@@ -1,0 +1,135 @@
+Snitt {1} mm
+Snitt {1} m
+hål {1}
+… (totalt {1})
+area {1}
+stål {1} kg per mm tjocklek
+Obs: {1} (röda cirklar)
+konturer
+delar
+hjälplinjer
+öppna konturer
+dubbla linjer
+filen kan inte läsas
+Ofullständig: {1} av {2} ytor saknas
+Cirkel  Ø{1}
+Radie {1}
+Omkrets {1}
+Båge  R{1}
+Diameter Ø{1}
+Båglängd {1}
+vinkel {1}
+Linje  {1}
+Kurva  {1}
+Punkt
+Centrum
+Läge
+Konturen är inte sluten, längd {1}
+Kontur: omkrets {1}
+Lager {1}
+Rundningar visas ungefärligt: {1}
+ingen 3D-kropp i filen
+programmets 3D-format är inte offentligt
+{1}  ·  bild sparad i filen ({2})
+tum
+fot
+Läser in …
+Förhandsvisning inte möjlig: {1}
+Läser in … {1} s
+Dra: rotera  ·  Höger knapp: panorera  ·  Hjul: zooma  ·  Dubbelklick: återställ
+Klicka på en linje: mått  ·  Ctrl+klick eller Ctrl+ram: välj konturer  ·  Dra: panorera  ·  Hjul: zooma  ·  Dubbelklick: anpassa
+Dra: panorera  ·  Hjul: zooma  ·  Dubbelklick: anpassa
+Isometrisk
+Fram
+Ovan
+Höger
+Kanter
+Anpassa
+Mörk
+Ljus
+Välj flera
+Rensa urval
+Ämne
+Rätblock
+Plåt
+Cylinder
+Cirkel
+Längs axlarna
+Minsta
+Tillägg {1} mm
+Axel {1} mm
+Axel {1}
+utan tillägg
+tillägg {1} mm per sida
+plåt {1} × {2} mm
+cirkel Ø{1} mm
+enhet saknas, räknar i mm
+rätblock {1} × {2} × {3} mm
+cylinder Ø{1} × {2} mm
+minsta, snett mot axlarna
+i linje med axlarna
+Ämne: {1}
+Ämne för urval ({1}):
+Ämne för urval:
+STL saknar enhet, räknar i mm
+eller {1}
+Mellan centrum
+Mellan parallella linjer
+Från centrum till linje
+Kortaste avstånd
+DWG-filen kan inte läsas
+ogiltig DXF-fil
+ritningen saknar visningsbara element
+filen är skadad eller ovanlig
+filen är tom
+filen saknar sparad bild och dess 3D-format är inte offentligt
+filformatet stöds inte
+filen innehåller inga ytor
+skadat nät
+Pro/ENGINEER-filen innehåller inga ytor
+ogiltig SAT-fil
+ACIS-filen är tom
+ACIS-filen saknar ytor som stöds
+inte en SolidWorks-fil
+filen innehåller ingen sparad kropp
+inte en Parasolid-fil
+Filen är större än den inställda gränsen (MB):
+Filen kan inte läsas.
+3D CAD Preview: programmet kan inte startas.
+Förhandsvisningen stoppades (kod
+Installation av 3D CAD Preview
+Tillbaka
+Avbryt
+Språk
+Välj språk för programmet och installationen.
+Nästa
+Vilka filer ska Utforskaren visa?
+Förhandsgranskning och miniatyrer i Utforskaren för valda filtyper. Administratörsrättigheter behövs inte.
+Markera alla
+Avmarkera alla
+Installera
+Installerar …
+Installationen är klar.
+Utforskaren måste startas om för att ändringarna ska synas.
+Starta om Utforskaren (rekommenderas)
+Starta om datorn
+Inte nu
+Slutför
+Största filstorlek: {1} MB
+Mäter datorns hastighet …
+Rekommenderat: upp till {1} MB (en STEP-fil öppnas på cirka 10 sekunder). Större filer visas inte.
+Välj minst en filtyp.
+Installationen misslyckades: {1}
+Vill du verkligen ta bort 3D CAD Preview?
+3D CAD Preview har tagits bort. Ändringarna syns efter att Utforskaren startats om.
+Enheter:
+millimeter (mm)
+tum (in)
+OBJ saknar enhet, räknar i mm
+Öppna konturer
+Öppna ändå
+Efter yta
+på den valda ytan
+Dra: rotera  ·  Klicka på en yta: ämne på den  ·  Höger knapp: panorera  ·  Hjul: zooma
+Kroppar från features (den slutliga kroppen finns inte sparad i filen)
+Fyll konturer

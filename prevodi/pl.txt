@@ -1,0 +1,135 @@
+Cięcie {1} mm
+Cięcie {1} m
+otwory {1}
+… (razem {1})
+pole {1}
+stal {1} kg na mm grubości
+Uwaga: {1} (czerwone koła)
+kontury
+części
+linie pomocnicze
+otwarte kontury
+zdublowane linie
+nie można odczytać pliku
+Niekompletny: brakuje {1} z {2} ścian
+Okrąg  Ø{1}
+Promień {1}
+Obwód {1}
+Łuk  R{1}
+Średnica Ø{1}
+Długość łuku {1}
+kąt {1}
+Linia  {1}
+Krzywa  {1}
+Punkt
+Środek
+Położenie
+Kontur nie jest zamknięty, długość {1}
+Kontur: obwód {1}
+Warstwa {1}
+Zaokrąglenia pokazane w przybliżeniu: {1}
+w pliku nie ma bryły 3D
+format 3D tego programu nie jest publiczny
+{1}  ·  obraz zapisany w pliku ({2})
+cali
+stóp
+Wczytywanie …
+Podgląd niemożliwy: {1}
+Wczytywanie … {1} s
+Przeciągnij: obrót  ·  Prawy przycisk: przesuń  ·  Kółko: powiększenie  ·  Dwuklik: resetuj
+Kliknij linię: wymiary  ·  Ctrl+klik lub Ctrl+ramka: wybór konturów  ·  Przeciągnij: przesuń  ·  Kółko: powiększenie  ·  Dwuklik: dopasuj
+Przeciągnij: przesuń  ·  Kółko: powiększenie  ·  Dwuklik: dopasuj
+Izometria
+Przód
+Góra
+Prawo
+Krawędzie
+Dopasuj
+Ciemny
+Jasny
+Wybierz więcej
+Wyczyść wybór
+Półfabrykat
+Prostopadłościan
+Blacha
+Walec
+Okrąg
+Wzdłuż osi
+Najmniejszy
+Naddatek {1} mm
+Oś {1} mm
+Oś {1}
+bez naddatku
+naddatek {1} mm na stronę
+blacha {1} × {2} mm
+okrąg Ø{1} mm
+jednostka nie zapisana, liczę w mm
+prostopadłościan {1} × {2} × {3} mm
+walec Ø{1} × {2} mm
+najmniejszy, ukośnie do osi
+wyrównany do osi
+Półfabrykat: {1}
+Półfabrykat dla wyboru ({1}):
+Półfabrykat dla wyboru:
+STL nie ma jednostki, liczę w mm
+lub {1}
+Między środkami
+Między równoległymi
+Od środka do linii
+Najkrótsza odległość
+nie można odczytać pliku DWG
+nieprawidłowy plik DXF
+rysunek nie zawiera elementów do wyświetlenia
+plik jest uszkodzony lub nietypowy
+plik jest pusty
+plik nie zawiera obrazu, a jego format 3D nie jest publiczny
+nieobsługiwany format pliku
+plik nie zawiera ścian
+uszkodzona siatka
+plik Pro/ENGINEER nie zawiera ścian
+nieprawidłowy plik SAT
+plik ACIS jest pusty
+plik ACIS nie zawiera obsługiwanych ścian
+to nie jest plik SolidWorks
+plik nie zawiera zapisanej bryły
+to nie jest plik Parasolid
+Plik jest większy od ustawionego limitu (MB):
+Nie można odczytać pliku.
+3D CAD Preview: nie można uruchomić programu.
+Podgląd zatrzymał się (kod
+Instalacja programu 3D CAD Preview
+Wstecz
+Anuluj
+Język
+Wybierz język programu i instalacji.
+Dalej
+Które pliki ma pokazywać Eksplorator?
+Okienko podglądu i miniatury w Eksploratorze dla wybranych typów plików. Uprawnienia administratora nie są potrzebne.
+Zaznacz wszystko
+Odznacz wszystko
+Zainstaluj
+Instalowanie …
+Instalacja zakończona.
+Aby zmiany były widoczne, trzeba ponownie uruchomić Eksplorator.
+Uruchom ponownie Eksplorator (zalecane)
+Uruchom ponownie komputer
+Nie teraz
+Zakończ
+Największy rozmiar pliku: {1} MB
+Mierzę szybkość komputera …
+Zalecane: do {1} MB (plik STEP otwiera się w około 10 sekund). Większe pliki nie są pokazywane.
+Wybierz co najmniej jeden typ pliku.
+Instalacja nie powiodła się: {1}
+Czy na pewno usunąć 3D CAD Preview?
+3D CAD Preview został usunięty. Zmiany będą widoczne po ponownym uruchomieniu Eksploratora.
+Jednostki:
+milimetry (mm)
+cale (in)
+OBJ nie ma jednostki, liczę w mm
+Otwarte kontury
+Otwórz mimo to
+Według ściany
+na wybranej ścianie
+Przeciągnij: obrót  ·  Klik na ścianę: półfabrykat na niej  ·  Prawy przycisk: przesuń  ·  Kółko: powiększenie
+Bryły z operacji (bryła końcowa nie jest zapisana w pliku)
+Wypełnij kontury

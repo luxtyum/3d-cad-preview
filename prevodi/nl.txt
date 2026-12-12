@@ -1,0 +1,135 @@
+Snede {1} mm
+Snede {1} m
+gaten {1}
+… (totaal {1})
+oppervlakte {1}
+staal {1} kg per mm dikte
+Let op: {1} (rode cirkels)
+contouren
+delen
+hulplijnen
+open contouren
+dubbele lijnen
+het bestand kan niet worden gelezen
+Onvolledig: {1} van {2} vlakken ontbreken
+Cirkel  Ø{1}
+Straal {1}
+Omtrek {1}
+Boog  R{1}
+Diameter Ø{1}
+Booglengte {1}
+hoek {1}
+Lijn  {1}
+Curve  {1}
+Punt
+Middelpunt
+Positie
+Contour is niet gesloten, lengte {1}
+Contour: omtrek {1}
+Laag {1}
+Afrondingen bij benadering weergegeven: {1}
+geen 3D-lichaam in het bestand
+het 3D-formaat van dit programma is niet openbaar
+{1}  ·  afbeelding opgeslagen in het bestand ({2})
+inch
+voet
+Laden …
+Voorbeeld niet mogelijk: {1}
+Laden … {1} s
+Slepen: draaien  ·  Rechterknop: verschuiven  ·  Wieltje: zoomen  ·  Dubbelklik: herstellen
+Klik op een lijn: maten  ·  Ctrl+klik of Ctrl+kader: contouren kiezen  ·  Slepen: verschuiven  ·  Wieltje: zoomen  ·  Dubbelklik: passend
+Slepen: verschuiven  ·  Wieltje: zoomen  ·  Dubbelklik: passend
+Isometrisch
+Voor
+Boven
+Rechts
+Randen
+Passend
+Donker
+Licht
+Meer kiezen
+Selectie wissen
+Ruw materiaal
+Balk
+Plaat
+Cilinder
+Cirkel
+Langs assen
+Kleinste
+Toeslag {1} mm
+As {1} mm
+As {1}
+zonder toeslag
+toeslag {1} mm per zijde
+plaat {1} × {2} mm
+cirkel Ø{1} mm
+eenheid niet opgeslagen, gerekend in mm
+balk {1} × {2} × {3} mm
+cilinder Ø{1} × {2} mm
+kleinste, schuin op de assen
+uitgelijnd met de assen
+Ruw materiaal: {1}
+Ruw materiaal voor selectie ({1}):
+Ruw materiaal voor selectie:
+STL heeft geen eenheid, gerekend in mm
+of {1}
+Tussen middelpunten
+Tussen evenwijdige lijnen
+Van middelpunt tot lijn
+Kortste afstand
+het DWG-bestand kan niet worden gelezen
+geen geldig DXF-bestand
+de tekening bevat geen weer te geven elementen
+het bestand is beschadigd of ongebruikelijk
+het bestand is leeg
+het bestand bevat geen afbeelding en het 3D-formaat is niet openbaar
+bestandsformaat wordt niet ondersteund
+het bestand bevat geen vlakken
+beschadigd net
+het Pro/ENGINEER-bestand bevat geen vlakken
+geen geldig SAT-bestand
+het ACIS-bestand is leeg
+het ACIS-bestand bevat geen ondersteunde vlakken
+geen SolidWorks-bestand
+het bestand bevat geen opgeslagen lichaam
+geen Parasolid-bestand
+Het bestand is groter dan de ingestelde limiet (MB):
+Het bestand kan niet worden gelezen.
+3D CAD Preview: het programma kan niet worden gestart.
+Het voorbeeld is gestopt (code
+Installatie van 3D CAD Preview
+Vorige
+Annuleren
+Taal
+Kies de taal van het programma en de installatie.
+Volgende
+Welke bestanden moet Verkenner tonen?
+Voorbeeldvenster en miniaturen in Verkenner voor de gekozen bestandstypen. Beheerdersrechten zijn niet nodig.
+Alles kiezen
+Alles wissen
+Installeren
+Bezig met installeren …
+De installatie is voltooid.
+Verkenner moet opnieuw worden gestart om de wijzigingen te zien.
+Verkenner opnieuw starten (aanbevolen)
+Computer opnieuw starten
+Niet nu
+Voltooien
+Grootste bestandsgrootte: {1} MB
+Snelheid van de computer meten …
+Aanbevolen: tot {1} MB (een STEP-bestand opent in ongeveer 10 seconden). Grotere bestanden worden niet getoond.
+Kies minstens één bestandstype.
+Installatie mislukt: {1}
+Wilt u 3D CAD Preview echt verwijderen?
+3D CAD Preview is verwijderd. De wijzigingen zijn zichtbaar na het opnieuw starten van Verkenner.
+Eenheden:
+millimeter (mm)
+inch (in)
+OBJ heeft geen eenheid, gerekend in mm
+Open contouren
+Toch openen
+Volgens vlak
+op het gekozen vlak
+Slepen: draaien  ·  Klik op een vlak: ruw materiaal erop  ·  Rechterknop: verschuiven  ·  Wieltje: zoomen
+Lichamen uit features (het eindlichaam is niet in het bestand opgeslagen)
+Contouren vullen
