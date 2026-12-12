@@ -622,3 +622,32 @@ pravi lupini:
 | zapisnik | 68 vrednosti; prejšnja vrednost sličic `.stl` (Windows), ki jo je vrnil stari odstranjevalnik ✔ |
 | izbire predogleda | stara namestitev jih ni imela, zato ni česa prenesti |
 | podokno Predogled (DWG, DXF, STEP), ime v vmesniku | uporabnik potrdi: deluje ✔ |
+
+## Preizkus 10: objavljeni paket z GitHuba (13. 12. 2026)
+
+Namestitveni program iz izdaje v1.5.1 na GitHubu (gradnja GitHub Actions iz `164c60e`),
+SHA-256 `06e145efc6ecd582a6f2bc08bca7bb822a92195dcc0b11fe0ba6337e8af18714` (enako kot kaže
+GitHub). Nepodpisan, ker SignPath še ni odobril prijave.
+
+Primerjava z lokalno gradnjo istega commita: `3dcadpreview.exe` je enak bit za bitom, če
+lokalno gradimo z `CGO_ENABLED=0` in z oznako `v1.5.1` v klonu (Go iz nje vzame različico
+modula); brez tega se razlikuje le v podatkih o gradnji. `3dcadpreview.dll` se razlikuje,
+ker GitHub uporablja clang 18 iz Ubuntu 24.04, lokalno pa LLVM 23 – izvorna koda je enaka.
+
+Uporabnik je paket namestil čez preizkus 9 (ista različica). Preverjeno v pravi lupini:
+
+| Preverjanje | Rezultat |
+|---|---|
+| `3dcadpreview.exe` in `.dll` v mapi programa | enaka datotekam iz paketa z GitHuba ✔ |
+| oba CLSID | → `3D CAD Preview\3dcadpreview.dll` ✔ |
+| nastavitve | ohranjene (Jezik=sl, Enota=mm, MaxMB=20) ✔ |
+| vnos za odstranitev | »3D CAD Preview 1.5.1 / LUXTYUM (luxtyum.si)« ✔ |
+| končnice s predogledom | 17/17 ✔ |
+| zapisnik | 68 vrednosti, prejšnja vrednost `.stl` ohranjena ✔ |
+| ostanki starega imena | jih ni ✔ |
+| podpis namestitvenega programa | `NotSigned` (pričakovano) |
+| podokno Predogled | uporabnik potrdi: deluje ✔ |
+
+Opozorila SmartScreen ni bilo, ker je bil paket prenesen z `curl`, ki datoteki ne doda
+oznake izvora iz interneta (Mark of the Web). Ob prenosu z brskalnikom bo Windows do
+podpisa opozoril.
