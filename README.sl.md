@@ -10,6 +10,8 @@
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0D1726?style=for-the-badge&logo=windows" alt="Windows 10 in 11">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/luxtyum/3d-cad-preview?label=licenca&color=29C6E6&style=for-the-badge" alt="Licenca MIT"></a>
 <br>
+<a href="https://github.com/luxtyum/3d-cad-preview/actions/workflows/preizkusi.yml"><img src="https://github.com/luxtyum/3d-cad-preview/actions/workflows/preizkusi.yml/badge.svg?branch=main" alt="Preizkusi"></a>
+<a href="https://github.com/luxtyum/3d-cad-preview/actions/workflows/izdaja.yml"><img src="https://github.com/luxtyum/3d-cad-preview/actions/workflows/izdaja.yml/badge.svg" alt="Gradnja izdaje"></a>
 <img src="https://img.shields.io/badge/jeziki-34-0D1726" alt="34 jezikov">
 <img src="https://img.shields.io/badge/omre%C5%BEje-brez-0D1726" alt="Brez omrežja">
 <img src="https://img.shields.io/badge/skrbni%C5%A1ke%20pravice-niso%20potrebne-0D1726" alt="Brez skrbniških pravic">
@@ -38,6 +40,7 @@ pokažejo model v vseh pogledih map. Brezplačno in odprtokodno, izdelal
 - [Vrste datotek](#vrste-datotek)
 - [Uporaba](#uporaba)
 - [Hitrost](#hitrost)
+- [Znane omejitve](#znane-omejitve)
 - [Zasebnost](#zasebnost)
 - [Gradnja in preizkusi](#gradnja-in-preizkusi)
 - [Licence in viri](#licence-in-viri)
@@ -97,6 +100,10 @@ Vse slike izriše program sam iz naših modelov ([`docs/slike`](docs/slike), skr
 - Odstraniš ga v **Nastavitvah → Aplikacije**; prejšnji predogledi se vrnejo.
 - Dokler namestitveni program ni podpisan, Windows ob zagonu pokaže opozorilo SmartScreen
   (»Več informacij« → »Vseeno zaženi«).
+- **Preverjanje prenosa:** kontrolna vsota SHA-256 je v `SHA256SUMS.txt`, priloženi izdaji
+  (od 1.5.2 naprej; GitHub jo pokaže tudi ob vsaki datoteki). V PowerShellu mora
+  `Get-FileHash .\3D-CAD-Preview-<različica>-setup.exe -Algorithm SHA256` dati isto vrednost.
+- Spremembe vsake različice: [CHANGELOG.md](CHANGELOG.md).
 - Program se je prej imenoval »CAD predogled«; nova namestitev staro samodejno odstrani.
 
 ## Vrste datotek
@@ -162,6 +169,27 @@ model prebere OCCT v WebAssembly (približno 7 s na MB).
 
 Sličice imajo omejitev 45 s. Datotek, večjih od nastavljene največje velikosti
 (privzeto 20 MB), program ne odpre samodejno; podokno ponudi »Vseeno odpri«.
+
+## Znane omejitve
+
+- **Velikost datoteke:** datoteke, večje od nastavljene meje (privzeto **20 MB**, v namestitvi
+  do 500 MB), se ne odprejo samodejno; podokno ponudi »Vseeno odpri«. Sličice se ustavijo
+  po 45 s.
+- **Čas odpiranja:** STEP, IGES, Parasolid, SolidWorks in ACIS bere Open CASCADE v
+  WebAssembly, približno 7 s na MB (veliko hitreje, če je nameščen A3D STEP Preview). Zelo
+  velike datoteke IGES (okoli 100 MB) se ne odprejo. Glej [Hitrost](#hitrost).
+- **Pravi 3D model:** STEP, IGES, ACIS, Parasolid, deli SolidWorks, deli CATIA V5 (prikazna
+  mreža), Pro/ENGINEER do 2001, STL, 3MF, AMF, OBJ; DXF in DWG v 2D.
+- **Samo slika, shranjena v datoteki:** Creo in Pro/ENGINEER 2000i–2001 s stisnjenimi deli,
+  deli SolidWorks brez 3D telesa in nekaj datotek CATIA V5 (3 od 79 preizkušenih) z
+  drugačno tabelo točk.
+- **Ni podprto:** sestavi (.sldasm, .CATProduct) in risbe SolidWorks (.slddrw). Datoteke
+  Creo s številko različice v končnici (`kos.prt.5`) Windows vidi kot `.5`.
+- Zaokrožitve v SolidWorks so približne; stari modeli Pro/ENGINEER nimajo robov.
+- Barve OBJ so samo barve oglišč (datoteke `.mtl` se ne berejo).
+- Namestitveni program še ni podpisan (opozorilo SmartScreen).
+- Preizkus v brskalniku: brez kitajščine, japonščine, korejščine, hindijščine in tajščine
+  (vgrajena pisava teh znakov nima) in brez hitrega jedra.
 
 ## Zasebnost
 

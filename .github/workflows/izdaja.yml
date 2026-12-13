@@ -52,6 +52,26 @@ jobs:
           if [ "$IMA_PODPIS" = true ]; then src=podpisan/*.exe; else src=3D-CAD-Preview-setup.exe; fi
           cp $src "izdaja/3D-CAD-Preview-$v-setup.exe"
           (cd izdaja && sha256sum *.exe | tee SHA256SUMS.txt)
+      - name: Opis izdaje (razdelek iz CHANGELOG.md)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '/^## /{n=($2==v)} n && !/^## /' CHANGELOG.md | sed 's/\r$//' > opis.md
+          test -s opis.md || { echo "CHANGELOG.md nima razdelka za $v"; exit 1; }
+          sed -i 's|(README.md#|(https://github.com/luxtyum/3d-cad-preview/blob/main/README.md#|g' opis.md
+          cat >> opis.md <<KONEC
+
+          **Install / Namestitev:** run \`3D-CAD-Preview-$v-setup.exe\` (no administrator rights). The installer is not code-signed yet, so Windows shows a SmartScreen warning: “More info” → “Run anyway”.
+
+          **Verify the download / Preverjanje prenosa:** the SHA-256 checksum is in \`SHA256SUMS.txt\` below (GitHub also shows it next to the file). In PowerShell:
+
+          \`\`\`
+          Get-FileHash .\\3D-CAD-Preview-$v-setup.exe -Algorithm SHA256
+          \`\`\`
+
+          The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached. Changes of all versions: [CHANGELOG.md](https://github.com/luxtyum/3d-cad-preview/blob/main/CHANGELOG.md). Code signing policy: [SIGNING.md](https://github.com/luxtyum/3d-cad-preview/blob/main/SIGNING.md).
+          KONEC
+          cat opis.md
       - name: Izvorna koda knjižnic LGPL (occt-import-js z Open CASCADE)
         if: startsWith(github.ref, 'refs/tags/')
         run: |
@@ -65,7 +85,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          body: "3D CAD Preview – preview pane and thumbnails for CAD files in Windows File Explorer. Run 3D-CAD-Preview-*-setup.exe (no administrator rights). The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached. / Predogled in sličice CAD datotek v Raziskovalcu. Zaženi 3D-CAD-Preview-*-setup.exe (brez skrbniških pravic). Izvorna koda knjižnic LGPL je priložena. Code signing policy: https://github.com/luxtyum/3d-cad-preview/blob/main/SIGNING.md"
+          body_path: opis.md
           files: |
             izdaja/*.exe
             izdaja/SHA256SUMS.txt

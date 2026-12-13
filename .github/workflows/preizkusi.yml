@@ -1,0 +1,29 @@
+# Preizkusi ob vsakem pošiljanju na main in v zahtevah za združitev: gofmt, go vet, go test.
+# Rezultat kaže značka »tests« na vrhu README.
+name: preizkusi
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preizkusi:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - name: gofmt
+        run: |
+          n=$(gofmt -l $(git ls-files '*.go' | grep -v '^third_party/'))
+          if [ -n "$n" ]; then echo "$n"; exit 1; fi
+      - name: go vet
+        run: |
+          go vet ./...
+          GOOS=windows go vet .
+          GOOS=js GOARCH=wasm go vet .
+      - name: go test
+        run: go test ./...

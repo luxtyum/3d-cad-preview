@@ -651,3 +651,22 @@ Uporabnik je paket namestil čez preizkus 9 (ista različica). Preverjeno v prav
 Opozorila SmartScreen ni bilo, ker je bil paket prenesen z `curl`, ki datoteki ne doda
 oznake izvora iz interneta (Mark of the Web). Ob prenosu z brskalnikom bo Windows do
 podpisa opozoril.
+
+## Preizkus 11: paket 1.5.2, nadgradnja čez 1.5.1 (13. 12. 2026)
+
+Lokalna gradnja `./gradi.sh` (dvakrat enaka, SHA-256
+`678b0e5933c603165ba48db5f6b8b74cf24b463bf078769221a0cc28a994e385`). Novo v programu:
+luknje z enakim premerom so ena skupina, jedro OCCT ločeno od izvajalnika wazero
+(`occt_wazero.go`). Uporabnik je paket namestil čez 1.5.1. Preverjeno v pravi lupini:
+
+| Preverjanje | Rezultat |
+|---|---|
+| `3dcadpreview.exe` in `.dll` v mapi programa | enaka paketu 1.5.2 ✔ |
+| oba CLSID | → `3D CAD Preview\3dcadpreview.dll` ✔ |
+| vnos za odstranitev | »3D CAD Preview / 1.5.2 / LUXTYUM (luxtyum.si)« ✔ |
+| nastavitve | ohranjene (Jezik=sl, Enota=mm, MaxMB=20) ✔ |
+| končnice s predogledom | 17/17 ✔ |
+| ostanki starega imena | jih ni ✔ |
+| podokno Predogled | uporabnik potrdi: deluje ✔ |
+
+Stari datoteki, ki ju je Raziskovalec uporabljal, sta preimenovani v `*.old` (pričakovano).

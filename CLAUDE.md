@@ -11,7 +11,7 @@ surovcem in podatki za razrez. Razvija ga **LUXTYUM (luxtyum.si)** kot odprtokod
 pobudo za širšo javnost.
 
 - Lastnik kode in imetnik pravic: LUXTYUM (luxtyum.si) – glej `NOTICE`.
-- Različica: 1.5.1 (`main.go` → `version`, `namestitev/verzija.go`).
+- Različica: 1.5.2 (`main.go` → `version`, `namestitev/verzija.go`).
 - Ime programa: **3D CAD Preview** (do 1.5.1 »CAD predogled«; nova namestitev staro
   odstrani v `odstraniStaro()`, `namestitev/main_windows.go`). Datoteke: `3dcadpreview.exe`,
   `3dcadpreview.dll`, namestitev `3D-CAD-Preview-<v>-setup.exe`.
@@ -64,7 +64,8 @@ docs/                RAZVOJNA-NAVODILA.md, LICENCA.md, GUIDE.md + NAVODILA.md (s
 web/                 preizkus v brskalniku: index.html, stran.js, delavec.js (delovna nit),
                      occt-gostitelj.js (embind iz occt.go v JS – spremembe vnašaj v oba);
                      web/gradi.sh → web/izhod (GitHub Pages: .github/workflows/stran.yml)
-.github/             izdaja.yml (gradnja + podpis SignPath), stran.yml (GitHub Pages), FUNDING.yml
+.github/             izdaja.yml (gradnja, opis iz CHANGELOG.md, SHA256SUMS.txt), preizkusi.yml
+                     (gofmt, vet, test; značka v README), stran.yml (GitHub Pages), FUNDING.yml
 ```
 
 Program `3dcadpreview.exe` ima načine:
@@ -87,7 +88,7 @@ go vet ./... && GOOS=windows go vet ./...
 go test ./...                       # vsi preizkusi (nekateri preskočijo, če ni vzorcev)
                                     # v Windows najprej ./gradi.sh (namestitev vgradi paket.zip)
 vzorci/prenesi.sh /tmp/vzc && CADP_VZORCI=/tmp/vzc go test -run TestCATIAVzorci -v .
-./gradi.sh                          # → 3D-CAD-Preview-1.5.1-setup.exe (ponovljivo, bit za bitom)
+./gradi.sh                          # → 3D-CAD-Preview-1.5.2-setup.exe (ponovljivo, bit za bitom)
 go build -o /tmp/cad . && /tmp/cad --slika model.step /tmp/a.png 1000 560
 ```
 
@@ -157,7 +158,9 @@ izdelaj znova: `docs/slike/izdelaj.sh /tmp/cad`. Podrobnosti gradnje knjižnic: 
 - [ ] `./gradi.sh` dvakrat da enak .exe
 - [ ] preizkus v Windows opravljen in zapisan
 - [ ] različica povečana v `main.go` in `namestitev/verzija.go` (+ `vir.rc`, manifest)
-- [ ] README.md (angl.) in README.sl.md, PRAVNO.md, NOTICE, docs/LICENCA.md posodobljeni
+- [ ] razdelek različice v `CHANGELOG.md` (novo, popravljeno, znane omejitve) – to je opis izdaje;
+      brez njega se gradnja izdaje ustavi
+- [ ] README.md (angl.) in README.sl.md (tudi »Znane omejitve«), PRAVNO.md, NOTICE, docs/LICENCA.md posodobljeni
 - [ ] brez gesel, ključev in osebnih podatkov v repozitoriju
 - [ ] izdaji priložena izvorna koda occt-import-js (commit iz GRADNJA.md) z Open CASCADE
 - [ ] lastnik (LUXTYUM) je potrdil objavo

@@ -3,4 +3,4 @@
 
 package main
 
-const verzija = "1.5.1"
+const verzija = "1.5.2"

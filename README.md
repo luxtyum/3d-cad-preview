@@ -10,6 +10,8 @@
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0D1726?style=for-the-badge&logo=windows" alt="Windows 10 and 11">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/luxtyum/3d-cad-preview?color=29C6E6&style=for-the-badge" alt="MIT licence"></a>
 <br>
+<a href="https://github.com/luxtyum/3d-cad-preview/actions/workflows/preizkusi.yml"><img src="https://github.com/luxtyum/3d-cad-preview/actions/workflows/preizkusi.yml/badge.svg?branch=main" alt="Tests"></a>
+<a href="https://github.com/luxtyum/3d-cad-preview/actions/workflows/izdaja.yml"><img src="https://github.com/luxtyum/3d-cad-preview/actions/workflows/izdaja.yml/badge.svg" alt="Release build"></a>
 <img src="https://img.shields.io/badge/languages-34-0D1726" alt="34 languages">
 <img src="https://img.shields.io/badge/network-none-0D1726" alt="No network">
 <img src="https://img.shields.io/badge/admin%20rights-not%20needed-0D1726" alt="No admin rights">
@@ -38,6 +40,7 @@ model in every folder view. Free and open source, made by
 - [File types](#file-types)
 - [How to use](#how-to-use)
 - [Speed](#speed)
+- [Known limitations](#known-limitations)
 - [Privacy](#privacy)
 - [Building and tests](#building-and-tests)
 - [Licences and sources](#licences-and-sources)
@@ -97,6 +100,10 @@ All pictures are made by the program itself from our own models
 - Uninstall in **Settings → Apps**; the previous preview handlers are restored.
 - Until the installer is code-signed, Windows shows a SmartScreen warning
   (“More info” → “Run anyway”).
+- **Check the download:** the SHA-256 checksum is in `SHA256SUMS.txt` attached to the
+  release (from 1.5.2 on; GitHub also shows it next to each file). In PowerShell,
+  `Get-FileHash .\3D-CAD-Preview-<version>-setup.exe -Algorithm SHA256` must give the same value.
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 - Upgrading from the earlier name “CAD predogled” removes the old installation automatically.
 
 ## File types
@@ -162,6 +169,27 @@ model is read by OCCT in WebAssembly (about 7 s per MB).
 
 Thumbnails have a 45 s limit. Files larger than the set maximum size (default 20 MB) are
 not opened automatically; the pane offers “Open anyway”.
+
+## Known limitations
+
+- **File size:** files larger than the set maximum (default **20 MB**, adjustable in setup
+  up to 500 MB) are not opened automatically; the pane offers “Open anyway”. Thumbnails
+  stop after 45 s.
+- **Opening time:** STEP, IGES, Parasolid, SolidWorks and ACIS are read by Open CASCADE in
+  WebAssembly, about 7 s per MB (much faster when A3D STEP Preview is installed). Very large
+  IGES files (around 100 MB) do not open. See [Speed](#speed).
+- **Real 3D model:** STEP, IGES, ACIS, Parasolid, SolidWorks parts, CATIA V5 parts (display
+  mesh), Pro/ENGINEER up to 2001, STL, 3MF, AMF, OBJ; DXF and DWG in 2D.
+- **Only the picture stored in the file:** Creo and Pro/ENGINEER 2000i–2001 with compressed
+  parts, SolidWorks parts without a 3D body, and a few CATIA V5 files (3 of 79 tested) with
+  a different point table.
+- **Not supported:** assemblies (.sldasm, .CATProduct) and SolidWorks drawings (.slddrw).
+  Creo files with a version extension (`part.prt.5`) are seen by Windows as `.5`.
+- SolidWorks fillets are approximate; old Pro/ENGINEER models have no edges.
+- OBJ colours come from vertex colours only (`.mtl` files are not read).
+- The installer is not code-signed yet (SmartScreen warning).
+- Browser demo: no Chinese, Japanese, Korean, Hindi and Thai (the built-in font has no such
+  characters) and no fast kernel.
 
 ## Privacy
 
