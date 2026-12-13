@@ -104,6 +104,24 @@ All pictures are made by the program itself from our own models
   release (from 1.5.2 on; GitHub also shows it next to each file). In PowerShell,
   `Get-FileHash .\3D-CAD-Preview-<version>-setup.exe -Algorithm SHA256` must give the same value.
 - What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+
+**Silent installation** (from version 1.5.3, for scripts and deployment): run the installer
+with `/tiho` (or `/silent`); no window opens. Optional settings:
+
+```
+3D-CAD-Preview-<version>-setup.exe /tiho /jezik en /formati step,iges,dxf,dwg /mb 50 /enota mm
+```
+
+| Switch | Meaning | Default |
+|---|---|---|
+| `/jezik <code>` (`/language`) | language: `en`, `de`, `sl` … (the 34 codes in [`prevodi/`](prevodi)) | as before, else the Windows language |
+| `/formati <list>` (`/formats`) | file types: `step`, `iges`, `acis`, `parasolid`, `solidworks`, `catia`, `prt`, `stl`, `3mf`, `amf`, `obj`, `dxf`, `dwg` or `vse` (all) | as before, else all |
+| `/mb <1–500>` (`/maxmb`) | largest file size opened automatically | as before, else measured as in the wizard |
+| `/enota mm\|in` (`/unit`) | millimetres or inches | as before, else mm |
+
+Exit code 0 means success, 1 an installation error and 2 a wrong switch; details are written
+to `%TEMP%\3D-CAD-Preview-setup.log`. Silent uninstall:
+`"%LOCALAPPDATA%\Programs\3D CAD Preview\odstrani.exe" /odstrani /tiho`.
 - Upgrading from the earlier name “CAD predogled” removes the old installation automatically.
 
 ## File types

@@ -75,6 +75,11 @@ Program `3dcadpreview.exe` ima načine:
 - `3dcadpreview.exe --slika <datoteka> <izhod.png> [š v]` – slika za preizkuse (deluje tudi v Linuxu)
 - `3dcadpreview.exe --pripravi` – predpomnilnik prevedenih jeder WebAssembly
 
+Namestitveni program: brez argumentov čarovnik; `/tiho [/jezik sl] [/formati step,dxf|vse] [/mb 20]
+[/enota mm|in]` tiha namestitev (`namestitev/argumenti.go`, `tiho_windows.go`; koda 0/1/2, dnevnik
+`%TEMP%\3D-CAD-Preview-setup.log`); `odstrani.exe /odstrani [/tiho]`. Manifest WinGet:
+`winget/manifest.sh` (postopek v `winget/README.md`, oddaja samo s potrditvijo lastnika).
+
 Vtičnik (`3dcadpreview.dll`, CLSID predogled `{99514F9C-9FBA-4845-B268-97B38369371F}`,
 sličice `{07D9E7DA-DDCE-4F4C-BCEE-0E92C54B28F5}`) zažene `3dcadpreview.exe` iz svoje mape.
 

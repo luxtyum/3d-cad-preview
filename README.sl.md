@@ -104,6 +104,24 @@ Vse slike izriše program sam iz naših modelov ([`docs/slike`](docs/slike), skr
   (od 1.5.2 naprej; GitHub jo pokaže tudi ob vsaki datoteki). V PowerShellu mora
   `Get-FileHash .\3D-CAD-Preview-<različica>-setup.exe -Algorithm SHA256` dati isto vrednost.
 - Spremembe vsake različice: [CHANGELOG.md](CHANGELOG.md).
+
+**Tiha namestitev** (od različice 1.5.3, za skripte in namestitev na več računalnikov): zaženi
+namestitveni program s stikalom `/tiho`; okno se ne odpre. Neobvezne nastavitve:
+
+```
+3D-CAD-Preview-<različica>-setup.exe /tiho /jezik sl /formati step,iges,dxf,dwg /mb 50 /enota mm
+```
+
+| Stikalo | Pomen | Privzeto |
+|---|---|---|
+| `/jezik <koda>` | jezik: `sl`, `en`, `de` … (34 kod v [`prevodi/`](prevodi)) | kot prej, sicer jezik Windows |
+| `/formati <seznam>` | vrste datotek: `step`, `iges`, `acis`, `parasolid`, `solidworks`, `catia`, `prt`, `stl`, `3mf`, `amf`, `obj`, `dxf`, `dwg` ali `vse` | kot prej, sicer vse |
+| `/mb <1–500>` | največja velikost datoteke, ki se odpre samodejno | kot prej, sicer izmerjeno kot v čarovniku |
+| `/enota mm\|in` | milimetri ali palci | kot prej, sicer mm |
+
+Izhodna koda 0 pomeni uspeh, 1 napako pri namestitvi, 2 napačno stikalo; podrobnosti so v
+`%TEMP%\3D-CAD-Preview-setup.log`. Tiha odstranitev:
+`"%LOCALAPPDATA%\Programs\3D CAD Preview\odstrani.exe" /odstrani /tiho`.
 - Program se je prej imenoval »CAD predogled«; nova namestitev staro samodejno odstrani.
 
 ## Vrste datotek

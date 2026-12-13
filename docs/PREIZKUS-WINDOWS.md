@@ -670,3 +670,18 @@ luknje z enakim premerom so ena skupina, jedro OCCT ločeno od izvajalnika wazer
 | podokno Predogled | uporabnik potrdi: deluje ✔ |
 
 Stari datoteki, ki ju je Raziskovalec uporabljal, sta preimenovani v `*.old` (pričakovano).
+
+## Preizkus 12: tiha namestitev z argumenti (13. 12. 2026)
+
+Lokalna gradnja s `/tiho` (še neizdano, oznaka različice 1.5.2). Zagon v pravi lupini
+s `Start-Process -Wait`:
+
+| Ukaz | Rezultat |
+|---|---|
+| `/tiho /jezik de /formati step,dxf /mb 35 /enota in` | koda 0, ~1 s; Jezik=de, Enota=in, MaxMB=35, Koncnice `.step .stp .dxf`, predogled samo za te 3 ✔ |
+| `/tiho /formati pdf` | koda 2, okno se ne odpre, v dnevniku »neznana vrsta datotek "pdf"« ✔ |
+| `/tiho /jezik sl /formati vse /mb 20 /enota mm` | koda 0; nastavitve uporabnika vrnjene, predogled 17/17 ✔ |
+
+Dnevnik `%TEMP%\3D-CAD-Preview-setup.log` je UTF-8 z oznako (Get-Content prav prebere šumnike).
+Ni preizkušeno: tiha namestitev brez `/mb` in brez prejšnje namestitve (meritev hitrosti, ista
+funkcija `izmeri` kot v čarovniku) ter namestitev prek WinGet (manifest je prestal `winget validate`).

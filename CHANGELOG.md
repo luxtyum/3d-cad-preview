@@ -5,6 +5,17 @@ Every release lists what is new, what is fixed and the known limitations. The se
 version is used as the description of its release on GitHub.
 Vsaka izdaja navede novosti, popravke in znane omejitve; razdelek različice je opis izdaje.
 
+## Unreleased / Neizdano
+
+**New**
+- Silent installation with settings: `setup.exe /tiho [/jezik sl] [/formati step,dxf|vse]
+  [/mb 20] [/enota mm|in]` (also `/silent`, `/language`, `/formats`, `/maxmb`, `/unit`).
+  Exit codes 0, 1, 2; log in `%TEMP%\3D-CAD-Preview-setup.log`.
+- WinGet manifest prepared (`winget/`); the package will be submitted after this release.
+
+**Novo:** tiha namestitev z nastavitvami (`/tiho /jezik /formati /mb /enota`); pripravljen
+manifest za WinGet.
+
 ## 1.5.2 – 2026-12-13
 
 **New**

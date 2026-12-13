@@ -7,3 +7,5 @@ namestitev/vgrajeno/
 /vzorci-catia/
 # Preizkus v brskalniku (web/gradi.sh)
 /web/izhod/
+# Manifest WinGet (winget/manifest.sh)
+/winget/izhod/

@@ -7,6 +7,7 @@
 //
 //	namestitev.exe            čarovnik: jezik, vrste datotek, največja velikost, namestitev
 //	odstrani.exe /odstrani    odstranitev (to je kopija namestitve v mapi programa)
+//	namestitev.exe /tiho …    tiha namestitev z argumenti (argumenti.go, tiho_windows.go)
 //
 // Vse nastavitve so v HKCU; vtičnik je prijavljen v HKCU\Software\Classes, zato
 // Windows ne vpraša za skrbnika. Prejšnje vrednosti se shranijo in ob odstranitvi vrnejo.
@@ -46,7 +47,6 @@ const (
 	kljucNast = `Software\3D CAD Preview`
 	kljucOdst = `Software\Microsoft\Windows\CurrentVersion\Uninstall\3DCADPreview`
 	kljucPrev = `Software\Microsoft\Windows\CurrentVersion\PreviewHandlers`
-	najvecMB  = 500
 	// Prejšnje ime programa (do 1.5.1): stara namestitev se ob nadgradnji odstrani.
 	staroIme    = "CAD predogled"
 	stariNast   = `Software\CAD predogled`
@@ -55,9 +55,7 @@ const (
 	privzetiMB  = 20
 )
 
-// Vrste datotek v vrstnem redu na zaslonu; SolidWorks sličice riše sam, zato zanj le podokno.
-var koncnice = []string{".step", ".stp", ".igs", ".iges", ".sat", ".sab", ".x_t", ".x_b", ".stl", ".3mf", ".amf", ".obj",
-	".dxf", ".dwg", ".sldprt", ".catpart", ".prt"}
+// SolidWorks sličice riše sam, zato zanj le podokno (seznam vrst je v argumenti.go).
 var brezSlicic = map[string]bool{".sldprt": true}
 
 // Vrste, ki jih prejšnja različica ni poznala: pri nadgradnji so izbrane.
@@ -130,18 +128,6 @@ func T(s string, a ...string) string {
 		s = strings.ReplaceAll(s, "{"+strconv.Itoa(i+1)+"}", v)
 	}
 	return s
-}
-
-var jeziki = [][3]string{
-	{"bg", "Български", "Bulgarian"}, {"cs", "Čeština", "Czech"}, {"da", "Dansk", "Danish"}, {"de", "Deutsch", "German"},
-	{"el", "Ελληνικά", "Greek"}, {"en", "English", ""}, {"es", "Español", "Spanish"}, {"et", "Eesti", "Estonian"},
-	{"fi", "Suomi", "Finnish"}, {"fr", "Français", "French"}, {"ga", "Gaeilge", "Irish"}, {"hr", "Hrvatski", "Croatian"},
-	{"hu", "Magyar", "Hungarian"}, {"it", "Italiano", "Italian"}, {"lt", "Lietuvių", "Lithuanian"}, {"lv", "Latviešu", "Latvian"},
-	{"mt", "Malti", "Maltese"}, {"nl", "Nederlands", "Dutch"}, {"pl", "Polski", "Polish"}, {"pt", "Português", "Portuguese"},
-	{"ro", "Română", "Romanian"}, {"sk", "Slovenčina", "Slovak"}, {"sl", "Slovenščina", "Slovenian"}, {"sv", "Svenska", "Swedish"},
-	{"tr", "Türkçe", "Turkish"}, {"ru", "Русский", "Russian"}, {"uk", "Українська", "Ukrainian"},
-	{"zh", "中文（简体）", "Chinese"}, {"ja", "日本語", "Japanese"}, {"ko", "한국어", "Korean"}, {"vi", "Tiếng Việt", "Vietnamese"},
-	{"id", "Bahasa Indonesia", "Indonesian"}, {"hi", "हिन्दी", "Hindi"}, {"th", "ไทย", "Thai"},
 }
 
 // Jezik sistema iz LANGID (spodnjih 10 bitov je glavni jezik).
@@ -1298,6 +1284,14 @@ func main() {
 		}
 		pobrisiMapo(dir, cisto) // šele zdaj, ko se program takoj konča
 		return
+	}
+	// Tiha namestitev (npr. WinGet); brez /tiho se drugi argumenti ne upoštevajo.
+	if n, err := beriArgumente(os.Args[1:]); n.tiho {
+		if err != nil {
+			dnevnik("%v", err)
+			os.Exit(2)
+		}
+		os.Exit(tihaNamestitev(n))
 	}
 	os.Exit(carovnik_())
 }
