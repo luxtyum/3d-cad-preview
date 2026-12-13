@@ -5,6 +5,8 @@
 # Slike za README in navodila iz lastnih modelov (docs/slike/modeli) in javnega vzorca
 # NIST (namestitev/hitrost.stp). Program ponovi klike s CADP_DEJANJA (main.go).
 #   go build -o /tmp/cad . && docs/slike/izdelaj.sh /tmp/cad
+# raziskovalec.png (prva slika v README) ni iz tega skripta: posnetek okna Raziskovalca z
+# vzorci iz modeli/ (podokno za krmarjenje prekrito, brez poti v naslovni vrstici), 1600 px.
 set -e
 cad=${1:?pot do zgrajenega programa}
 cd "$(dirname "$0")"

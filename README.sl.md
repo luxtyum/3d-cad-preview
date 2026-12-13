@@ -2,9 +2,11 @@
 
 <img src="docs/slike/ikona.png" width="120" alt="3D CAD Preview">
 
-# 3D CAD Preview
+# 3D CAD Preview za Raziskovalca Windows
 
-**Poglej v CAD datoteke kar v Raziskovalcu –<br>3D modeli in risbe z merami, najmanjšim surovcem in podatki za razrez.**
+**Doda predogled in sličice CAD datotek kar v Raziskovalca.<br>Izberi datoteko STEP, STL, DXF ali drugo podprto datoteko in jo poglej – brez ločenega CAD programa.**
+
+3D modeli in risbe z merami, najmanjšim surovcem in podatki za razrez.
 
 <a href="https://github.com/luxtyum/3d-cad-preview/releases/latest"><img src="https://img.shields.io/github/v/release/luxtyum/3d-cad-preview?label=prenos&color=C9A24D&style=for-the-badge" alt="Prenos"></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0D1726?style=for-the-badge&logo=windows" alt="Windows 10 in 11">
@@ -19,7 +21,7 @@
 
 <br>
 
-<img src="docs/slike/sl/znak.png" width="760" alt="3D CAD Preview prikaže 3D model z najmanjšim surovcem">
+<img src="docs/slike/raziskovalec.png" width="900" alt="Raziskovalec Windows z izbranim zobnikom 3MF in njegovim 3D predogledom z najmanjšim surovcem v podoknu Predogled">
 
 **[▶ Preizkusi v brskalniku](https://luxtyum.github.io/3d-cad-preview/)** · *[English](README.md)* · [Navodila](docs/NAVODILA.md) · [Prenos](https://github.com/luxtyum/3d-cad-preview/releases/latest)
 

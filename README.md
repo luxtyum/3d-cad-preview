@@ -2,9 +2,11 @@
 
 <img src="docs/slike/ikona.png" width="120" alt="3D CAD Preview">
 
-# 3D CAD Preview
+# 3D CAD Preview for Windows File Explorer
 
-**See inside CAD files right in Windows File Explorer —<br>3D models and drawings with dimensions, the smallest stock and cutting data.**
+**Adds CAD previews and thumbnails directly to File Explorer.<br>Select a STEP, STL, DXF or other supported file to preview it — without opening a separate CAD program.**
+
+3D models and drawings with dimensions, the smallest stock and cutting data.
 
 <a href="https://github.com/luxtyum/3d-cad-preview/releases/latest"><img src="https://img.shields.io/github/v/release/luxtyum/3d-cad-preview?label=download&color=C9A24D&style=for-the-badge" alt="Download"></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0D1726?style=for-the-badge&logo=windows" alt="Windows 10 and 11">
@@ -19,7 +21,7 @@
 
 <br>
 
-<img src="docs/slike/en/znak.png" width="760" alt="3D CAD Preview showing a 3D model with its smallest stock">
+<img src="docs/slike/raziskovalec.png" width="900" alt="Windows File Explorer with a 3MF gear selected and its 3D preview with the smallest stock in the Preview pane">
 
 **[▶ Try it in your browser](https://luxtyum.github.io/3d-cad-preview/)** · *[Slovenščina](README.sl.md)* · [User guide](docs/GUIDE.md) · [Download](https://github.com/luxtyum/3d-cad-preview/releases/latest)
 
