@@ -199,8 +199,10 @@ Developer documentation (build notes, code comments) is in Slovenian.
 
 ## Code signing policy
 
-Free code signing provided by SignPath.io, certificate by SignPath Foundation.
-Team roles, what is signed and the privacy policy: [SIGNING.md](SIGNING.md).
+The installer is currently **not code-signed**, so Windows shows a SmartScreen warning the
+first time it is run. Every release is built from this source code by GitHub Actions and
+lists the SHA-256 checksum of the installer (`SHA256SUMS.txt`). Team roles, the build and
+the privacy policy: [SIGNING.md](SIGNING.md).
 
 ## Support
 

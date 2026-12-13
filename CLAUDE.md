@@ -140,9 +140,11 @@ izdelaj znova: `docs/slike/izdelaj.sh /tmp/cad`. Podrobnosti gradnje knjižnic: 
 2. **Licenca:** naša koda je pod MIT (12. 12. 2026, `docs/LICENCA.md`); LibreDWG (GPL) je
    nadomeščen z lastnim bralnikom DWG. Ne dodajaj knjižnic pod GPL. Vsaka nova datoteka dobi glavo
    `SPDX-License-Identifier: MIT`. Ob vsaki izdaji priloži izvorno kodo occt-import-js + OCCT.
-3. **Objava na GitHubu:** javni repozitorij `luxtyum/3d-cad-preview` z novo čisto zgodovino (polna zgodovina ostane samo lokalno v `koda/`; spremembe se v `objava-github/` prenesejo kot novi commiti), prijava na
-   SignPath Foundation (`SIGNING.md`, `.github/workflows/izdaja.yml`), dokler podpisa ni,
-   Windows ob zagonu opozori (SmartScreen).
+3. **Objava na GitHubu:** javni repozitorij `luxtyum/3d-cad-preview` z novo čisto zgodovino (polna zgodovina ostane samo lokalno v `koda/`; spremembe se v `objava-github/` prenesejo kot novi commiti), izdaje so
+   **nepodpisane** (odločitev lastnika 13. 12. 2026): SignPath Foundation je prijavo zavrnil, ker
+   projekt še ni dovolj znan (ponovna prijava, ko bo več zvezdic, omemb …); plačljiva možnost je
+   Certum Open Source Code Signing. Windows ob zagonu opozori (SmartScreen); izdaji je priložen
+   `SHA256SUMS.txt`. Korak SignPath v `izdaja.yml` ostane, brez skrivnosti se preskoči.
 4. **Davki:** pred prejemanjem prispevkov (https://buymeacoffee.com/luxtyum) preveri
    davčno obravnavo pri računovodji oziroma FURS.
 5. **Izboljšave:** preostale različice CATIA (3/79), hitrost STEP brez A3D (OCCT v

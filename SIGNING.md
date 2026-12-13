@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org).
+**Current status:** releases are not code-signed yet. Windows therefore shows a
+SmartScreen warning (“More info” → “Run anyway”). Each release lists the SHA-256
+checksum of the installer in `SHA256SUMS.txt`, so you can check that the file you
+downloaded is the one built by GitHub Actions. The rules below apply once signing is set up.
 
 ## What is signed
 
@@ -35,8 +37,8 @@ current user's registry (`HKCU\Software\3D CAD Preview`).
 
 # Podpisovanje kode (slovensko)
 
-Brezplačno podpisovanje kode zagotavlja SignPath.io, potrdilo izdaja SignPath Foundation.
-Podpiše se samo namestitveni program, ki ga zgradi `.github/workflows/izdaja.yml` iz te
+Izdaje zaenkrat niso podpisane, zato Windows pokaže opozorilo SmartScreen. Vsaki izdaji je
+priložena kontrolna vsota SHA-256 (`SHA256SUMS.txt`). Ko bo podpisovanje urejeno, se podpiše samo namestitveni program, ki ga zgradi `.github/workflows/izdaja.yml` iz te
 izvorne kode na strežnikih GitHub; ročno zgrajene datoteke se ne podpisujejo. Vsako
 podpisovanje ročno odobri lastnik organizacije LUXTYUM. Program ne pošilja nobenih
 podatkov po omrežju.

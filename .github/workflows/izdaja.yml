@@ -1,4 +1,5 @@
-# Gradnja in podpis namestitvenega programa (SignPath Foundation, brezplačno za odprto kodo).
+# Gradnja in (ko bo urejen) podpis namestitvenega programa. SignPath Foundation je prijavo
+# 13. 12. 2026 zavrnil (projekt še premalo znan); izdaje so zato zaenkrat nepodpisane.
 # Zažene se ob oznaki v1.5, v1.6 … ; podpisan .exe se priloži izdaji na GitHubu.
 # Skrivnosti v nastavitvah repozitorija: SIGNPATH_API_TOKEN; spremenljivke: SIGNPATH_ORGANIZATION_ID.
 # Dokler SignPath ni nastavljen (ni skrivnosti), se izdaji priloži nepodpisan .exe.
@@ -50,7 +51,7 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           if [ "$IMA_PODPIS" = true ]; then src=podpisan/*.exe; else src=3D-CAD-Preview-setup.exe; fi
           cp $src "izdaja/3D-CAD-Preview-$v-setup.exe"
-          sha256sum izdaja/*.exe
+          (cd izdaja && sha256sum *.exe | tee SHA256SUMS.txt)
       - name: Izvorna koda knjižnic LGPL (occt-import-js z Open CASCADE)
         if: startsWith(github.ref, 'refs/tags/')
         run: |
@@ -67,4 +68,5 @@ jobs:
           body: "3D CAD Preview – preview pane and thumbnails for CAD files in Windows File Explorer. Run 3D-CAD-Preview-*-setup.exe (no administrator rights). The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached. / Predogled in sličice CAD datotek v Raziskovalcu. Zaženi 3D-CAD-Preview-*-setup.exe (brez skrbniških pravic). Izvorna koda knjižnic LGPL je priložena. Code signing policy: https://github.com/luxtyum/3d-cad-preview/blob/main/SIGNING.md"
           files: |
             izdaja/*.exe
+            izdaja/SHA256SUMS.txt
             occt-import-js-41e47089-z-OCCT-izvorna-koda.tar.gz

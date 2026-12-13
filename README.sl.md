@@ -199,8 +199,10 @@ Razvoj: [docs/RAZVOJNA-NAVODILA.md](docs/RAZVOJNA-NAVODILA.md).
 
 ## Code signing policy (podpisovanje kode)
 
-Free code signing provided by SignPath.io, certificate by SignPath Foundation.
-Vloge, kaj se podpiše in zasebnost: [SIGNING.md](SIGNING.md).
+Namestitveni program zaenkrat **ni podpisan**, zato Windows ob prvem zagonu pokaže
+opozorilo SmartScreen. Vsako izdajo iz te izvorne kode zgradi GitHub Actions, priložena je
+kontrolna vsota SHA-256 namestitvenega programa (`SHA256SUMS.txt`). Vloge, gradnja in
+zasebnost: [SIGNING.md](SIGNING.md).
 
 ## Podpora
 
