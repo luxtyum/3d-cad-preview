@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# Obrazec za predlog nove funkcije (GitHub issue form).
+name: Feature request / Predlog
+description: A new file format, a measurement or anything else that would help. / Nova vrsta datoteke, mera ali kaj drugega.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You may write in English or Slovenian. Please check [Known limitations](https://github.com/luxtyum/3d-cad-preview/blob/main/README.md#known-limitations) first.
+        **Do not attach confidential CAD files**: issues are public.
+  - type: textarea
+    id: tezava
+    attributes:
+      label: What do you want to do? / Kaj želite narediti?
+      description: The task or problem, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: predlog
+    attributes:
+      label: Proposal / Predlog
+      description: How it could work in the preview pane or the thumbnails.
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: File formats / Vrste datotek
+      placeholder: "e.g. .sldasm, .CATProduct"
+  - type: textarea
+    id: vzorec
+    attributes:
+      label: Public sample files / Javni vzorci
+      description: Links to publicly available files that show the case (for a new format, the public specification if there is one).

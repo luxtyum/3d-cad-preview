@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem / Varnostna težava
+    url: https://github.com/luxtyum/3d-cad-preview/security/advisories/new
+    about: Report privately, not as a public issue. See SECURITY.md. / Prijavite zasebno, ne kot javno prijavo.
+  - name: User guide / Navodila
+    url: https://github.com/luxtyum/3d-cad-preview/blob/main/docs/GUIDE.md
+    about: How to use the preview pane, the stock and the drawing tools.
+  - name: Try it in your browser / Preizkus v brskalniku
+    url: https://luxtyum.github.io/3d-cad-preview/
+    about: Check whether your file opens, without installing anything (the file stays in your browser).

@@ -223,7 +223,9 @@ Razvoj: [docs/RAZVOJNA-NAVODILA.md](docs/RAZVOJNA-NAVODILA.md).
   [cadmpeg](https://github.com/cadmpeg/cadmpeg) (CC-BY-4.0).
 - Vse knjižnice in licence: mapa `licence/` (`TRETJE-OSEBE.txt`), GRADNJA.md in
   [docs/LICENCA.md](docs/LICENCA.md). Pravno obvestilo in blagovne znamke: [PRAVNO.md](PRAVNO.md).
-- Prispevki: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Prispevki: [CONTRIBUTING.md](CONTRIBUTING.md). Napake in predlogi:
+  [Issues](https://github.com/luxtyum/3d-cad-preview/issues/new/choose) (ne prilagajte zaupnih
+  CAD datotek). Varnostne težave prijavite zasebno, glej [SECURITY.md](SECURITY.md).
 
 ## Code signing policy (podpisovanje kode)
 

@@ -223,7 +223,9 @@ Developer documentation (build notes, code comments) is in Slovenian.
   [cadmpeg](https://github.com/cadmpeg/cadmpeg) project (CC-BY-4.0).
 - All libraries and licences: the `licence/` folder (`TRETJE-OSEBE.txt`), GRADNJA.md and
   [docs/LICENCA.md](docs/LICENCA.md). Legal notice and trademarks: [PRAVNO.md](PRAVNO.md).
-- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Bugs and ideas:
+  [Issues](https://github.com/luxtyum/3d-cad-preview/issues/new/choose) (do not attach
+  confidential CAD files). Security problems: report privately, see [SECURITY.md](SECURITY.md).
 
 ## Code signing policy
 

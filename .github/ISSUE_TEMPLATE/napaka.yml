@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: MIT
+# Obrazec za prijavo napake (GitHub issue form).
+name: Bug report / Prijava napake
+description: Something does not open, looks wrong or crashes. / Nekaj se ne odpre, je narobe prikazano ali se zruši.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. You may write in English or Slovenian.
+        **Do not attach confidential CAD files** (customer parts, drawings under NDA, anything you may not share publicly): issues are public. Attach a file only if you made it yourself or it is publicly available, or describe it (program and version it was saved with, size).
+        **Security problems** (for example a file that makes the program run code): do not report them here, see [SECURITY.md](https://github.com/luxtyum/3d-cad-preview/blob/main/SECURITY.md).
+  - type: input
+    id: razlicica
+    attributes:
+      label: Program version / Različica programa
+      description: Settings → Apps → 3D CAD Preview, or the name of the installer you ran.
+      placeholder: "1.5.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+        - Other / Drugo
+    validations:
+      required: true
+  - type: dropdown
+    id: kje
+    attributes:
+      label: Where / Kje
+      options:
+        - Preview pane in File Explorer / Podokno Predogled
+        - Thumbnails / Sličice
+        - Installer or uninstall / Namestitev ali odstranitev
+        - Browser demo / Preizkus v brskalniku
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: File format / Vrsta datoteke
+      multiple: true
+      options:
+        - STEP (.step .stp)
+        - IGES (.igs .iges)
+        - ACIS (.sat .sab)
+        - Parasolid (.x_t .x_b)
+        - SolidWorks (.sldprt)
+        - CATIA V5 (.catpart)
+        - Pro/ENGINEER, Creo (.prt)
+        - STL
+        - 3MF
+        - AMF
+        - OBJ
+        - DXF
+        - DWG
+        - Other / Drugo
+    validations:
+      required: true
+  - type: input
+    id: izvor
+    attributes:
+      label: Saved with / Shranjeno s programom
+      description: The CAD program and version that saved the file, and the file size.
+      placeholder: "SolidWorks 2022, 3.4 MB"
+  - type: textarea
+    id: koraki
+    attributes:
+      label: Steps to reproduce / Koraki za ponovitev
+      placeholder: |
+        1. Select the file in File Explorer with the Preview pane on
+        2. Click …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: pricakovano
+    attributes:
+      label: Expected and actual result / Pričakovano in dejansko
+      description: What should happen and what happens instead. A screenshot helps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: zaupno
+    attributes:
+      label: Confidentiality / Zaupnost
+      options:
+        - label: I did not attach confidential CAD files or files I may not share publicly. / Nisem priložil zaupnih CAD datotek.
+          required: true

@@ -64,7 +64,7 @@ docs/                RAZVOJNA-NAVODILA.md, LICENCA.md, GUIDE.md + NAVODILA.md (s
 web/                 preizkus v brskalniku: index.html, stran.js, delavec.js (delovna nit),
                      occt-gostitelj.js (embind iz occt.go v JS – spremembe vnašaj v oba);
                      web/gradi.sh → web/izhod (GitHub Pages: .github/workflows/stran.yml)
-.github/             izdaja.yml (gradnja, opis iz CHANGELOG.md, SHA256SUMS.txt), preizkusi.yml
+.github/             ISSUE_TEMPLATE (napaka, predlog; brez zaupnih CAD datotek), izdaja.yml (gradnja, opis iz CHANGELOG.md, SHA256SUMS.txt), preizkusi.yml
                      (gofmt, vet, test; značka v README), stran.yml (GitHub Pages), FUNDING.yml
 ```
 
@@ -164,3 +164,8 @@ izdelaj znova: `docs/slike/izdelaj.sh /tmp/cad`. Podrobnosti gradnje knjižnic: 
 - [ ] brez gesel, ključev in osebnih podatkov v repozitoriju
 - [ ] izdaji priložena izvorna koda occt-import-js (commit iz GRADNJA.md) z Open CASCADE
 - [ ] lastnik (LUXTYUM) je potrdil objavo
+- [ ] izdaja se objavi **samo kot celota**: oznaka `v*` na točno tistem commitu, iz katerega je
+      bil zgrajen in v Windows preizkušen paket; po gradnji preveri na GitHubu namestitveni
+      program, `SHA256SUMS.txt` (enak GitHubovemu SHA-256), izvorno kodo LGPL in opis iz
+      CHANGELOG; v opisu nobenih obljub o prihodnjih različicah
+- [ ] če glavna veja prehiti zadnjo izdajo s spremembami programa, to pove opis zadnje izdaje
