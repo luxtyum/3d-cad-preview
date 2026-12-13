@@ -12,7 +12,7 @@ sha=$(echo "$2" | tr a-f A-F)
 o=${3:-winget/izhod}/manifests/l/LUXTYUM/3DCADPreview/$v
 mkdir -p "$o"
 id=LUXTYUM.3DCADPreview
-mv=1.9.0
+mv=1.28.0
 cat > "$o/$id.yaml" <<K
 # yaml-language-server: \$schema=https://aka.ms/winget-manifest.version.$mv.schema.json
 PackageIdentifier: $id

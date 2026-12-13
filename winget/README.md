@@ -23,6 +23,10 @@ ko je manifest sprejet v uradni repozitorij https://github.com/microsoft/winget-
 
 Namestitveni program ni podpisan; WinGet ga vseeno sprejme, preveri pa ga z Microsoft Defenderjem.
 
+Prva oddaja: 1.5.3, pull request https://github.com/microsoft/winget-pkgs/pull/505224 (fork
+`LuxtyumRD/winget-pkgs`, veja `LUXTYUM.3DCADPreview-<različica>`). Microsoft zahteva shemo
+manifesta 1.28.0 (skripta jo uporablja) in podpis pogodbe CLA (enkrat, lastnik v komentarju PR).
+
 ## Kaj manifest pove
 
 - `InstallerType: exe`, `Scope: user` (brez skrbniških pravic), stikalo za tiho namestitev `/tiho`.
