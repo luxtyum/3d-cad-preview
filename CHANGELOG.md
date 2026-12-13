@@ -33,8 +33,25 @@ ločeno od izvajalnika WebAssembly (deluje tudi v brskalniku), v Raziskovalcu ni
 First public release under the name 3D CAD Preview (previously “CAD predogled”).
 Prva javna izdaja z imenom 3D CAD Preview (prej »CAD predogled«).
 
-- Preview pane and thumbnails for STEP, IGES, ACIS, Parasolid, SolidWorks, CATIA V5,
-  Pro/ENGINEER, STL, 3MF, AMF, OBJ, DXF and DWG; smallest stock, cutting data, 34 languages.
+- Preview pane and thumbnails in File Explorer for STEP, IGES, ACIS, Parasolid,
+  SolidWorks (.sldprt), CATIA V5 (.catpart), Pro/ENGINEER (.prt), STL, 3MF, AMF, OBJ, DXF
+  and DWG.
+- Smallest stock for every 3D model: box or cylinder, axis-aligned or oblique, with an
+  adjustable allowance; click a flat face to put the stock on it.
+- Drawings (DXF, DWG): measuring, contour selection and cutting data; open contours can be
+  hidden, closed loops filled.
+- Millimetres or inches, 34 languages, colours from 3MF, AMF, OBJ and STL.
+- Installs for the current user without administrator rights; setup suggests the largest
+  file size for your computer; larger files open with “Open anyway”.
+- Sends nothing over the network.
 - Upgrading from “CAD predogled” removes the old installation automatically.
+
+Slovensko: predogled in sličice za zgornje vrste datotek, najmanjši surovec (kvader ali valj,
+tudi poševen, z dodatkom, na kliknjeni ploskvi), risbe z merjenjem, izborom kontur in
+podatki za razrez, mm ali palci, 34 jezikov, namestitev brez skrbniških pravic, brez
+omrežja; stara namestitev »CAD predogled« se odstrani samodejno.
+
+**Known limitations**
 - Not code-signed (SmartScreen warning). This release has no `SHA256SUMS.txt`; the SHA-256
-  of the installer is shown by GitHub next to the file.
+  of the installer is shown by GitHub next to the file:
+  `06e145efc6ecd582a6f2bc08bca7bb822a92195dcc0b11fe0ba6337e8af18714`.
