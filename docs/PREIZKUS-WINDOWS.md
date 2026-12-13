@@ -685,3 +685,20 @@ s `Start-Process -Wait`:
 Dnevnik `%TEMP%\3D-CAD-Preview-setup.log` je UTF-8 z oznako (Get-Content prav prebere šumnike).
 Ni preizkušeno: tiha namestitev brez `/mb` in brez prejšnje namestitve (meritev hitrosti, ista
 funkcija `izmeri` kot v čarovniku) ter namestitev prek WinGet (manifest je prestal `winget validate`).
+
+## Preizkus 13: paket 1.5.3 (13. 12. 2026)
+
+Lokalna gradnja `./gradi.sh` (dvakrat enaka, SHA-256
+`e2409d34c506ee21a118e8273e23a69b374871591ebe3691b85d281bd3492dfa`), nameščena tiho čez
+preizkusno gradnjo iz preizkusa 12. Preverjeno v pravi lupini:
+
+| Preverjanje | Rezultat |
+|---|---|
+| `setup.exe /tiho` brez drugih stikal | koda 0; nastavitve ohranjene (Jezik=sl, Enota=mm, MaxMB=20) ✔ |
+| `3dcadpreview.exe` in `.dll` v mapi programa | enaka paketu 1.5.3 ✔ |
+| oba CLSID | → `3D CAD Preview\3dcadpreview.dll` ✔ |
+| vnos za odstranitev | »3D CAD Preview / 1.5.3 / LUXTYUM (luxtyum.si)« ✔ |
+| končnice s predogledom | 17/17 ✔ |
+| dnevnik `%TEMP%\3D-CAD-Preview-setup.log` | stikala in nastavitve zapisane ✔ |
+| zagon brez stikal | odpre se čarovnik (uporabnik potrdi) ✔ |
+| podokno Predogled | uporabnik potrdi: deluje ✔ |

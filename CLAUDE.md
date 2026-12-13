@@ -11,7 +11,7 @@ surovcem in podatki za razrez. Razvija ga **LUXTYUM (luxtyum.si)** kot odprtokod
 pobudo za širšo javnost.
 
 - Lastnik kode in imetnik pravic: LUXTYUM (luxtyum.si) – glej `NOTICE`.
-- Različica: 1.5.2 (`main.go` → `version`, `namestitev/verzija.go`).
+- Različica: 1.5.3 (`main.go` → `version`, `namestitev/verzija.go`).
 - Ime programa: **3D CAD Preview** (do 1.5.1 »CAD predogled«; nova namestitev staro
   odstrani v `odstraniStaro()`, `namestitev/main_windows.go`). Datoteke: `3dcadpreview.exe`,
   `3dcadpreview.dll`, namestitev `3D-CAD-Preview-<v>-setup.exe`.
@@ -93,7 +93,7 @@ go vet ./... && GOOS=windows go vet ./...
 go test ./...                       # vsi preizkusi (nekateri preskočijo, če ni vzorcev)
                                     # v Windows najprej ./gradi.sh (namestitev vgradi paket.zip)
 vzorci/prenesi.sh /tmp/vzc && CADP_VZORCI=/tmp/vzc go test -run TestCATIAVzorci -v .
-./gradi.sh                          # → 3D-CAD-Preview-1.5.2-setup.exe (ponovljivo, bit za bitom)
+./gradi.sh                          # → 3D-CAD-Preview-1.5.3-setup.exe (ponovljivo, bit za bitom)
 go build -o /tmp/cad . && /tmp/cad --slika model.step /tmp/a.png 1000 560
 ```
 

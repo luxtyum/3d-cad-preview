@@ -206,6 +206,8 @@ Sličice imajo omejitev 45 s. Datotek, večjih od nastavljene največje velikost
 - Zaokrožitve v SolidWorks so približne; stari modeli Pro/ENGINEER nimajo robov.
 - Barve OBJ so samo barve oglišč (datoteke `.mtl` se ne berejo).
 - Namestitveni program še ni podpisan (opozorilo SmartScreen).
+- Tiha namestitev ne zažene Raziskovalca znova; po nadgradnji se novi predogled lahko pokaže
+  šele po ponovnem zagonu Raziskovalca ali ponovni prijavi.
 - Preizkus v brskalniku: brez kitajščine, japonščine, korejščine, hindijščine in tajščine
   (vgrajena pisava teh znakov nima) in brez hitrega jedra.
 

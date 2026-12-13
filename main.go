@@ -24,7 +24,7 @@ import (
 	"strings"
 )
 
-const version = "1.5.2"
+const version = "1.5.3"
 
 // Predogled v brskalniku (splet.go, GOOS=js) ima svoj začetek.
 var spletno func()

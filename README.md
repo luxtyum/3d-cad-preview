@@ -206,6 +206,8 @@ not opened automatically; the pane offers “Open anyway”.
 - SolidWorks fillets are approximate; old Pro/ENGINEER models have no edges.
 - OBJ colours come from vertex colours only (`.mtl` files are not read).
 - The installer is not code-signed yet (SmartScreen warning).
+- Silent installation does not restart File Explorer; after an upgrade the new preview may
+  show only after Explorer is restarted or you sign in again.
 - Browser demo: no Chinese, Japanese, Korean, Hindi and Thai (the built-in font has no such
   characters) and no fast kernel.
 

@@ -5,16 +5,24 @@ Every release lists what is new, what is fixed and the known limitations. The se
 version is used as the description of its release on GitHub.
 Vsaka izdaja navede novosti, popravke in znane omejitve; razdelek različice je opis izdaje.
 
-## Unreleased / Neizdano
+## 1.5.3 – 2026-12-13
 
 **New**
 - Silent installation with settings: `setup.exe /tiho [/jezik sl] [/formati step,dxf|vse]
   [/mb 20] [/enota mm|in]` (also `/silent`, `/language`, `/formats`, `/maxmb`, `/unit`).
   Exit codes 0, 1, 2; log in `%TEMP%\3D-CAD-Preview-setup.log`.
-- WinGet manifest prepared (`winget/`); the package will be submitted after this release.
+- The repository contains a WinGet manifest generator (`winget/`).
 
-**Novo:** tiha namestitev z nastavitvami (`/tiho /jezik /formati /mb /enota`); pripravljen
-manifest za WinGet.
+**Known limitations** – see [Known limitations](README.md#known-limitations).
+- The installer is not code-signed yet: Windows shows a SmartScreen warning.
+- In silent mode the installer does not restart File Explorer; a changed preview may show
+  only after Explorer is restarted or you sign in again.
+
+**Novo:** tiha namestitev z nastavitvami (`/tiho /jezik /formati /mb /enota`); v repozitoriju je
+priprava manifesta za WinGet.
+
+**Znane omejitve:** namestitveni program ni podpisan (opozorilo SmartScreen); tiha namestitev ne
+zažene Raziskovalca znova.
 
 ## 1.5.2 – 2026-12-13
 
