@@ -1,0 +1,38 @@
+# Preizkus v brskalniku (web/): zgradi predogled v WebAssembly in ga objavi na GitHub Pages
+# (https://luxtyum.github.io/3d-cad-preview/). V nastavitvah repozitorija mora biti
+# Pages → Source: GitHub Actions. Isto mapo (web/izhod) lahko naložiš tudi na luxtyum.si.
+name: stran
+on:
+  push:
+    branches: [main]
+    paths: ['*.go', 'go.mod', 'web/**', 'assets/**', 'prevodi/**', 'docs/slike/**', '.github/workflows/stran.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  gradnja:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - name: Gradnja
+        run: sh web/gradi.sh web/izhod
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/izhod
+  objava:
+    needs: gradnja
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.objava.outputs.page_url }}
+    steps:
+      - id: objava
+        uses: actions/deploy-pages@v4

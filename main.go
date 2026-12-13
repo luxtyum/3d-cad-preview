@@ -26,7 +26,14 @@ import (
 
 const version = "1.5.1"
 
+// Predogled v brskalniku (splet.go, GOOS=js) ima svoj začetek.
+var spletno func()
+
 func main() {
+	if spletno != nil {
+		spletno()
+		return
+	}
 	a := os.Args
 	switch {
 	case len(a) >= 4 && a[2] == "--view":

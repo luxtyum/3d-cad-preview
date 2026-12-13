@@ -19,7 +19,7 @@
 
 <img src="docs/slike/en/znak.png" width="760" alt="3D CAD Preview showing a 3D model with its smallest stock">
 
-*[Slovenščina](README.sl.md)* · [User guide](docs/GUIDE.md) · [Download](https://github.com/luxtyum/3d-cad-preview/releases/latest)
+**[▶ Try it in your browser](https://luxtyum.github.io/3d-cad-preview/)** · *[Slovenščina](README.sl.md)* · [User guide](docs/GUIDE.md) · [Download](https://github.com/luxtyum/3d-cad-preview/releases/latest)
 
 </div>
 
@@ -166,7 +166,9 @@ not opened automatically; the pane offers “Open anyway”.
 ## Privacy
 
 The program sends nothing over the network. Settings are stored in the current user's
-registry only.
+registry only. The [browser demo](https://luxtyum.github.io/3d-cad-preview/) opens your
+file only in the browser (the same program, compiled to WebAssembly); nothing is uploaded
+and there are no cookies or analytics. Source: [`web/`](web).
 
 ## Building and tests
 

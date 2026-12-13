@@ -50,6 +50,8 @@ Windows vidi kot končnico `.5`.
   face.go            surovec na kliknjeni ploskvi
   i18n.go            prevodi (T), enota mm/in (palci, ln)
   win.go, win_text.go   okno Windows, nastavitve v registru, besedilo prek GDI (CJK, hindi, taj)
+  occt.go          vmesnik embind za occt.wasm; occt_wazero.go (Windows/Linux) ali occt_splet.go (brskalnik)
+  splet.go         vstop za brskalnik (GOOS=js): funkcije cadPredogled.* za web/
 vticnik/             vtičnik za Raziskovalca (C, brez CRT): IPreviewHandler + IThumbnailProvider
 namestitev/          namestitveni program (Go, Win32 GUI), embed paket.zip
 prevodi/             kljuci.txt + <jezik>.txt (34 jezikov)
@@ -59,7 +61,10 @@ licence/             licence knjižnic, PRAVNO-OBVESTILO.txt, NOTICE.txt
 vzorci/              catia.txt (20 javnih modelov za preizkus), prenesi.sh
 docs/                RAZVOJNA-NAVODILA.md, LICENCA.md, GUIDE.md + NAVODILA.md (slikovna navodila),
                      slike/ (slike za README in navodila: izdelaj.sh, lastni modeli v slike/modeli)
-.github/             izdaja.yml (gradnja + podpis SignPath), FUNDING.yml
+web/                 preizkus v brskalniku: index.html, stran.js, delavec.js (delovna nit),
+                     occt-gostitelj.js (embind iz occt.go v JS – spremembe vnašaj v oba);
+                     web/gradi.sh → web/izhod (GitHub Pages: .github/workflows/stran.yml)
+.github/             izdaja.yml (gradnja + podpis SignPath), stran.yml (GitHub Pages), FUNDING.yml
 ```
 
 Program `3dcadpreview.exe` ima načine:
@@ -109,7 +114,8 @@ izdelaj znova: `docs/slike/izdelaj.sh /tmp/cad`. Podrobnosti gradnje knjižnic: 
    Nastavitve: `HKCU\Software\3D CAD Preview` (Jezik, MaxMB, Enota, Koncnice, Besedilo*),
    izbire v predogledu: `HKCU\Software\AppDataLow\3D CAD Preview` (Temno, Robovi, Surovec,
    Najmanjsi, Dodatek, Palci, Odprte, Zapolni).
-6. **Brez omrežja:** program ne pošilja ničesar po omrežju. Tega ne spreminjaj.
+6. **Brez omrežja:** program ne pošilja ničesar po omrežju. Tega ne spreminjaj. Tudi preizkus v
+   brskalniku (`web/`) datoteke ne pošilja nikamor; brez piškotkov, analitike in tujih skript.
 7. **Tuje vsebine:** ne dodajaj v repozitorij CAD datotek neznanih avtorjev (npr. z
    GrabCAD, ki so samo za osebno rabo). Preizkusi jih prenesejo (`vzorci/`).
 8. **Vzvratni inženiring:** formate razvozlavaj samo iz javne dokumentacije in javnih

@@ -19,7 +19,7 @@
 
 <img src="docs/slike/sl/znak.png" width="760" alt="3D CAD Preview prikaže 3D model z najmanjšim surovcem">
 
-*[English](README.md)* · [Navodila](docs/NAVODILA.md) · [Prenos](https://github.com/luxtyum/3d-cad-preview/releases/latest)
+**[▶ Preizkusi v brskalniku](https://luxtyum.github.io/3d-cad-preview/)** · *[English](README.md)* · [Navodila](docs/NAVODILA.md) · [Prenos](https://github.com/luxtyum/3d-cad-preview/releases/latest)
 
 </div>
 
@@ -166,7 +166,9 @@ Sličice imajo omejitev 45 s. Datotek, večjih od nastavljene največje velikost
 ## Zasebnost
 
 Program ne pošilja ničesar po omrežju. Nastavitve so shranjene samo v registru
-trenutnega uporabnika.
+trenutnega uporabnika. [Preizkus v brskalniku](https://luxtyum.github.io/3d-cad-preview/)
+odpre datoteko samo v brskalniku (isti program, preveden v WebAssembly); nič se ne naloži,
+ni piškotkov ne analitike. Izvorna koda: [`web/`](web).
 
 ## Gradnja in preizkusi
 

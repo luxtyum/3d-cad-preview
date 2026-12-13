@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"time"
 )
 
@@ -24,6 +25,10 @@ func nativeMeshLimit(d []byte, limit time.Duration) (m *Mesh, err error) {
 			m, err = nil, errors.New("jedro je vrnilo neveljavne podatke")
 		}
 	}()
+	// V brskalniku ni diska ne procesov (os.Stat bi v klicu iz JS obvisel).
+	if runtime.GOOS == "js" {
+		return nil, errors.New("jedro za STEP ni nameščeno")
+	}
 	p := filepath.Join(exeDir(), "jedro-step.exe")
 	if _, err := os.Stat(p); err != nil {
 		return nil, errors.New("jedro za STEP ni nameščeno")

@@ -5,3 +5,5 @@
 namestitev/vgrajeno/
 # Vzorci, ki niso naši (prenese jih vzorci/prenesi.sh)
 /vzorci-catia/
+# Preizkus v brskalniku (web/gradi.sh)
+/web/izhod/
