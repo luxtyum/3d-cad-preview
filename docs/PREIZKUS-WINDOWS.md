@@ -702,3 +702,18 @@ preizkusno gradnjo iz preizkusa 12. Preverjeno v pravi lupini:
 | dnevnik `%TEMP%\3D-CAD-Preview-setup.log` | stikala in nastavitve zapisane ✔ |
 | zagon brez stikal | odpre se čarovnik (uporabnik potrdi) ✔ |
 | podokno Predogled | uporabnik potrdi: deluje ✔ |
+
+## Preizkus 14: namestitev prek WinGet z lokalnim manifestom (17. 12. 2026)
+
+`winget install --manifest winget/izhod/manifests/l/LUXTYUM/3DCADPreview/1.5.3 --force` (WinGet
+1.30.320, začasno vklopljen `LocalManifestFiles`), čez že nameščeno 1.5.3:
+
+| Preverjanje | Rezultat |
+|---|---|
+| prenos izdaje z GitHuba in SHA-256 | »Successfully verified installer hash« ✔ |
+| SmartScreen | opozori (nepodpisano); uporabnik izbere »Vseeno zaženi« |
+| tiha namestitev `/tiho` | uspela, WinGet: `Leaf command succeeded: root:install` ✔ |
+| nastavitve (po dnevniku namestitve) | ohranjene: sl, mm, 20 MB, 17 končnic ✔ |
+| povezava s programom | WinGet prepozna vnos »3D CAD Preview« / LUXTYUM (luxtyum.si) ✔ |
+
+Ni preizkušeno: namestitev prek WinGet na računalnik brez prejšnje namestitve.
