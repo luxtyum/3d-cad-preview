@@ -9,7 +9,7 @@ importScripts("wasm_exec.js", "occt-gostitelj.js");
 const occt = WebAssembly.compileStreaming(fetch("occt.wasm"))
   .catch(() => fetch("occt.wasm").then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b)))
   .then(m => { self.occtModul = m; })
-  .catch(e => console.warn("occt.wasm:", e));
+  .catch(e => { console.warn("occt.wasm:", e); postMessage({ tip: "brezOcct" }); });
 
 let cad = null, dim = [800, 500];
 const cakajo = [];

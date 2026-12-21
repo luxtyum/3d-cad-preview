@@ -39,7 +39,7 @@ func zazeniSplet() {
 			t := time.Now()
 			m, err := load(d)
 			nv := newView(v.Dark, v.Edges)
-			nv.W, nv.H, nv.DPI, nv.Polni = v.W, v.H, v.DPI, v.Polni
+			nv.W, nv.H, nv.DPI, nv.Polni, nv.Dotik = v.W, v.H, v.DPI, v.Polni, v.Dotik
 			nv.Start = t
 			nv.SetModel(m, err)
 			v = nv
@@ -52,14 +52,19 @@ func zazeniSplet() {
 			v.W, v.H, v.DPI = max(cel(a, 0), 50), max(cel(a, 1), 50), a[2].Float()
 			return nil
 		},
-		"slika":   func(a []js.Value) any { return slika(len(a) > 0 && a[0].Bool()) },
-		"dol":     func(a []js.Value) any { v.Ctrl = a[3].Bool(); return v.Down(cel(a, 0), cel(a, 1), cel(a, 2)) },
-		"gor":     func(a []js.Value) any { r := v.Up(); v.Ctrl = false; return r },
-		"premik":  func(a []js.Value) any { return v.Move(cel(a, 0), cel(a, 1)) },
-		"kolo":    func(a []js.Value) any { return v.Wheel(a[0].Float(), cel(a, 1), cel(a, 2)) },
-		"dvoklik": func(a []js.Value) any { return v.Double(cel(a, 0), cel(a, 1)) },
-		"tipka":   func(a []js.Value) any { return v.Key(cel(a, 0)) },
-		"vlece":   func(a []js.Value) any { return v.drag != 0 },
+		"slika":  func(a []js.Value) any { return slika(len(a) > 0 && a[0].Bool()) },
+		"dol":    func(a []js.Value) any { v.Ctrl = a[3].Bool(); return v.Down(cel(a, 0), cel(a, 1), cel(a, 2)) },
+		"gor":    func(a []js.Value) any { r := v.Up(); v.Ctrl = false; return r },
+		"premik": func(a []js.Value) any { return v.Move(cel(a, 0), cel(a, 1)) },
+		"kolo":   func(a []js.Value) any { return v.Wheel(a[0].Float(), cel(a, 1), cel(a, 2)) },
+		"scip": func(a []js.Value) any {
+			return v.Pinch(a[0].Float(), cel(a, 1), cel(a, 2), a[3].Float(), a[4].Float())
+		},
+		"preklici": func(a []js.Value) any { return v.Cancel() },
+		"dotik":    func(a []js.Value) any { v.Dotik = a[0].Bool(); return nil },
+		"dvoklik":  func(a []js.Value) any { return v.Double(cel(a, 0), cel(a, 1)) },
+		"tipka":    func(a []js.Value) any { return v.Key(cel(a, 0)) },
+		"vlece":    func(a []js.Value) any { return v.drag != 0 },
 		"jezik": func(a []js.Value) any {
 			setJezik(a[0].String())
 			palci = a[1].Bool()

@@ -57,7 +57,7 @@ func (v *View) toggleAt(x, y int) {
 	c := &v.Model.cut
 	loop := -1
 	var set []*Path
-	if s := v.pickAt(q, 8*v.DPI/v.ppu()); s != nil {
+	if s := v.pickAt(q, v.doseg()/v.ppu()); s != nil {
 		if n, ok := c.of[s.P]; ok {
 			loop = n
 		} else {

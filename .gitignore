@@ -9,3 +9,5 @@ namestitev/vgrajeno/
 /web/izhod/
 # Manifest WinGet (winget/manifest.sh)
 /winget/izhod/
+# Aplikacija za Android (android/gradi.sh)
+/android/izhod/

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 LUXTYUM (luxtyum.si) -->
+<!-- Stran aplikacije za Android; program je isti kot v web/ (stran.js, delavec.js). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'">
+<title>3D CAD Preview</title>
+<style>
+:root { --navy:#0D1726; --gold:#C9A24D; --cyan:#29C6E6; --text:#E6EAF0; --dim:#8A96A8; --panel:#16223A; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; height:100%; background:var(--navy); color:var(--text); font:15px/1.45 Roboto, sans-serif;
+  overflow:hidden; user-select:none; -webkit-user-select:none; }
+body { display:flex; flex-direction:column; }
+header { display:flex; align-items:center; gap:8px; padding:6px 8px; }
+#ime { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 4px; }
+.btn { background:var(--panel); color:var(--text); border:1px solid #2A3854; border-radius:8px; min-height:42px;
+  padding:8px 14px; font:inherit; display:inline-flex; align-items:center; white-space:nowrap; }
+.btn.on { border-color:var(--gold); color:var(--gold); }
+.btn.glavni { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:600; }
+main { flex:1; position:relative; overflow:hidden; min-height:0; }
+canvas { display:block; width:100%; height:100%; touch-action:none; outline:none; }
+#stanje { white-space:pre-line; position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:12px; background:var(--navy); color:var(--dim); text-align:center; padding:20px; }
+#stanje .vrt { width:36px; height:36px; border:3px solid #2A3854; border-top-color:var(--gold); border-radius:50%; animation:v 1s linear infinite; }
+@keyframes v { to { transform:rotate(360deg); } }
+#meni { position:absolute; inset:0; z-index:2; background:var(--navy); padding:14px; overflow:auto; }
+#meni[hidden] { display:none; }
+#meni p { color:var(--dim); margin:14px 0 8px; }
+#meni a { color:var(--cyan); display:block; padding:8px 0; }
+#vzorci { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+#vzorci .lbl { color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <label class="btn glavni" for="datoteka" data-t="open">Open</label>
+  <input type="file" id="datoteka" hidden>
+  <div id="ime"></div>
+  <button class="btn" id="meniGumb" aria-label="Menu">☰</button>
+</header>
+<main id="okno">
+  <canvas id="platno" tabindex="0"></canvas>
+  <div id="stanje"><div class="vrt"></div><div id="sporocilo" data-t="loading">Loading the viewer…</div></div>
+  <div id="meni" hidden>
+    <select id="jezik" class="btn" aria-label="Language"></select>
+    <p data-t="samples">Samples:</p>
+    <div id="vzorci"></div>
+    <p data-t="kretnje"></p>
+    <p data-t="privacy"></p>
+    <p>STEP IGES DWG DXF STL 3MF AMF OBJ SLDPRT CATPART X_T SAT PRT</p>
+    <a href="licence/PRAVNO-OBVESTILO.txt" data-t="licence">Licences</a>
+    <a href="https://github.com/luxtyum/3d-cad-preview">github.com/luxtyum/3d-cad-preview</a>
+  </div>
+</main>
+<script src="aplikacija.js"></script>
+<script src="stran.js"></script>
+</body>
+</html>

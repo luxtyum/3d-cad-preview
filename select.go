@@ -211,7 +211,7 @@ func crosses(a, b, c, d P2) bool {
 // click izbere element pod kazalcem; prejšnja izbira ostane za merjenje razdalje.
 func (v *View) click(x, y int) {
 	k := v.ppu()
-	s := v.pickAt(v.world(x, y), 8*v.DPI/k)
+	s := v.pickAt(v.world(x, y), v.doseg()/k)
 	switch {
 	case s == nil:
 		v.sel, v.prev, v.grp = nil, nil, nil

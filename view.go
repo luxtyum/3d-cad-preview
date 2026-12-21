@@ -37,6 +37,7 @@ type View struct {
 	Err   string
 	Start time.Time
 	Save  func(v *View) // shrani nastavitvi Dark in Edges
+	Dotik bool          // zaslon na dotik: večji gumbi v več vrsticah, brez pomoči za miško
 
 	size   [3]float64
 	rot    Quat
@@ -55,9 +56,10 @@ type View struct {
 	grp       map[*Path]bool // izbrane konture
 	gPlate    [2]Plate
 	gCut      Cut
-	tap       bool // levi gumb je pritisnjen in miška še ni premaknjena
-	face      *Box // surovec na kliknjeni ploskvi (face.go)
-	faceOld   Mesh // mreža pred obarvanjem izbrane ploskve
+	tap       bool   // levi gumb je pritisnjen in miška še ni premaknjena
+	face      *Box   // surovec na kliknjeni ploskvi (face.go)
+	faceOld   Mesh   // mreža pred obarvanjem izbrane ploskve
+	predDot   [2]int // Shape in Axis pred zadnjim dotikom ploskve (Dotik)
 }
 
 func newView(dark, edges bool) *View {
@@ -95,13 +97,25 @@ func (v *View) reset() {
 
 // Prostor za sliko brez orodne vrstice in spodnje vrstice.
 func (v *View) margins() (top, bottom float64) {
+	top = 38 * v.DPI
+	if v.Dotik && len(v.btns) > 0 {
+		top = float64(v.btns[len(v.btns)-1].y1) + 8*v.DPI
+	}
 	if v.stockOn() {
 		if v.Model != nil && v.Model.D != nil {
-			return 38 * v.DPI, 66 * v.DPI
+			return top, 66 * v.DPI
 		}
-		return 38 * v.DPI, 47 * v.DPI
+		return top, 47 * v.DPI
 	}
-	return 38 * v.DPI, 26 * v.DPI
+	return top, 26 * v.DPI
+}
+
+// Doseg klika na črto; prst je manj natančen od miške.
+func (v *View) doseg() float64 {
+	if v.Dotik {
+		return 16 * v.DPI
+	}
+	return 8 * v.DPI
 }
 
 // Slikovnih točk na enoto modela pri trenutni velikosti okna.
@@ -216,6 +230,9 @@ func (v *View) Render(fast bool) *Img {
 	var im *Img
 	t0 := time.Now()
 	if v.Model != nil {
+		if v.Dotik {
+			v.layout(8.6 * v.DPI) // število vrstic gumbov določi prostor za sliko
+		}
 		ppu := v.ppu()
 		off := v.offset() / ppu
 		if v.is3D() {
@@ -308,7 +325,11 @@ func (v *View) Render(fast bool) *Img {
 		im.text(b.label, float64(b.x0+b.x1)/2-textWidth(b.label)*th/2, float64(b.y0+b.y1)/2+th/2, th, tc)
 	}
 	by := float64(h) - 9*v.DPI
-	x := im.text(v.info(), 10*v.DPI, by, th, fg)
+	info, ith := v.info(), th
+	if tw := textWidth(info) * th; v.Dotik && tw > float64(w)-20*v.DPI {
+		ith *= (float64(w) - 20*v.DPI) / tw
+	}
+	x := im.text(info, 10*v.DPI, by, ith, fg)
 	help := T("Vleci: vrti  ·  Desni gumb: premik  ·  Kolešček: povečava  ·  Dvoklik: ponastavi")
 	if v.stockOn() {
 		help = T("Vleci: vrti  ·  Klik na ploskev: surovec na njej  ·  Desni gumb: premik  ·  Kolešček: povečava")
@@ -319,7 +340,7 @@ func (v *View) Render(fast bool) *Img {
 	if v.isImg() {
 		help = T("Vleci: premik  ·  Kolešček: povečava  ·  Dvoklik: prilagodi")
 	}
-	if tw := textWidth(help) * th; x+24*v.DPI+tw < float64(w)-10*v.DPI {
+	if tw := textWidth(help) * th; !v.Dotik && x+24*v.DPI+tw < float64(w)-10*v.DPI {
 		im.text(help, float64(w)-10*v.DPI-tw, by, th, dim)
 	}
 	ty := by - 19*v.DPI
@@ -418,16 +439,27 @@ func (v *View) layout(th float64) {
 		}
 		b = append(b, button{label: th2, action: "theme"})
 	}
-	x := 8 * v.DPI
+	x, y, vis, raz := 8*v.DPI, 8*v.DPI, 22*v.DPI, 4*v.DPI
+	if v.Dotik {
+		vis, raz = 34*v.DPI, 6*v.DPI
+	}
 	v.btns = v.btns[:0]
 	for _, q := range b {
 		w := textWidth(q.label)*th + 16*v.DPI
-		if x+w > float64(v.W)-6*v.DPI {
-			break
+		if v.Dotik {
+			w = max(w, 38*v.DPI)
 		}
-		q.x0, q.y0, q.x1, q.y1 = int(x), int(8*v.DPI), int(x+w), int(30*v.DPI)
+		if x+w > float64(v.W)-6*v.DPI {
+			if !v.Dotik {
+				break
+			}
+			if x > 8*v.DPI {
+				x, y = 8*v.DPI, y+vis+raz
+			}
+		}
+		q.x0, q.y0, q.x1, q.y1 = int(x), int(y), int(x+w), int(y+vis)
 		v.btns = append(v.btns, q)
-		x = float64(q.x1) + 4*v.DPI
+		x = float64(q.x1) + raz
 	}
 }
 
@@ -533,6 +565,7 @@ func (v *View) Up() bool {
 	v.drag = 0
 	if d && v.tap {
 		if v.is3D() {
+			v.predDot = [2]int{v.Shape, v.Axis}
 			v.pickFace(v.dnX, v.dnY)
 		} else if win {
 			v.toggleAt(v.dnX, v.dnY)
@@ -554,7 +587,7 @@ func (v *View) Move(x, y int) bool {
 		return c
 	}
 	if v.tap { // drobni premiki ob kliku ne vlečejo risbe
-		if math.Hypot(float64(x-v.dnX), float64(y-v.dnY)) < 4*v.DPI {
+		if math.Hypot(float64(x-v.dnX), float64(y-v.dnY)) < v.doseg()/2 {
 			return false
 		}
 		v.tap = false
@@ -594,9 +627,31 @@ func (v *View) Wheel(steps float64, x, y int) bool {
 	return true
 }
 
+// Ščip z dvema prstoma: povečava za faktor f okoli (x, y) in premik za (dx, dy) točk.
+func (v *View) Pinch(f float64, x, y int, dx, dy float64) bool {
+	if v.Model == nil || !(f > 0) || math.IsInf(f, 0) {
+		return false
+	}
+	k := v.ppu()
+	v.cx -= dx / k
+	v.cy += dy / k
+	return v.Wheel(math.Log(f)/math.Log(1.18), x, y)
+}
+
+// Cancel prekine vlečenje brez klika (npr. ko se zaslona dotakne še drugi prst).
+func (v *View) Cancel() bool {
+	d := v.drag != 0
+	v.drag, v.tap = 0, false
+	return d
+}
+
 func (v *View) Double(x, y int) bool {
 	if v.Model == nil || v.hit(x, y) >= 0 {
 		return v.Down(1, x, y)
+	}
+	if v.Dotik && v.face != nil { // prvi dotik dvojnega je izbral ploskev
+		v.clearFace()
+		v.Shape, v.Axis = v.predDot[0], v.predDot[1]
 	}
 	v.reset()
 	return true

@@ -5,7 +5,10 @@
 // Datoteke se berejo samo lokalno (FileReader); nič se ne pošlje po omrežju.
 "use strict";
 
-const VZORCI = [
+// Aplikacija za Android (android/index.html) določi svoje vzorce in besedila v CADP_APP.
+const APP = window.CADP_APP || null;
+
+const VZORCI = APP ? APP.vzorci : [
   ["znak-luxtyum.3mf", "LUXTYUM 3MF"],
   ["nosilec.stl", "STL"],
   ["zobnik.3mf", "3MF"],
@@ -21,14 +24,18 @@ const BESEDILA = {
     loading: "Loading the viewer…", reading: "Opening {1}…",
     privacy: "🔒 Your file is opened only in this browser – nothing is uploaded.",
     drag: "Drag a CAD file onto the view", slow: "STEP and IGES are read by Open CASCADE and can take a while in the browser; the Windows program is faster.",
+    old: "This browser is too old for STEP, IGES and Parasolid files. Update it and try again.",
     gap: "* drawing with open contours" },
   sl: { sub: "Preizkusi predogled iz Raziskovalca kar v brskalniku", open: "Odpri svojo datoteko …",
     dl: "Prenos za Windows", samples: "Vzorci:", drop: "Spusti datoteko sem",
     loading: "Nalagam predogled …", reading: "Odpiram {1} …",
     privacy: "🔒 Datoteka se odpre samo v tem brskalniku – nič se ne naloži na strežnik.",
     drag: "Povleci CAD datoteko na pogled", slow: "STEP in IGES bere Open CASCADE, kar v brskalniku lahko traja; program v Windows je hitrejši.",
+    old: "Ta brskalnik je prestar za datoteke STEP, IGES in Parasolid. Posodobi ga in poskusi znova.",
     gap: "* risba z nesklenjenimi konturami" },
 };
+
+if (APP) for (const j in APP.besedila) Object.assign(BESEDILA[j] || (BESEDILA[j] = {}), APP.besedila[j]);
 
 const platno = document.getElementById("platno");
 const ctx = platno.getContext("2d");
@@ -37,6 +44,10 @@ const stanje = document.getElementById("stanje");
 const sporocilo = document.getElementById("sporocilo");
 const izbJezik = document.getElementById("jezik");
 let jezik = "en", pripravljen = false, vLetu = 0, zadnjiPremik = null, odpiram = false;
+let zaOcct = false; // odprta datoteka potrebuje jedro OCCT
+let scip = null; // ščip z dvema prstoma, ki še ni poslan: { f, x, y, dx, dy }
+let brezOcct = false; // brskalnik ne zna prevesti jedra OCCT (izjeme exnref)
+let cakaOdpri = null; // datoteka, ki čaka na zagon ali konec prejšnjega branja
 
 function t(k, a) {
   const s = (BESEDILA[jezik] || BESEDILA.en)[k] || BESEDILA.en[k];
@@ -70,6 +81,7 @@ function premik(args, slika) {
 delavec.onmessage = e => {
   const m = e.data;
   if (m.tip === "pripravljen") { zagon(m.jeziki); return; }
+  if (m.tip === "brezOcct") { brezOcct = true; return; }
   if (m.tip === "napaka") { pokazi(m.napaka); return; }
   vLetu--;
   if (m.pix && m.w === platno.width && m.h === platno.height) {
@@ -78,8 +90,10 @@ delavec.onmessage = e => {
   if (m.fn === "odpri") {
     odpiram = false;
     if (m.napaka) console.warn(m.napaka); // napako izriše tudi predogled sam
-    pokazi(null);
+    pokazi(m.napaka && brezOcct && zaOcct ? t("old") : null);
+    if (cakaOdpri) { const [i, p] = cakaOdpri; cakaOdpri = null; odpri(i, p); }
   }
+  if (vLetu === 0 && scip) posljiScip();
   if (vLetu === 0 && zadnjiPremik) {
     const [a, s] = zadnjiPremik;
     zadnjiPremik = null;
@@ -100,11 +114,13 @@ function xy(e) {
 }
 
 function odpri(ime, podatki) {
-  if (!pripravljen || odpiram) return;
+  if (!pripravljen || odpiram) { cakaOdpri = [ime, podatki]; return; }
   odpiram = true;
-  const st = /\.(step|stp|igs|iges|x_t|x_b|sldprt|sat|sab)$/i.test(ime);
+  const st = zaOcct = /\.(step|stp|igs|iges|x_t|x_b|sldprt|sat|sab)$/i.test(ime);
   pokazi(t("reading", ime) + (st ? "\n" + t("slow") : ""));
   for (const b of document.querySelectorAll("#vzorci .btn")) b.classList.toggle("on", b.dataset.ime === ime);
+  const napisIme = document.getElementById("ime");
+  if (napisIme) napisIme.textContent = ime;
   document.title = ime + " – 3D CAD Preview";
   const u8 = new Uint8Array(podatki);
   poslji("odpri", [u8], "polno", [u8.buffer]);
@@ -123,22 +139,89 @@ function datoteka(f) {
 }
 
 // Miška in dotik
-let vlecem = false;
+let vlecem = false, zadnjiDol = null;
+const prsti = new Map(); // dotiki zaslona: pointerId → [x, y]
+let dvaPrsta = false;    // ščip traja, dokler niso dvignjeni vsi prsti
+
+function sredina() {
+  const [a, b] = [...prsti.values()];
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1]))];
+}
+function posljiScip() {
+  const s = scip;
+  scip = null;
+  poslji("scip", [s.f, Math.round(s.x), Math.round(s.y), s.dx, s.dy], "hitro");
+}
+// Dvoklik oziroma dvojni dotik (pointerdown nima števca klikov).
+function dvojni(e, x, y) {
+  const d = (window.devicePixelRatio || 1) * (e.pointerType === "touch" ? 24 : 5), p = zadnjiDol;
+  zadnjiDol = [e.timeStamp, x, y];
+  if (!p || e.timeStamp - p[0] > 350 || Math.hypot(x - p[1], y - p[2]) > d) return false;
+  zadnjiDol = null;
+  return true;
+}
+
 platno.addEventListener("pointerdown", e => {
   if (!pripravljen) return;
   platno.focus();
   platno.setPointerCapture(e.pointerId);
   const [x, y] = xy(e), gumb = e.button === 2 || e.button === 1 ? 2 : 1;
-  if (e.detail === 2 && gumb === 1) { poslji("dvoklik", [x, y], "polno"); return; }
+  if (e.pointerType === "touch") {
+    if (e.isPrimary) { prsti.clear(); dvaPrsta = false; }
+    prsti.set(e.pointerId, [x, y]);
+    if (prsti.size > 1) {
+      if (!dvaPrsta) {
+        dvaPrsta = true;
+        vlecem = false;
+        zadnjiPremik = zadnjiDol = null;
+        poslji("preklici", [], false);
+      }
+      return;
+    }
+  }
+  if (gumb === 1 && dvojni(e, x, y)) { poslji("dvoklik", [x, y], "polno"); return; }
   vlecem = true;
   poslji("dol", [gumb, x, y, e.ctrlKey || e.shiftKey || e.metaKey], "polno");
 });
 platno.addEventListener("pointermove", e => {
   if (!pripravljen) return;
+  if (dvaPrsta) {
+    if (prsti.size !== 2 || !prsti.has(e.pointerId)) {
+      if (prsti.has(e.pointerId)) prsti.set(e.pointerId, xy(e));
+      return;
+    }
+    const [x0, y0, d0] = sredina();
+    prsti.set(e.pointerId, xy(e));
+    const [x, y, d] = sredina();
+    scip = scip || { f: 1, x, y, dx: 0, dy: 0 };
+    scip.f *= d / d0; scip.dx += x - x0; scip.dy += y - y0; scip.x = x; scip.y = y;
+    if (vLetu === 0) posljiScip();
+    return;
+  }
+  if (prsti.has(e.pointerId)) prsti.set(e.pointerId, xy(e));
   premik(xy(e), vlecem ? "hitro" : "polno");
 });
-platno.addEventListener("pointerup", () => {
+platno.addEventListener("pointercancel", e => {
   if (!pripravljen) return;
+  prsti.delete(e.pointerId);
+  if (prsti.size === 0) dvaPrsta = false;
+  vlecem = false;
+  zadnjiPremik = null;
+  poslji("preklici", [], false);
+  poslji("premik", [-1, -1], "polno");
+});
+platno.addEventListener("pointerup", e => {
+  if (!pripravljen) return;
+  const scipal = dvaPrsta;
+  prsti.delete(e.pointerId);
+  if (scipal) {
+    if (prsti.size === 0) {
+      dvaPrsta = false;
+      if (scip) posljiScip();
+      poslji("scip", [1, 0, 0, 0, 0], "polno"); // ostra slika po koncu
+    }
+    return;
+  }
   vlecem = false;
   zadnjiPremik = null;
   poslji("gor", [], "polno");
@@ -208,8 +291,10 @@ function zagon(l) {
   };
   prevedi();
   pripravljen = true;
+  if (APP || matchMedia("(pointer: coarse)").matches) poslji("dotik", [true], false);
   velikost();
-  vzorec(VZORCI[0][0]);
+  if (cakaOdpri) { const [i, p] = cakaOdpri; cakaOdpri = null; odpri(i, p); }
+  else vzorec(VZORCI[0][0]);
 }
 
 prevedi();
