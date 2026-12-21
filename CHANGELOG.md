@@ -5,6 +5,40 @@ Every release lists what is new, what is fixed and the known limitations. The se
 version is used as the description of its release on GitHub.
 Vsaka izdaja navede novosti, popravke in znane omejitve; razdelek različice je opis izdaje.
 
+## Android 1.0.0 – 2026-12-21
+
+First version for phones and tablets (Android 8.0 or newer). The Windows program is unchanged
+(1.5.3) and has its own releases.
+
+**New**
+- Opens CAD files from Files, Gmail, Drive and other apps (“Open with”, “Share”) or with the
+  **Open** button: the same file types, dimensions, stock and cutting data as in Windows.
+- Drawn by the graphics chip (WebGL 2), smooth rotation. One finger rotates, two fingers zoom
+  and move, double tap resets.
+- No permissions at all, not even network access: your files stay on the device.
+
+**Install:** download `3D-CAD-Preview-Android-1.0.0.apk` below, open it on the phone and allow
+installation from this source. Play Protect may warn about an unknown developer. The checksum is
+in `SHA256SUMS.txt`. The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached.
+
+**Known limitations**
+- STEP, IGES, Parasolid, SolidWorks and ACIS need an up-to-date Android System WebView (Chromium 137
+  or newer; update it in Google Play). Large files take a while to open.
+- Tested on Android 15 and on one phone; DWG, CATIA and SolidWorks files were not tested on Android.
+- No Chinese, Japanese, Korean, Hindi and Thai yet; no thumbnails in file managers.
+- No automatic updates: new versions are published here.
+
+**Novo:** prva različica za telefone in tablice (Android 8.0 ali novejši). Odpre CAD datoteke iz
+Datotek, Gmaila, Drive … z istimi merami, surovcem in razrezom kot v Windows. Brez dovoljenj, tudi
+brez dostopa do omrežja.
+
+**Namestitev:** prenesi `3D-CAD-Preview-Android-1.0.0.apk`, ga odpri na telefonu in dovoli namestitev
+iz tega vira. Play Protect lahko opozori na neznanega razvijalca.
+
+**Znane omejitve:** STEP, IGES, Parasolid, SolidWorks in ACIS potrebujejo posodobljen Android System
+WebView; velike datoteke se odpirajo dlje; DWG, CATIA in SolidWorks na Androidu niso preizkušeni;
+samodejnih posodobitev ni.
+
 ## 1.5.3 – 2026-12-13
 
 **New**

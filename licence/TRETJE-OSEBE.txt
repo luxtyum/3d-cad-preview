@@ -11,6 +11,8 @@ Open CASCADE Technology     | LGPL-2.1 z izjemo Open CASCADE   | LGPL-2.1-Open-C
 Emscripten, musl, libc++    | MIT / Apache-2.0 + LLVM-exception| MIT-Emscripten-musl.txt                   | github.com/emscripten-core/emscripten
 wazero (spremenjen)         | Apache-2.0                       | Apache-2.0-wazero.txt, NOTICE-wazero.txt  | third_party/wazero, wazero-izjeme.patch
 golang.org/x/sys            | BSD-3-Clause                     | BSD-golang-sys.txt, PATENTS-golang-sys.txt| third_party/sys
+Go (izvajalni del,           | BSD-3-Clause                     | BSD-golang-sys.txt                        | go.dev
+  wasm_exec.js)             |                                  |                                           |
 Shema Parasolid XT          | MIT                              | MIT-step-preview.txt                      | github.com/Poliakh/step-preview
 Pisava DejaVu Sans Condensed| Bitstream Vera (prosta)          | pisava-DejaVu.txt                         | dejavu-fonts.github.io
 Specifikacija CATIA cadmpeg | CC-BY-4.0 (samo vir, ni kode)    | CC-BY-4.0-cadmpeg-specifikacija.txt       | github.com/cadmpeg/cadmpeg

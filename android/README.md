@@ -1,4 +1,4 @@
-# 3D CAD Preview za Android (preizkusna različica)
+# 3D CAD Preview za Android
 
 Pregledovalnik CAD datotek za telefon in tablico: »Odpri s« ali »Deli« iz Datotek, Gmaila,
 Drive … ali gumb **Odpri**. Bere iste formate in kaže iste mere, surovec in razrez kot
@@ -12,13 +12,24 @@ program za Windows, ker je to ista koda (Go in Open CASCADE v WebAssembly, `web/
 ## Gradnja
 
 ```sh
-android/gradi.sh    # → android/izhod/3D-CAD-Preview-<v>-preizkus.apk
+android/gradi.sh    # → android/izhod/3D-CAD-Preview-Android-<v>-preizkus.apk
 ```
 
 Potrebno: Go 1.25, JDK 17+, Python 3, Android SDK (`platforms/android-35`, `build-tools/35.0.0`).
-Privzeto podpiše s skupnim razvojnim ključem SDK: tak APK je **samo za preizkus, ne za objavo**.
-Za objavo je potreben svoj ključ (`KLJUC`, `KLJUC_IME`), ki ne sme v repozitorij in ga ni
-mogoče nadomestiti: brez njega posodobitev iste aplikacije ni več mogoča.
+Ta APK je podpisan s skupnim razvojnim ključem SDK in je **samo za preizkus, ne za objavo**.
+
+## Izdaja
+
+1. Različico povečaj v `android/VERZIJA`, v `CHANGELOG.md` dodaj razdelek `## Android <v> – datum`.
+2. `android/gradi.sh`, preizkus v emulatorju in na telefonu.
+3. Lastnik podpiše: `powershell -ExecutionPolicy Bypass -File android\podpisi.ps1` (geslo vpiše sam).
+4. Po potrditvi lastnika oznaka `android-<v>`: `.github/workflows/android.yml` pripravi **osnutek**
+   izdaje z opisom in izvorno kodo LGPL.
+5. V osnutek dodaj podpisan APK in `SHA256SUMS.txt`, pusti izklopljeno »Set as the latest release«
+   (povezave »Prenos« kažejo na program za Windows) in objavi.
+
+**Ključ:** z njim mora biti podpisana vsaka naslednja različica. Če se izgubi, uporabniki ne dobijo
+več posodobitev čez obstoječo aplikacijo. Hrani ga lastnik na dveh mestih, nikoli v repozitoriju.
 
 ## Namestitev na telefon
 

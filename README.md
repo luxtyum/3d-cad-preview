@@ -8,7 +8,7 @@
 
 3D models and drawings with dimensions, the smallest stock and cutting data.
 
-<a href="https://github.com/luxtyum/3d-cad-preview/releases/latest"><img src="https://img.shields.io/github/v/release/luxtyum/3d-cad-preview?label=download&color=C9A24D&style=for-the-badge" alt="Download"></a>
+<a href="https://github.com/luxtyum/3d-cad-preview/releases/latest"><img src="https://img.shields.io/github/v/release/luxtyum/3d-cad-preview?filter=v*&label=download&color=C9A24D&style=for-the-badge" alt="Download"></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0D1726?style=for-the-badge&logo=windows" alt="Windows 10 and 11">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/luxtyum/3d-cad-preview?color=29C6E6&style=for-the-badge" alt="MIT licence"></a>
 <br>
@@ -43,6 +43,7 @@ model in every folder view. Free and open source, made by
 - [How to use](#how-to-use)
 - [Speed](#speed)
 - [Known limitations](#known-limitations)
+- [Android app](#android-app)
 - [Privacy](#privacy)
 - [Building and tests](#building-and-tests)
 - [Licences and sources](#licences-and-sources)
@@ -213,9 +214,26 @@ not opened automatically; the pane offers “Open anyway”.
 - Browser demo: no Chinese, Japanese, Korean, Hindi and Thai (the built-in font has no such
   characters) and no fast kernel.
 
+## Android app
+
+<img src="docs/slike/en/android.png" width="230" align="right" alt="3D CAD Preview on an Android phone: 3MF gear with the smallest stock">
+
+The same viewer for phones and tablets (Android 8.0 or newer): open a CAD file from Files,
+Gmail or Drive with “Open with” or “Share”, or press **Open**. Same file types, dimensions,
+stock and cutting data. One finger rotates, two fingers zoom and move, double tap resets.
+
+- **No permissions, not even network access** — your files stay on the device.
+- Download the `.apk` from [Releases](https://github.com/luxtyum/3d-cad-preview/releases?q=android)
+  and allow installation from this source. It is not in Google Play.
+- STEP, IGES, Parasolid, SolidWorks and ACIS need an up-to-date Android System WebView.
+
+Source and build: [`android/`](android) (Slovenian).
+
+<br clear="right">
+
 ## Privacy
 
-The program sends nothing over the network. Settings are stored in the current user's
+The program sends nothing over the network; the Android app has no network permission at all. Settings are stored in the current user's
 registry only. The [browser demo](https://luxtyum.github.io/3d-cad-preview/) opens your
 file only in the browser (the same program, compiled to WebAssembly); nothing is uploaded
 and there are no cookies or analytics. Source: [`web/`](web).

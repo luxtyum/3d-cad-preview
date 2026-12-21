@@ -1,0 +1,55 @@
+# Osnutek izdaje aplikacije za Android ob oznaki android-1.0.0, android-1.1.0 …
+# GitHub požene preizkuse, preveri gradnjo in pripravi OSNUTEK z opisom iz CHANGELOG.md in
+# izvorno kodo knjižnic LGPL. Podpisni ključ ima samo lastnik, zato podpisan APK in
+# SHA256SUMS.txt (android/podpisi.ps1) doda ročno in šele nato izdajo objavi.
+name: android
+on:
+  push:
+    tags: ['android-*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  osnutek:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preizkusi
+        run: go test ./...
+      - name: Gradnja (razvojni ključ, samo preverjanje)
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' > /dev/null
+          sh android/gradi.sh
+      - name: Opis izdaje (razdelek iz CHANGELOG.md)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          v="${GITHUB_REF_NAME#android-}"
+          test "$v" = "$(tr -d '\r\n' < android/VERZIJA)" || { echo "oznaka in android/VERZIJA se ne ujemata"; exit 1; }
+          awk -v v="$v" '/^## /{n=($2=="Android" && $3==v)} n && !/^## /' CHANGELOG.md | sed 's/\r$//' > opis.md
+          test -s opis.md || { echo "CHANGELOG.md nima razdelka za Android $v"; exit 1; }
+          sed -i 's#](\(android/\|README\)#](https://github.com/luxtyum/3d-cad-preview/blob/main/\1#g' opis.md
+          cat opis.md
+      - name: Izvorna koda knjižnic LGPL (occt-import-js z Open CASCADE)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          git clone --quiet https://github.com/kovacsv/occt-import-js.git occt-src
+          git -C occt-src checkout --quiet 41e470890ae0f9dc69ac50ffd5fc73e03576f4eb
+          git -C occt-src -c url.https://github.com/Open-Cascade-SAS/OCCT.git.insteadOf=https://git.dev.opencascade.org/repos/occt.git submodule update --init --recursive --quiet
+          test "$(git -C occt-src/occt rev-parse HEAD)" = d2abb6d844231cb8f29be6894440874a4700e4a5
+          tar --exclude=.git -czf occt-import-js-41e47089-z-OCCT-izvorna-koda.tar.gz occt-src
+      - name: Osnutek izdaje
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 3D CAD Preview for ${{ github.ref_name }}
+          body_path: opis.md
+          draft: true
+          make_latest: 'false'
+          files: occt-import-js-41e47089-z-OCCT-izvorna-koda.tar.gz

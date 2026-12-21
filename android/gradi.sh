@@ -5,24 +5,25 @@
 # Zgradi aplikacijo za Android brez Gradla in brez tujih knjižnic: predogled iz web/ v
 # WebAssembly + ena dejavnost z WebView. Potrebno: Go, JDK 17+, Android SDK (ANDROID_HOME)
 # s platforms/android-35 in build-tools/35.0.0.
-#   android/gradi.sh             → android/izhod/3D-CAD-Preview-<v>-preizkus.apk (ključ za razvoj)
-#   KLJUC=pot.jks KLJUC_IME=ime android/gradi.sh   podpis za objavo (gesli vpraša apksigner)
+#   android/gradi.sh     → android/izhod/3D-CAD-Preview-Android-<v>-preizkus.apk (ključ za razvoj)
+#   android/podpisi.ps1  → podpis istega paketa s ključem lastnika, za objavo
+# Različica je v android/VERZIJA (neodvisna od programa za Windows).
 set -e
 cd "$(dirname "$0")/.."
 sdk=${ANDROID_HOME:-$LOCALAPPDATA/Android/Sdk}
 bt=$sdk/build-tools/35.0.0
 jar=$sdk/platforms/android-35/android.jar
-win=; [ -f "$bt/aapt2.exe" ] && win=1
-v=$(sed -n 's/.*version *= *"\([0-9.]*\)".*/\1/p' main.go | head -1)
+v=$(tr -d '\r\n' < android/VERZIJA)
 koda=$(echo "$v" | awk -F. '{print $1*10000+$2*100+$3}')
 o=android/izhod
 d=$o/delo
 rm -rf "$o"
 mkdir -p "$d/res" "$d/razredi" "$d/dex" "$d/gen"
 
-web/gradi.sh "$d/assets"
+sh web/gradi.sh "$d/assets"
 rm "$d/assets/ikona.png" "$d/assets/vzorci/znak-luxtyum.3mf"
-cp android/stran/index.html android/stran/aplikacija.js "$d/assets/"
+cp android/stran/aplikacija.js "$d/assets/"
+sed "s/@VERZIJA@/$v/" android/stran/index.html > "$d/assets/index.html"
 
 cp -r android/res/. "$d/res/"
 mkdir -p "$d/res/drawable-nodpi"
@@ -40,15 +41,10 @@ z = zipfile.ZipFile(sys.argv[1], "a", zipfile.ZIP_DEFLATED)
 i = zipfile.ZipInfo("classes.dex", (1980, 1, 1, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED
 z.writestr(i, open(sys.argv[2], "rb").read())' "$d/osnova.apk" "$d/dex/classes.dex"
 "$bt/zipalign" -f 4 "$d/osnova.apk" "$d/poravnan.apk"
-if [ -n "$KLJUC" ]; then
-	apk=$o/3D-CAD-Preview-$v.apk
-	java -jar "$bt/lib/apksigner.jar" sign --ks "$KLJUC" --ks-key-alias "$KLJUC_IME" --out "$apk" "$d/poravnan.apk"
-else
-	apk=$o/3D-CAD-Preview-$v-preizkus.apk
-	k=$HOME/.android/debug.keystore # skupni razvojni ključ Android SDK z javnim geslom »android«
-	[ -f "$k" ] || { mkdir -p "$HOME/.android"; keytool -genkeypair -keystore "$k" -storepass android -keypass android \
-		-alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -validity 10950; }
-	java -jar "$bt/lib/apksigner.jar" sign --ks "$k" --ks-pass pass:android --out "$apk" "$d/poravnan.apk"
-fi
+apk=$o/3D-CAD-Preview-Android-$v-preizkus.apk
+k=$HOME/.android/debug.keystore # skupni razvojni ključ Android SDK z javnim geslom »android«
+[ -f "$k" ] || { mkdir -p "$HOME/.android"; keytool -genkeypair -keystore "$k" -storepass android -keypass android \
+	-alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -validity 10950; }
+java -jar "$bt/lib/apksigner.jar" sign --ks "$k" --ks-pass pass:android --out "$apk" "$d/poravnan.apk"
 java -jar "$bt/lib/apksigner.jar" verify "$apk"
 ls -l "$apk"

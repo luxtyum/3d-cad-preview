@@ -65,7 +65,7 @@ docs/                RAZVOJNA-NAVODILA.md, LICENCA.md, GUIDE.md + NAVODILA.md (s
 web/                 preizkus v brskalniku: index.html, stran.js, delavec.js (delovna nit),
                      occt-gostitelj.js (embind iz occt.go v JS – spremembe vnašaj v oba);
                      web/gradi.sh → web/izhod (GitHub Pages: .github/workflows/stran.yml)
-android/             preizkusna aplikacija za Android: WebView + web/ brez dovoljenj (README.md, gradi.sh → izhod/)
+android/             preizkusna aplikacija za Android: WebView + web/ brez dovoljenj (README.md, gradi.sh → izhod/, različica v VERZIJA, izdaja z oznako android-<v>)
 .github/             ISSUE_TEMPLATE (napaka, predlog; brez zaupnih CAD datotek), izdaja.yml (gradnja, opis iz CHANGELOG.md, SHA256SUMS.txt), preizkusi.yml
                      (gofmt, vet, test; značka v README), stran.yml (GitHub Pages), FUNDING.yml
 ```

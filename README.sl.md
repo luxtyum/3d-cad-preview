@@ -8,7 +8,7 @@
 
 3D modeli in risbe z merami, najmanjšim surovcem in podatki za razrez.
 
-<a href="https://github.com/luxtyum/3d-cad-preview/releases/latest"><img src="https://img.shields.io/github/v/release/luxtyum/3d-cad-preview?label=prenos&color=C9A24D&style=for-the-badge" alt="Prenos"></a>
+<a href="https://github.com/luxtyum/3d-cad-preview/releases/latest"><img src="https://img.shields.io/github/v/release/luxtyum/3d-cad-preview?filter=v*&label=prenos&color=C9A24D&style=for-the-badge" alt="Prenos"></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0D1726?style=for-the-badge&logo=windows" alt="Windows 10 in 11">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/luxtyum/3d-cad-preview?label=licenca&color=29C6E6&style=for-the-badge" alt="Licenca MIT"></a>
 <br>
@@ -43,6 +43,7 @@ pokažejo model v vseh pogledih map. Brezplačno in odprtokodno, izdelal
 - [Uporaba](#uporaba)
 - [Hitrost](#hitrost)
 - [Znane omejitve](#znane-omejitve)
+- [Aplikacija za Android](#aplikacija-za-android)
 - [Zasebnost](#zasebnost)
 - [Gradnja in preizkusi](#gradnja-in-preizkusi)
 - [Licence in viri](#licence-in-viri)
@@ -213,9 +214,26 @@ Sličice imajo omejitev 45 s. Datotek, večjih od nastavljene največje velikost
 - Preizkus v brskalniku: brez kitajščine, japonščine, korejščine, hindijščine in tajščine
   (vgrajena pisava teh znakov nima) in brez hitrega jedra.
 
+## Aplikacija za Android
+
+<img src="docs/slike/sl/android.png" width="230" align="right" alt="3D CAD Preview na telefonu Android: zobnik 3MF z najmanjšim surovcem">
+
+Isti pregledovalnik za telefone in tablice (Android 8.0 ali novejši): CAD datoteko odpreš iz
+Datotek, Gmaila ali Drive z »Odpri s« ali »Deli« ali z gumbom **Odpri**. Iste vrste datotek,
+mere, surovec in razrez. En prst vrti, dva prsta povečata in premakneta, dvojni dotik ponastavi.
+
+- **Brez dovoljenj, tudi brez dostopa do omrežja** – datoteke ostanejo v napravi.
+- `.apk` prenesi z [izdaj](https://github.com/luxtyum/3d-cad-preview/releases?q=android) in
+  dovoli namestitev iz tega vira. V Google Play je ni.
+- STEP, IGES, Parasolid, SolidWorks in ACIS potrebujejo posodobljen Android System WebView.
+
+Izvorna koda in gradnja: [`android/`](android).
+
+<br clear="right">
+
 ## Zasebnost
 
-Program ne pošilja ničesar po omrežju. Nastavitve so shranjene samo v registru
+Program ne pošilja ničesar po omrežju; aplikacija za Android dovoljenja za omrežje sploh nima. Nastavitve so shranjene samo v registru
 trenutnega uporabnika. [Preizkus v brskalniku](https://luxtyum.github.io/3d-cad-preview/)
 odpre datoteko samo v brskalniku (isti program, preveden v WebAssembly); nič se ne naloži,
 ni piškotkov ne analitike. Izvorna koda: [`web/`](web).
