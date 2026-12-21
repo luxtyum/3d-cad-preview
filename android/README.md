@@ -38,10 +38,12 @@ Android 15, x86_64, 1080 × 2400, WebView 124, program 1.5.3:
 |---|---|
 | »Odpri s« (`content:`), »Deli«, gumb Odpri z izbirnikom datotek | ✔ |
 | odpiranje: 3MF 0,9 s, STL 0,4 s, DXF 0,2 s, STEP 2 MB 3,6–3,9 s | ✔ (računalnik; telefon bo drugačen) |
+| izris z grafičnim čipom (`web/izris.js`): 16,7 ms na sliko, prej 84 ms; risba s 60.000 črtami 35–50 ms | ✔ |
+| izbira ploskve, vrnitev iz ozadja, izris brez WebGL (`?gpe=0`) | ✔ |
 | vrtenje, ščip, dvojni dotik, ležeči zaslon, meni in gumb Nazaj | ✔ |
 | naslov `file:` in datoteka, ki je ni | zavrnjeno, sporočilo ✔ |
 | omrežje iz strani | blokirano ✔ |
 | STEP v WebView 124 | sporočilo, naj uporabnik posodobi WebView ✔ |
 
 STEP je v tem emulatorju preizkušen z razvojno zastavico `--experimental-wasm-exnref`.
-Ni preizkušeno: pravi telefon (hitrost, poraba pomnilnika), WebView 137+, DWG, CATIA in SolidWorks.
+Ni preizkušeno: pravi telefon (hitrost novega izrisa, poraba pomnilnika), WebView 137+, DWG, CATIA in SolidWorks.

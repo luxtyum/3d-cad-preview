@@ -160,6 +160,11 @@ func (v *View) isImg() bool   { return v.Model != nil && v.Model.I != nil }
 func (v *View) stockOn() bool { return v.Stock && !v.isImg() }
 
 func (m *Img) place(s *Img, x0, y0, k float64) {
+	if m.zapis != nil {
+		m.zapis.Slika = s
+		m.zapis.N = append(m.zapis.N, zSlika, float32(x0), float32(y0), float32(k))
+		return
+	}
 	bands(m.H, func(a, b int) {
 		for y := max(a, int(y0)); y < min(b, int(math.Ceil(y0+float64(s.H)*k))); y++ {
 			sy := (float64(y)+0.5-y0)/k - 0.5

@@ -15,9 +15,11 @@ import (
 type Img struct {
 	W, H int
 	Pix  []uint32 // 0xAARRGGBB, vrstice od zgoraj navzdol
+
+	zapis *Zapis // če ni nil, se namesto risanja zapišejo ukazi (zapis.go)
 }
 
-func newImg(w, h int) *Img { return &Img{w, h, make([]uint32, w*h)} }
+func newImg(w, h int) *Img { return &Img{W: w, H: h, Pix: make([]uint32, w*h)} }
 
 func (m *Img) clear(c uint32) {
 	for i := range m.Pix {
@@ -73,6 +75,10 @@ func (m *Img) line(ax, ay, bx, by, w float32, c uint32, alpha float32, y0, y1 in
 	if !clip(&ax, &ay, &bx, &by, -2, float32(y0)-2, float32(m.W)+2, float32(y1)+2) {
 		return
 	}
+	if m.zapis != nil {
+		m.zapis.N = append(m.zapis.N, zCrta, ax, ay, bx, by, w, float32(c&0xFFFFFF), alpha)
+		return
+	}
 	dx, dy := bx-ax, by-ay
 	l := float32(math.Hypot(float64(dx), float64(dy)))
 	r := w/2 + 0.5
@@ -122,6 +128,10 @@ func (m *Img) line(ax, ay, bx, by, w float32, c uint32, alpha float32, y0, y1 in
 }
 
 func (m *Img) dot(x, y, w float32, c uint32, alpha float32, y0, y1 int) {
+	if m.zapis != nil {
+		m.zapis.N = append(m.zapis.N, zPika, x, y, w, float32(c&0xFFFFFF), alpha)
+		return
+	}
 	r := w/2 + 0.5
 	for j := max(int(y-r), y0); j <= min(int(y+r), y1-1); j++ {
 		for i := max(int(x-r), 0); i <= min(int(x+r), m.W-1); i++ {
@@ -187,6 +197,10 @@ type filler struct {
 }
 
 func (f *filler) fill(m *Img, loops [][]P2, c uint32, alpha float32, y0, y1 int) {
+	if m.zapis != nil {
+		m.zapis.polnilo(loops, c, alpha)
+		return
+	}
 	lo, hi := math.Inf(1), math.Inf(-1)
 	for _, l := range loops {
 		for _, p := range l {
@@ -253,6 +267,11 @@ func (f *filler) fill(m *Img, loops [][]P2, c uint32, alpha float32, y0, y1 int)
 
 // Besedilo vmesnika; y je osnovna črta, h višina velikih črk.
 func (m *Img) text(s string, x, y, h float64, c uint32) float64 {
+	if z := m.zapis; z != nil {
+		z.N = append(z.N, zNapis, float32(len(z.S)), float32(x), float32(y), float32(h), float32(c&0xFFFFFF))
+		z.S = append(z.S, s)
+		return x + textWidth(s)*h
+	}
 	if sysText != nil && !fnt.covers(s) {
 		if x2, ok := sysText(m, s, x, y, h, c); ok {
 			return x2
@@ -275,6 +294,10 @@ func (m *Img) text(s string, x, y, h float64, c uint32) float64 {
 }
 
 func (m *Img) rect(x0, y0, x1, y1 int, c uint32, a float32) {
+	if m.zapis != nil {
+		m.zapis.N = append(m.zapis.N, zPravok, float32(x0), float32(y0), float32(x1), float32(y1), float32(c&0xFFFFFF), a)
+		return
+	}
 	for y := max(y0, 0); y < min(y1, m.H); y++ {
 		for x := max(x0, 0); x < min(x1, m.W); x++ {
 			blend(&m.Pix[y*m.W+x], c, a)

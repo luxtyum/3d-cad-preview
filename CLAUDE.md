@@ -51,6 +51,7 @@ Windows vidi kot končnico `.5`.
   i18n.go            prevodi (T), enota mm/in (palci, ln)
   win.go, win_text.go   okno Windows, nastavitve v registru, besedilo prek GDI (CJK, hindi, taj)
   occt.go          vmesnik embind za occt.wasm; occt_wazero.go (Windows/Linux) ali occt_splet.go (brskalnik)
+  zapis.go         ukazi za izris z grafičnim čipom (samo brskalnik in Android; riše web/izris.js)
   splet.go         vstop za brskalnik (GOOS=js): funkcije cadPredogled.* za web/
 vticnik/             vtičnik za Raziskovalca (C, brez CRT): IPreviewHandler + IThumbnailProvider
 namestitev/          namestitveni program (Go, Win32 GUI), embed paket.zip

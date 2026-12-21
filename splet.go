@@ -10,6 +10,7 @@ package main
 import (
 	"syscall/js"
 	"time"
+	"unsafe"
 )
 
 func init() { spletno = zazeniSplet }
@@ -30,6 +31,7 @@ func zazeniSplet() {
 		js.CopyBytesToJS(a, buf)
 		return a
 	}
+	pz := &prenos{}
 	cel := func(a []js.Value, i int) int { return a[i].Int() }
 	f := map[string]func(a []js.Value) any{
 		// odpri(Uint8Array) → besedilo napake ali ""
@@ -39,7 +41,7 @@ func zazeniSplet() {
 			t := time.Now()
 			m, err := load(d)
 			nv := newView(v.Dark, v.Edges)
-			nv.W, nv.H, nv.DPI, nv.Polni, nv.Dotik = v.W, v.H, v.DPI, v.Polni, v.Dotik
+			nv.W, nv.H, nv.DPI, nv.Polni, nv.Dotik, nv.Zapis = v.W, v.H, v.DPI, v.Polni, v.Dotik, v.Zapis
 			nv.Start = t
 			nv.SetModel(m, err)
 			v = nv
@@ -61,10 +63,19 @@ func zazeniSplet() {
 			return v.Pinch(a[0].Float(), cel(a, 1), cel(a, 2), a[3].Float(), a[4].Float())
 		},
 		"preklici": func(a []js.Value) any { return v.Cancel() },
-		"dotik":    func(a []js.Value) any { v.Dotik = a[0].Bool(); return nil },
-		"dvoklik":  func(a []js.Value) any { return v.Double(cel(a, 0), cel(a, 1)) },
-		"tipka":    func(a []js.Value) any { return v.Key(cel(a, 0)) },
-		"vlece":    func(a []js.Value) any { return v.drag != 0 },
+		// gpe(true): namesto slike vrača ukaze (prizor), riše jih web/izris.js.
+		"gpe": func(a []js.Value) any {
+			v.Zapis = nil
+			if a[0].Bool() {
+				v.Zapis = &Zapis{}
+			}
+			return nil
+		},
+		"prizor":  func(a []js.Value) any { return pz.prizor(v) },
+		"dotik":   func(a []js.Value) any { v.Dotik = a[0].Bool(); return nil },
+		"dvoklik": func(a []js.Value) any { return v.Double(cel(a, 0), cel(a, 1)) },
+		"tipka":   func(a []js.Value) any { return v.Key(cel(a, 0)) },
+		"vlece":   func(a []js.Value) any { return v.drag != 0 },
 		"jezik": func(a []js.Value) any {
 			setJezik(a[0].String())
 			palci = a[1].Bool()
@@ -96,4 +107,68 @@ func zazeniSplet() {
 		cb.Invoke()
 	}
 	select {}
+}
+
+// Prenos ukazov in modela v JavaScript. Model se pošlje samo, ko se spremeni (nova datoteka
+// ali obarvana ploskev), ukazi pa ob vsaki sliki.
+type prenos struct {
+	mreza *Vec3 // prvo oglišče zadnjega poslanega modela
+	slika *Img
+}
+
+func bajti[E any](l []E) js.Value {
+	var e E
+	b := []byte(nil)
+	if len(l) > 0 {
+		b = unsafe.Slice((*byte)(unsafe.Pointer(&l[0])), len(l)*int(unsafe.Sizeof(e)))
+	}
+	a := js.Global().Get("Uint8Array").New(len(b))
+	js.CopyBytesToJS(a, b)
+	return a
+}
+
+func (p *prenos) prizor(v *View) js.Value {
+	v.Render(false)
+	z := v.Zapis
+	o := js.Global().Get("Object").New()
+	s := make([]any, len(z.S))
+	for i, t := range z.S {
+		s[i] = t
+	}
+	o.Set("ukazi", bajti(z.N))
+	o.Set("napisi", s)
+	o.Set("ozadje", z.Ozadje)
+	if z.Slika != nil && z.Slika != p.slika {
+		o.Set("slika", bajti(z.Slika.Pix))
+		o.Set("slikaW", z.Slika.W)
+		o.Set("slikaH", z.Slika.H)
+	}
+	p.slika = z.Slika
+	c := z.Scena
+	if c == nil {
+		p.mreza = nil
+		return o
+	}
+	m := v.Model.M
+	if p.mreza != &m.Pos[0] {
+		p.mreza = &m.Pos[0]
+		r := js.Global().Get("Object").New()
+		r.Set("tocke", bajti(m.Pos))
+		r.Set("normale", bajti(m.Nor))
+		r.Set("barve", bajti(m.Col)) // prazno: privzeta barva
+		r.Set("barva", defaultColor)
+		r.Set("trikotniki", bajti(m.Tri))
+		r.Set("robovi", bajti(m.Edges))
+		r.Set("mehki", bajti(m.Soft))
+		o.Set("mreza", r)
+	}
+	R := c.Rot.mat()
+	o.Set("zasuk", bajti(R[:]))
+	o.Set("x0", float64(v.W)/2-c.CX*c.PPU)
+	o.Set("y0", float64(v.H)/2+c.CY*c.PPU)
+	o.Set("ppu", c.PPU)
+	o.Set("robovi", c.Robovi)
+	o.Set("sirina", c.Sirina)
+	o.Set("okvir", bajti(c.Okvir))
+	return o
 }

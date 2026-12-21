@@ -39,6 +39,8 @@ type View struct {
 	Save  func(v *View) // shrani nastavitvi Dark in Edges
 	Dotik bool          // zaslon na dotik: večji gumbi v več vrsticah, brez pomoči za miško
 
+	Zapis *Zapis // izris prek ukazov (brskalnik, Android); nil: slikovne točke
+
 	size   [3]float64
 	rot    Quat
 	zoom   float64
@@ -235,7 +237,10 @@ func (v *View) Render(fast bool) *Img {
 		}
 		ppu := v.ppu()
 		off := v.offset() / ppu
-		if v.is3D() {
+		if v.is3D() && v.Zapis != nil {
+			im = v.slika(w, h, bg)
+			v.Zapis.Scena = &Prizor{v.rot, v.cx, v.cy + off, ppu, v.Edges, float32(max(1, v.DPI)), v.boxLines()}
+		} else if v.is3D() {
 			box := v.boxLines()
 			k := 2
 			if fast {
@@ -275,13 +280,11 @@ func (v *View) Render(fast bool) *Img {
 				v.slow = d
 			}
 		} else if v.isImg() {
-			im = newImg(w, h)
-			im.clear(bg)
+			im = v.slika(w, h, bg)
 			i := v.Model.I
 			im.place(i, float64(w)/2-(v.cx+float64(i.W)/2)*ppu, float64(h)/2+(v.cy+off)*ppu-float64(i.H)/2*ppu, ppu)
 		} else {
-			im = newImg(w, h)
-			im.clear(bg)
+			im = v.slika(w, h, bg)
 			var fills [][]P2
 			if v.Polni {
 				fills = v.closedLoops()
@@ -292,8 +295,7 @@ func (v *View) Render(fast bool) *Img {
 		v.drawGroup(im, ppu, off)
 		v.drawSel(im, ppu, off)
 	} else {
-		im = newImg(w, h)
-		im.clear(bg)
+		im = v.slika(w, h, bg)
 		msg := T("Nalagam …")
 		if v.Err != "" {
 			msg = T("Predogled ni mogoč: {1}", Terr(v.Err))

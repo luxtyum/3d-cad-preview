@@ -13,7 +13,8 @@ mkdir -p "$o/vzorci"
 GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o "$o/cad.wasm" .
 r=$(go env GOROOT)
 cp "$r/lib/wasm/wasm_exec.js" "$o/" 2>/dev/null || cp "$r/misc/wasm/wasm_exec.js" "$o/"
-cp web/index.html web/stran.js web/delavec.js web/occt-gostitelj.js assets/occt.wasm "$o/"
+cp web/index.html web/stran.js web/delavec.js web/occt-gostitelj.js web/izris.js assets/occt.wasm "$o/"
+cp assets/DejaVuSansCondensed.ttf "$o/pisava.ttf"
 cp docs/slike/ikona.png "$o/"
 cp docs/slike/modeli/znak-luxtyum.3mf docs/slike/modeli/nosilec.stl docs/slike/modeli/zobnik.3mf \
    docs/slike/modeli/prirobnica.dxf docs/slike/modeli/ploscica.dxf "$o/vzorci/"

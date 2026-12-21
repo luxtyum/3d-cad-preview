@@ -156,6 +156,7 @@ public class Pregledovalnik extends Activity {
         if (p.endsWith(".html")) return "text/html";
         if (p.endsWith(".js")) return "text/javascript";
         if (p.endsWith(".txt")) return "text/plain";
+        if (p.endsWith(".ttf")) return "font/ttf";
         if (p.endsWith(".png")) return "image/png";
         if (p.endsWith(".wasm")) return "application/wasm";
         return "application/octet-stream";
@@ -193,7 +194,7 @@ public class Pregledovalnik extends Activity {
 
         @Override
         public void onPageFinished(WebView v, String naslov) {
-            nalozeno = naslov.equals(KOREN + "index.html");
+            nalozeno = naslov.startsWith(KOREN + "index.html"); // tudi ?gpe=0
             if (nalozeno && caka != null) {
                 Uri u = caka;
                 caka = null;

@@ -38,7 +38,14 @@ const BESEDILA = {
 if (APP) for (const j in APP.besedila) Object.assign(BESEDILA[j] || (BESEDILA[j] = {}), APP.besedila[j]);
 
 const platno = document.getElementById("platno");
-const ctx = platno.getContext("2d");
+// Z grafičnim čipom riše delovna nit (izris.js), sicer dobi stran narisano sliko.
+let ctx = null, sirina = 0, visina = 0;
+function imaGpe() {
+  if (!platno.transferControlToOffscreen || /[?&]gpe=0/.test(location.search)) return false;
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return !!gl;
+}
 const okno = document.getElementById("okno");
 const stanje = document.getElementById("stanje");
 const sporocilo = document.getElementById("sporocilo");
@@ -81,10 +88,11 @@ function premik(args, slika) {
 delavec.onmessage = e => {
   const m = e.data;
   if (m.tip === "pripravljen") { zagon(m.jeziki); return; }
+  if (m.tip === "brezGpe") { console.warn(m.napaka); location.search = "?gpe=0"; return; } // znova brez grafičnega čipa
   if (m.tip === "brezOcct") { brezOcct = true; return; }
   if (m.tip === "napaka") { pokazi(m.napaka); return; }
   vLetu--;
-  if (m.pix && m.w === platno.width && m.h === platno.height) {
+  if (m.pix && ctx && m.w === sirina && m.h === visina) {
     ctx.putImageData(new ImageData(new Uint8ClampedArray(m.pix), m.w, m.h), 0, 0);
   }
   if (m.fn === "odpri") {
@@ -103,9 +111,10 @@ delavec.onmessage = e => {
 
 function velikost() {
   const r = okno.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-  platno.width = Math.max(50, Math.round(r.width * d));
-  platno.height = Math.max(50, Math.round(r.height * d));
-  if (pripravljen) poslji("velikost", [platno.width, platno.height, d], "polno");
+  sirina = Math.max(50, Math.round(r.width * d));
+  visina = Math.max(50, Math.round(r.height * d));
+  if (ctx) { platno.width = sirina; platno.height = visina; }
+  if (pripravljen) poslji("velikost", [sirina, visina, d], "polno");
 }
 
 function xy(e) {
@@ -291,6 +300,18 @@ function zagon(l) {
   };
   prevedi();
   pripravljen = true;
+  if (imaGpe()) {
+    const gl = document.createElement("canvas"); // model je pod platnom z merami in gumbi
+    gl.style.cssText = "position:absolute;inset:0";
+    platno.style.position = "relative";
+    platno.before(gl);
+    const p = [gl.transferControlToOffscreen(), platno.transferControlToOffscreen()];
+    poslji("platna", p, false, p);
+    // Android lahko v ozadju sprosti pomnilnik grafičnega čipa.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) velikost(); });
+  } else {
+    ctx = platno.getContext("2d");
+  }
   if (APP || matchMedia("(pointer: coarse)").matches) poslji("dotik", [true], false);
   velikost();
   if (cakaOdpri) { const [i, p] = cakaOdpri; cakaOdpri = null; odpri(i, p); }
