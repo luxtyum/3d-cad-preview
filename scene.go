@@ -331,7 +331,7 @@ func (s *Scene2D) draw(d *Drawing, im *Img, cx, cy, ppu float64, lw float32, dar
 	X := func(x float64) float64 { return x*ppu + ox }
 	Y := func(y float64) float64 { return oy - y*ppu }
 	fl := func(v float64) float32 { return float32(min(max(v, -1e7), 1e7)) }
-	bands(im.H, func(y0, y1 int) {
+	im.pasovi(func(y0, y1 int) {
 		var f filler
 		var loops [][]P2
 		vis := func(b box) bool {

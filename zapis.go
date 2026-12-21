@@ -48,6 +48,15 @@ func (z *Zapis) polnilo(loops [][]P2, c uint32, alpha float32) {
 	}
 }
 
+// pasovi nariše sliko po pasovih vzporedno, zapis ukazov pa v enem kosu in po vrsti.
+func (m *Img) pasovi(f func(y0, y1 int)) {
+	if m.zapis != nil {
+		f(0, m.H)
+		return
+	}
+	bands(m.H, f)
+}
+
 // slika vrne prazno platno; pri zapisovanju ukazov brez slikovnih točk.
 func (v *View) slika(w, h int, bg uint32) *Img {
 	if v.Zapis != nil {
