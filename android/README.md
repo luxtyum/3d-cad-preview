@@ -25,6 +25,11 @@ mogoče nadomestiti: brez njega posodobitev iste aplikacije ni več mogoča.
 APK prenesi na telefon in ga odpri (Android vpraša za dovoljenje za namestitev iz tega vira),
 ali z USB in vklopljenim odpravljanjem napak: `adb install -r <apk>`.
 
+## Prostovoljni prispevki
+
+Povezava je v meniju (☰). Pred objavo v Google Play preveri pravila za plačila: povezava na
+zunanje prispevke je lahko razlog za zavrnitev; za Play jo po potrebi odstrani.
+
 ## Kretnje
 
 En prst vrti model (risbo premika), dva prsta povečata in premakneta, dotik ploskve položi
@@ -40,6 +45,7 @@ Android 15, x86_64, 1080 × 2400, WebView 124, program 1.5.3:
 | odpiranje: 3MF 0,9 s, STL 0,4 s, DXF 0,2 s, STEP 2 MB 3,6–3,9 s | ✔ (računalnik; telefon bo drugačen) |
 | izris z grafičnim čipom (`web/izris.js`): 16,7 ms na sliko, prej 84 ms; risba s 60.000 črtami 35–50 ms | ✔ |
 | izbira ploskve, vrnitev iz ozadja, izris brez WebGL (`?gpe=0`) | ✔ |
+| povezava Buy Me a Coffee v meniju se odpre v brskalniku | ✔ |
 | vrtenje, ščip, dvojni dotik, ležeči zaslon, meni in gumb Nazaj | ✔ |
 | naslov `file:` in datoteka, ki je ni | zavrnjeno, sporočilo ✔ |
 | omrežje iz strani | blokirano ✔ |
