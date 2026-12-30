@@ -17,7 +17,7 @@ v=$(tr -d '\r\n' < android/VERZIJA)
 koda=$(echo "$v" | awk -F. '{print $1*10000+$2*100+$3}')
 o=android/izhod
 d=$o/delo
-rm -rf "$o"
+rm -rf "$d" # podpisani paketi v izhod/ ostanejo
 mkdir -p "$d/res" "$d/razredi" "$d/dex" "$d/gen"
 
 sh web/gradi.sh "$d/assets"
