@@ -5,7 +5,7 @@ Every release lists what is new, what is fixed and the known limitations. The se
 version is used as the description of its release on GitHub.
 Vsaka izdaja navede novosti, popravke in znane omejitve; razdelek različice je opis izdaje.
 
-## Android 1.0.0 – 2026-12-21
+## Android 1.0.0 – 2026-12-30
 
 First version for phones and tablets (Android 8.0 or newer). The Windows program is unchanged
 (1.5.3) and has its own releases.
