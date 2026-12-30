@@ -59,14 +59,4 @@ func TestDotik(t *testing.T) {
 	if !v.Cancel() || v.Up() || v.face != nil {
 		t.Error("prekinjen dotik je izbral ploskev")
 	}
-	// dvojni dotik pusti obliko surovca, kot je bila pred prvim dotikom
-	v.Double(200, 400)
-	v.Down(1, 200, 400)
-	v.Up()
-	if v.face == nil {
-		t.Fatal("dotik ni izbral ploskve")
-	}
-	if v.Double(200, 400); v.face != nil || v.Shape != 0 {
-		t.Errorf("po dvojnem dotiku: ploskev %v, oblika %d", v.face != nil, v.Shape)
-	}
 }

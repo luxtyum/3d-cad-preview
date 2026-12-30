@@ -62,12 +62,17 @@ type View struct {
 	face      *Box   // surovec na kliknjeni ploskvi (face.go)
 	faceOld   Mesh   // mreža pred obarvanjem izbrane ploskve
 	predDot   [2]int // Shape in Axis pred zadnjim dotikom ploskve (Dotik)
-	os        P3     // središče vrtenja v modelu (os.go); nič: središče modela
-	kaziOs    bool   // med kretnjo s tremi prsti
+	predFace  bool   // pred zadnjim dotikom je bila ploskev že izbrana
+	os        P3     // središče vrtenja s tremi prsti (kretnje.go)
+	kret      *kretnja
+	rez       *Rez // prerez (rez.go); nil: cel model
 }
 
+// Dodatek ob zagonu v desetinkah mm; aplikacija za Android ga nastavi na 0.
+var zacetniDodatek = 20
+
 func newView(dark, edges bool) *View {
-	return &View{DPI: 1, Dark: dark, Edges: edges, Start: time.Now(), hover: -1, zoom: 1, rot: viewIso, Stock: true, Fit: true, Allow: 20, Gaps: true}
+	return &View{DPI: 1, Dark: dark, Edges: edges, Start: time.Now(), hover: -1, zoom: 1, rot: viewIso, Stock: true, Fit: true, Allow: zacetniDodatek, Gaps: true}
 }
 
 func (v *View) SetModel(m *Model, err error) {
@@ -82,6 +87,7 @@ func (v *View) SetModel(m *Model, err error) {
 		v.size = [3]float64{m.D.Max.X - m.D.Min.X, m.D.Max.Y - m.D.Min.Y, 0}
 	}
 	v.face, v.faceOld = nil, Mesh{}
+	v.kret, v.rez = nil, nil
 	v.Model = m
 	v.reset()
 }
@@ -90,7 +96,7 @@ func (v *View) is3D() bool { return v.Model != nil && v.Model.M != nil }
 
 func (v *View) reset() {
 	v.zoom, v.cx, v.cy = 1, 0, 0
-	v.rot, v.os = viewIso, P3{}
+	v.rot = viewIso
 	if v.isImg() {
 		v.cx, v.cy = 0, 0
 	} else if v.Model != nil && v.Model.D != nil {
@@ -241,7 +247,7 @@ func (v *View) Render(fast bool) *Img {
 		off := v.offset() / ppu
 		if v.is3D() && v.Zapis != nil {
 			im = v.slika(w, h, bg)
-			v.Zapis.Scena = &Prizor{v.rot, v.cx, v.cy + off, ppu, v.Edges, float32(max(1, v.DPI)), v.boxLines()}
+			v.Zapis.Scena = &Prizor{v.rot, v.cx, v.cy + off, ppu, v.Edges, float32(max(1, v.DPI)), v.boxLines(), v.rez}
 		} else if v.is3D() {
 			box := v.boxLines()
 			k := 2
@@ -443,6 +449,9 @@ func (v *View) layout(th float64) {
 			th2 = T("Svetlo")
 		}
 		b = append(b, button{label: th2, action: "theme"})
+		if v.rez != nil { // na koncu, da se drugi gumbi ne premaknejo
+			b = append(b, button{label: v.rezNapis(), action: "rez", on: true})
+		}
 	}
 	x, y, vis, raz := 8*v.DPI, 8*v.DPI, 22*v.DPI, 4*v.DPI
 	if v.Dotik {
@@ -504,6 +513,8 @@ func (v *View) do(action string) {
 		v.Polni = !v.Polni
 	case "clear":
 		v.grp = nil
+	case "rez":
+		v.rez = nil
 	case "face":
 		v.clearFace()
 	case "box":
@@ -570,7 +581,7 @@ func (v *View) Up() bool {
 	v.drag = 0
 	if d && v.tap {
 		if v.is3D() {
-			v.predDot = [2]int{v.Shape, v.Axis}
+			v.predDot, v.predFace = [2]int{v.Shape, v.Axis}, v.face != nil
 			v.pickFace(v.dnX, v.dnY)
 		} else if win {
 			v.toggleAt(v.dnX, v.dnY)
@@ -606,7 +617,7 @@ func (v *View) Move(x, y int) bool {
 		return true
 	}
 	if v.drag == 1 {
-		v.zasuk(axisQ(dx*0.5/v.DPI, 0, 1, 0).mul(axisQ(dy*0.5/v.DPI, 1, 0, 0)))
+		v.rot = axisQ(dx*0.5/v.DPI, 0, 1, 0).mul(axisQ(dy*0.5/v.DPI, 1, 0, 0)).mul(v.rot)
 	} else {
 		k := v.ppu()
 		v.cx -= dx / k
@@ -654,10 +665,6 @@ func (v *View) Double(x, y int) bool {
 	if v.Model == nil || v.hit(x, y) >= 0 {
 		return v.Down(1, x, y)
 	}
-	if v.Dotik && v.face != nil { // prvi dotik dvojnega je izbral ploskev
-		v.clearFace()
-		v.Shape, v.Axis = v.predDot[0], v.predDot[1]
-	}
 	v.reset()
 	return true
 }
@@ -669,7 +676,7 @@ func (v *View) Key(k int) bool {
 	}
 	step := func(a, x, y float64) {
 		if v.is3D() {
-			v.zasuk(axisQ(a, x, y, 0))
+			v.rot = axisQ(a, x, y, 0).mul(v.rot)
 		} else {
 			p := v.ppu()
 			v.cx += y * a / 15 * 60 / p

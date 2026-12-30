@@ -53,7 +53,7 @@ const izbJezik = document.getElementById("jezik");
 let jezik = "en", pripravljen = false, vLetu = 0, zadnjiPremik = null, odpiram = false;
 let zaOcct = false; // odprta datoteka potrebuje jedro OCCT
 let scip = null; // ščip z dvema prstoma, ki še ni poslan: { f, x, y, dx, dy }
-let vrti = null; // vrtenje s tremi prsti, ki še ni poslano: { dx, dy }
+let vrti = null; // premik kretnje s tremi ali štirimi prsti, ki še ni poslan: { dx, dy }
 let brezOcct = false; // brskalnik ne zna prevesti jedra OCCT (izjeme exnref)
 let cakaOdpri = null; // datoteka, ki čaka na zagon ali konec prejšnjega branja
 
@@ -153,7 +153,7 @@ function datoteka(f) {
 let vlecem = false, zadnjiDol = null;
 const prsti = new Map(); // dotiki zaslona: pointerId → [x, y]
 let dvaPrsta = false;    // ščip traja, dokler niso dvignjeni vsi prsti
-let triPrsti = false;    // vrtenje s tremi prsti, prav tako do zadnjega
+let kretnja = 0;         // 3: vrtenje po osi, 4: prerez, prav tako do zadnjega (kretnje.go)
 const premaknjen = new Map(); // pointerId → čas zadnjega premika prsta
 
 function sredina() {
@@ -168,10 +168,10 @@ function posljiScip() {
 function posljiVrti() {
   const s = vrti;
   vrti = null;
-  poslji("vrti", [s.dx, s.dy], "hitro");
+  poslji("kretnjaPremik", [s.dx, s.dy], "hitro");
 }
-// Vrtenje je povprečje prstov, ki se premikajo; mirujoči prst ga ne upočasni.
-function premikTreh(e) {
+// Premik kretnje je povprečje prstov, ki se premikajo; mirujoči ga ne upočasnijo.
+function premikKretnje(e) {
   const [x0, y0] = prsti.get(e.pointerId), [x, y] = xy(e);
   prsti.set(e.pointerId, [x, y]);
   if (x === x0 && y === y0) return;
@@ -182,13 +182,12 @@ function premikTreh(e) {
   vrti.dx += (x - x0) / n; vrti.dy += (y - y0) / n;
   if (vLetu === 0) posljiVrti();
 }
-// Dvoklik oziroma dvojni dotik (pointerdown nima števca klikov).
-function dvojni(e, x, y) {
+// Koliko klikov ali dotikov zapored je na istem mestu (pointerdown nima števca klikov).
+function zapored(e, x, y) {
   const d = (window.devicePixelRatio || 1) * (e.pointerType === "touch" ? 24 : 5), p = zadnjiDol;
-  zadnjiDol = [e.timeStamp, x, y];
-  if (!p || e.timeStamp - p[0] > 350 || Math.hypot(x - p[1], y - p[2]) > d) return false;
-  zadnjiDol = null;
-  return true;
+  const n = !p || e.timeStamp - p[0] > 350 || Math.hypot(x - p[1], y - p[2]) > d ? 1 : p[3] + 1;
+  zadnjiDol = n === (e.pointerType === "touch" ? 3 : 2) ? null : [e.timeStamp, x, y, n];
+  return n;
 }
 
 platno.addEventListener("pointerdown", e => {
@@ -197,7 +196,7 @@ platno.addEventListener("pointerdown", e => {
   platno.setPointerCapture(e.pointerId);
   const [x, y] = xy(e), gumb = e.button === 2 || e.button === 1 ? 2 : 1;
   if (e.pointerType === "touch") {
-    if (e.isPrimary) { prsti.clear(); dvaPrsta = triPrsti = false; }
+    if (e.isPrimary) { prsti.clear(); dvaPrsta = false; kretnja = 0; }
     prsti.set(e.pointerId, [x, y]);
     if (prsti.size > 1) {
       if (!dvaPrsta) {
@@ -206,23 +205,26 @@ platno.addEventListener("pointerdown", e => {
         zadnjiPremik = zadnjiDol = null;
         poslji("preklici", [], false);
       }
-      if (prsti.size === 3 && !triPrsti) {
-        triPrsti = true;
+      // Ponovno položen prst določi smer na novo; po dvigu prsta kretnja ne postane ščip.
+      if (prsti.size > 2 && prsti.size >= kretnja) {
+        kretnja = Math.min(prsti.size, 4);
         premaknjen.clear();
+        vrti = null;
         if (scip) posljiScip();
-        poslji("vrtiOd", [], "hitro");
+        poslji("kretnja", [kretnja], "hitro");
       }
       return;
     }
   }
-  if (gumb === 1 && dvojni(e, x, y)) { poslji("dvoklik", [x, y], "polno"); return; }
+  const n = gumb === 1 ? zapored(e, x, y) : 1;
+  if (n > 1) { poslji(e.pointerType !== "touch" ? "dvoklik" : n === 2 ? "dvotap" : "tritap", [x, y], "polno"); return; }
   vlecem = true;
   poslji("dol", [gumb, x, y, e.ctrlKey || e.shiftKey || e.metaKey], "polno");
 });
 platno.addEventListener("pointermove", e => {
   if (!pripravljen) return;
-  if (triPrsti) {
-    if (prsti.has(e.pointerId)) premikTreh(e);
+  if (kretnja) {
+    if (prsti.has(e.pointerId)) premikKretnje(e);
     return;
   }
   if (dvaPrsta) {
@@ -244,10 +246,10 @@ platno.addEventListener("pointermove", e => {
 platno.addEventListener("pointercancel", e => {
   if (!pripravljen) return;
   prsti.delete(e.pointerId);
-  if (prsti.size === 0) dvaPrsta = triPrsti = false;
+  if (prsti.size === 0) { dvaPrsta = false; kretnja = 0; }
   vlecem = false;
   zadnjiPremik = vrti = null;
-  poslji("vrtiDo", [], false);
+  poslji("kretnjaDo", [], "polno");
   poslji("preklici", [], false);
   poslji("premik", [-1, -1], "polno");
 });
@@ -257,10 +259,11 @@ platno.addEventListener("pointerup", e => {
   prsti.delete(e.pointerId);
   if (scipal) {
     if (prsti.size === 0) {
-      dvaPrsta = triPrsti = false;
+      dvaPrsta = false;
+      kretnja = 0;
       if (scip) posljiScip();
       if (vrti) posljiVrti();
-      poslji("vrtiDo", [], false);
+      poslji("kretnjaDo", [], "polno");
       poslji("scip", [1, 0, 0, 0, 0], "polno"); // ostra slika po koncu
     }
     return;
@@ -346,6 +349,7 @@ function zagon(l) {
   } else {
     ctx = platno.getContext("2d");
   }
+  if (APP) poslji("dodatek", [0], false);
   if (APP || matchMedia("(pointer: coarse)").matches) poslji("dotik", [true], false);
   velikost();
   if (cakaOdpri) { const [i, p] = cakaOdpri; cakaOdpri = null; odpri(i, p); }

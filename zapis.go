@@ -32,6 +32,7 @@ type Prizor struct {
 	Robovi      bool
 	Sirina      float32
 	Okvir       []Vec3 // surovec, pari točk
+	Rez         *Rez
 }
 
 func (z *Zapis) nov(ozadje uint32) {

@@ -43,13 +43,20 @@ zunanje prispevke je lahko razlog za zavrnitev; za Play jo po potrebi odstrani.
 
 ## Kretnje
 
-En prst vrti model (risbo premika), dva prsta povečata in premakneta, dotik ploskve položi
-surovec nanjo, dotik črte pokaže mere, dvojni dotik ponastavi pogled.
+| Kretnja | Učinek |
+|---|---|
+| 1 prst | vrti okoli središča modela, risbo premika |
+| 2 prsta | premik in ščip za povečavo |
+| 3 prsti (eden se premika) | vrtenje okoli osi modela: levo-desno X, gor-dol Y, poševno Z; os gre skozi del na sredini slike |
+| 4 prsti (eden se premika) | prerez po X, Y ali Z z istimi smermi; začne se na robu, od katerega se prst odmika, in na njem tudi izgine; izklopi ga tudi gumb »X 123 mm ×« |
+| dotik ploskve / črte | surovec na ploskvi / mere |
+| dvojni dotik ploskve | pogled pravokotno nanjo |
+| trojni dotik | cel model |
 
-Trije prsti postavijo središče vrtenja na del modela na sredini slike (modri križec) in ga vrtijo;
-en ali dva prsta lahko pri tem mirujeta. Središče velja tudi za poznejše vrtenje z enim prstom, do
-ponastavitve pogleda (`os.go`). Nekateri telefoni imajo potezo s tremi prsti za posnetek zaslona;
-če moti, jo izklopi v nastavitvah telefona.
+Os se določi na novo, ko prst dvigneš in spet položiš. Rezna ploskev je pravilno zapolnjena pri
+zaprtih modelih; pri odprtih ploskvah je lahko pobarvana tudi notranjost. Začetni dodatek surovca
+je v aplikaciji 0 mm (v Windows 2 mm). Nekateri telefoni imajo potezo s tremi prsti za posnetek
+zaslona; če moti, jo izklopi v nastavitvah telefona. Koda: `kretnje.go`, `rez.go`, `web/stran.js`.
 
 ## Preizkus v emulatorju (21. 12. 2026)
 
@@ -61,7 +68,7 @@ Android 15, x86_64, 1080 × 2400, WebView 124, program 1.5.3:
 | odpiranje: 3MF 0,9 s, STL 0,4 s, DXF 0,2 s, STEP 2 MB 3,6–3,9 s | ✔ (računalnik; telefon bo drugačen) |
 | izris z grafičnim čipom (`web/izris.js`): 16,7 ms na sliko, prej 84 ms; risba s 60.000 črtami 35–50 ms | ✔ |
 | izbira ploskve, vrnitev iz ozadja, izris brez WebGL (`?gpe=0`) | ✔ |
-| trije prsti (tudi če eden miruje): povečan konec 1 m palice ostane na sliki, en prst nato vrti okoli istega središča (30. 12. 2026) | ✔ |
+| kretnje s 3 in 4 prsti (premika se eden), prerez STL, 3MF in STEP, dvojni in trojni dotik (30. 12. 2026) | ✔ |
 | povezava Buy Me a Coffee v meniju se odpre v brskalniku | ✔ |
 | vrtenje, ščip, dvojni dotik, ležeči zaslon, meni in gumb Nazaj | ✔ |
 | naslov `file:` in datoteka, ki je ni | zavrnjeno, sporočilo ✔ |

@@ -62,10 +62,13 @@ func zazeniSplet() {
 		"scip": func(a []js.Value) any {
 			return v.Pinch(a[0].Float(), cel(a, 1), cel(a, 2), a[3].Float(), a[4].Float())
 		},
-		"vrtiOd":   func(a []js.Value) any { return v.VrtiOd() },
-		"vrti":     func(a []js.Value) any { return v.Vrti(a[0].Float(), a[1].Float()) },
-		"vrtiDo":   func(a []js.Value) any { return v.VrtiDo() },
-		"preklici": func(a []js.Value) any { return v.Cancel() },
+		"kretnja":       func(a []js.Value) any { return v.Kretnja(cel(a, 0)) },
+		"kretnjaPremik": func(a []js.Value) any { return v.KretnjaPremik(a[0].Float(), a[1].Float()) },
+		"kretnjaDo":     func(a []js.Value) any { return v.KretnjaDo() },
+		"dvotap":        func(a []js.Value) any { return v.Dvotap(cel(a, 0), cel(a, 1)) },
+		"tritap":        func(a []js.Value) any { return v.Tritap(cel(a, 0), cel(a, 1)) },
+		"dodatek":       func(a []js.Value) any { zacetniDodatek = cel(a, 0); v.Allow = zacetniDodatek; return nil },
+		"preklici":      func(a []js.Value) any { return v.Cancel() },
 		// gpe(true): namesto slike vrača ukaze (prizor), riše jih web/izris.js.
 		"gpe": func(a []js.Value) any {
 			v.Zapis = nil
@@ -163,6 +166,7 @@ func (p *prenos) prizor(v *View) js.Value {
 		r.Set("trikotniki", bajti(m.Tri))
 		r.Set("robovi", bajti(m.Edges))
 		r.Set("mehki", bajti(m.Soft))
+		r.Set("navznoter", m.navznoter())
 		o.Set("mreza", r)
 	}
 	R := c.Rot.mat()
@@ -173,5 +177,11 @@ func (p *prenos) prizor(v *View) js.Value {
 	o.Set("robovi", c.Robovi)
 	o.Set("sirina", c.Sirina)
 	o.Set("okvir", bajti(c.Okvir))
+	if r := c.Rez; r != nil {
+		n := r.normala()
+		o.Set("rez", []any{n.X, n.Y, n.Z, r.znak * r.d})
+		o.Set("rezOs", r.os)
+		o.Set("rezD", r.d)
+	}
 	return o
 }

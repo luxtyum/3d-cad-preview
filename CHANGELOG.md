@@ -13,11 +13,10 @@ First version for phones and tablets (Android 8.0 or newer). The Windows program
 **New**
 - Opens CAD files from Files, Gmail, Drive and other apps (“Open with”, “Share”) or with the
   **Open** button: the same file types, dimensions, stock and cutting data as in Windows.
-- Drawn by the graphics chip (WebGL 2), smooth rotation. One finger rotates, two fingers zoom
-  and move, double tap resets.
-- Three fingers rotate around the part in the middle of the screen: for long models when you
-  are zoomed in on one end. Some phones use a three-finger swipe for screenshots; turn that
-  off in the phone settings if it gets in the way.
+- Drawn by the graphics chip (WebGL 2), smooth rotation.
+- One finger rotates, two move and zoom, three (move one) rotate about X, Y or Z, four (move one)
+  cut a **section** along X, Y or Z. Double tap a face to view it square-on, triple tap to fit.
+- The stock allowance starts at 0 mm (2 mm in Windows).
 - No permissions at all, not even network access: your files stay on the device.
 
 **Install:** download `3D-CAD-Preview-Android-1.0.1.apk` below, open it on the phone and allow
@@ -28,6 +27,8 @@ in `SHA256SUMS.txt`. The source code of the LGPL libraries (occt-import-js, Open
 - STEP, IGES, Parasolid, SolidWorks and ACIS need an up-to-date Android System WebView (Chromium 137
   or newer; update it in Google Play). Large files take a while to open.
 - Tested on Android 15 and on one phone; DWG, CATIA and SolidWorks files were not tested on Android.
+- The cut face of a section is filled correctly for closed solids only.
+- Some phones use a three-finger swipe for screenshots; turn it off if it gets in the way.
 - No Chinese, Japanese, Korean, Hindi and Thai yet; no thumbnails in file managers.
 - No automatic updates: new versions are published here.
 

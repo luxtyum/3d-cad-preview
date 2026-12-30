@@ -10,8 +10,8 @@ const SENCILNIK_MREZE = [`#version 300 es
 precision highp float;
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c;
 uniform mat3 R; uniform vec4 T; // x0, y0, ppu, -
-uniform vec2 P;
-out float s; flat out vec3 b;
+uniform vec2 P; uniform vec4 D; // D: ravnina prereza v modelu
+out float s; flat out vec3 b; out float r;
 void main() {
   vec3 m = R * n, q = R * p;
   if (m.z < 0.0) m = -m;
@@ -20,19 +20,20 @@ void main() {
   float h = max(0.0, dot(m, vec3(-0.215, 0.30, 0.929)));
   s = 0.30 + 0.66 * d + 0.16 * e + 0.14 * pow(h, 32.0);
   b = c.bgr;
+  r = dot(D.xyz, p) - D.w;
   vec2 t = vec2(T.x + T.z * q.x, T.y - T.z * q.y) / P;
   gl_Position = vec4(t.x * 2.0 - 1.0, 1.0 - t.y * 2.0, -q.z / 8.0, 1.0);
 }`, `#version 300 es
 precision highp float;
-in float s; flat in vec3 b; out vec4 o;
-void main() { o = vec4(min(b * s, 1.0), 1.0); }`];
+in float s; flat in vec3 b; in float r; out vec4 o;
+void main() { if (r > 0.0) discard; o = vec4(min(b * s, 1.0), 1.0); }`];
 
 // Vsaka črta je pravokotnik širine w točk (4 oglišča, ena črta na primerek).
 const SENCILNIK_CRT = [`#version 300 es
 precision highp float;
 layout(location=0) in vec3 a; layout(location=1) in vec3 b;
-uniform mat3 R; uniform vec4 T; uniform vec2 P; uniform float odmik;
-out float u;
+uniform mat3 R; uniform vec4 T; uniform vec2 P; uniform float odmik; uniform vec4 D;
+out float u; out float r;
 void main() {
   vec3 A = R * a, B = R * b;
   vec2 p = vec2(T.x + T.z * A.x, T.y - T.z * A.y), q = vec2(T.x + T.z * B.x, T.y - T.z * B.y);
@@ -40,18 +41,37 @@ void main() {
   float k = float(gl_VertexID & 1), v = float(gl_VertexID >> 1) * 2.0 - 1.0, h = T.w * 0.5 + 0.5;
   vec2 t = (mix(p, q, k) + vec2(-d.y, d.x) * v * h) / P;
   u = v * h;
+  r = dot(D.xyz, mix(a, b, k)) - D.w - 0.0005;
   gl_Position = vec4(t.x * 2.0 - 1.0, 1.0 - t.y * 2.0, -(mix(A.z, B.z, k) + odmik) / 8.0, 1.0);
 }`, `#version 300 es
 precision highp float;
-in float u; uniform vec4 T; uniform vec4 barva; out vec4 o;
-void main() { o = vec4(barva.rgb, barva.a * clamp(T.w * 0.5 + 0.5 - abs(u), 0.0, 1.0)); }`];
+in float u; in float r; uniform vec4 T; uniform vec4 barva; out vec4 o;
+void main() { if (r > 0.0) discard; o = vec4(barva.rgb, barva.a * clamp(T.w * 0.5 + 0.5 - abs(u), 0.0, 1.0)); }`];
+
+// Rezna ploskev: kjer se skozi prerez vidi notranjost modela (hrbtna stran trikotnika,
+// označena v predlogi), je material prerezan. Pravokotnik v ravnini prereza, šrafiran.
+const SENCILNIK_REZA = [`#version 300 es
+precision highp float;
+uniform mat3 R; uniform vec4 T; uniform vec2 P; uniform vec4 D; uniform int os;
+void main() {
+  vec2 k = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2.4 - 1.2;
+  vec3 q = R * (os == 0 ? vec3(D.w, k) : os == 1 ? vec3(k.x, D.w, k.y) : vec3(k, D.w));
+  vec2 t = vec2(T.x + T.z * q.x, T.y - T.z * q.y) / P;
+  gl_Position = vec4(t.x * 2.0 - 1.0, 1.0 - t.y * 2.0, -q.z / 8.0, 1.0);
+}`, `#version 300 es
+precision highp float;
+uniform vec4 T; out vec4 o;
+void main() {
+  float k = 9.0 * T.w, c = abs(mod(gl_FragCoord.x - gl_FragCoord.y, k) - k * 0.5);
+  o = vec4(mix(vec3(0.788, 0.635, 0.302), vec3(0.42, 0.33, 0.14), clamp(T.w * 0.7 + 0.5 - c, 0.0, 1.0)), 1.0);
+}`];
 
 class Izris {
   constructor(platnoGl, platno) {
     this.platnoGl = platnoGl;
     this.platno = platno;
     this.ctx = platno.getContext("2d");
-    this.gl = platnoGl.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+    this.gl = platnoGl.getContext("webgl2", { antialias: true, alpha: false, stencil: true, powerPreference: "high-performance" });
     if (!this.gl) throw new Error("WebGL 2");
     this.mreza = null; // zadnji poslani model, tudi za obnovo po izgubi konteksta
     this.zadnji = null;
@@ -73,11 +93,13 @@ class Izris {
       gl.linkProgram(p);
       if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
       const u = {};
-      for (const i of ["R", "T", "P", "odmik", "barva"]) u[i] = gl.getUniformLocation(p, i);
+      for (const i of ["R", "T", "P", "D", "os", "odmik", "barva"]) u[i] = gl.getUniformLocation(p, i);
       return { p, u };
     };
     g.mreza = program(SENCILNIK_MREZE);
     g.crte = program(SENCILNIK_CRT);
+    g.rez = program(SENCILNIK_REZA);
+    g.prazen = gl.createVertexArray();
     g.vao = gl.createVertexArray();
     for (const i of ["tocke", "normale", "barve", "trikotniki"]) g[i] = gl.createBuffer();
     gl.bindVertexArray(g.vao);
@@ -157,7 +179,7 @@ class Izris {
     gl.viewport(0, 0, W, H);
     gl.clearColor(...barva(z.ozadje), 1);
     gl.depthMask(true);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     if (!z.zasuk) return;
     const R = new Float32Array(z.zasuk.buffer);
     const nastavi = p => {
@@ -165,6 +187,7 @@ class Izris {
       gl.uniformMatrix3fv(p.u.R, true, R); // po vrsticah
       gl.uniform4f(p.u.T, z.x0, z.y0, z.ppu, z.sirina);
       gl.uniform2f(p.u.P, W, H);
+      gl.uniform4f(p.u.D, ...(z.rez || [0, 0, 0, 1]));
     };
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
@@ -173,13 +196,33 @@ class Izris {
     const c = this.mreza.barva;
     gl.vertexAttrib4f(2, (c & 255) / 255, (c >> 8 & 255) / 255, (c >> 16 & 255) / 255, 1);
     gl.bindVertexArray(g.vao);
+    if (z.rez) {
+      gl.enable(gl.STENCIL_TEST);
+      gl.stencilFunc(gl.ALWAYS, 1, 1);
+      const n = this.mreza.navznoter;
+      gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, n ? gl.ZERO : gl.REPLACE);
+      gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, n ? gl.REPLACE : gl.ZERO);
+    }
     gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_INT, 0);
+    if (z.rez && R[6] * z.rez[0] + R[7] * z.rez[1] + R[8] * z.rez[2] > 1e-3) { // rez gleda proti nam
+      nastavi(g.rez);
+      gl.uniform4f(g.rez.u.D, 0, 0, 0, z.rezD);
+      gl.uniform1i(g.rez.u.os, z.rezOs);
+      gl.stencilFunc(gl.EQUAL, 1, 1);
+      gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+      gl.depthFunc(gl.ALWAYS);
+      gl.bindVertexArray(g.prazen);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.depthFunc(gl.LEQUAL);
+    }
+    gl.disable(gl.STENCIL_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);
     nastavi(g.crte);
     gl.uniform1f(g.crte.u.odmik, 1.2 / z.ppu + 0.0008);
     this.crteVPomnilnik(g.okvir, z.okvir, gl.DYNAMIC_DRAW);
+    gl.uniform4f(g.crte.u.D, 0, 0, 0, 1); // surovec ostane cel
     const crte = (s, c, a) => {
       if (!s.n) return;
       gl.uniform4f(g.crte.u.barva, ...barva(c), a);
@@ -188,6 +231,7 @@ class Izris {
     };
     crte(g.okvir, 0xC9A24D, 1);
     if (z.robovi) {
+      if (z.rez) gl.uniform4f(g.crte.u.D, ...z.rez);
       crte(g.robovi, 0x0B0F14, 0.85);
       crte(g.mehki, 0x0B0F14, 0.22);
     }

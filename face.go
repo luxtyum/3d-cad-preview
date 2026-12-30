@@ -12,6 +12,12 @@ import "math"
 // Trikotnik pod točko (x, y) okna; -1, če pod miško ni modela. Enaka projekcija kot pri
 // izrisu (Scene3D.draw): večji z je bližje gledalcu.
 func (v *View) triAt(x, y int) int {
+	t, _ := v.zadetek(x, y)
+	return t
+}
+
+// zadetek vrne še točko v smereh zaslona (x desno, y gor, z proti gledalcu).
+func (v *View) zadetek(x, y int) (int, P3) {
 	m := v.Model.M
 	ppu := v.ppu()
 	R := v.rot.mat()
@@ -39,10 +45,13 @@ func (v *View) triAt(x, y int) int {
 			continue
 		}
 		if z := l1*az + l2*bz2 + l3*cz; z > bz {
+			if v.rez != nil && v.odrezan(l1, l2, m.Tri[t:t+3]) {
+				continue
+			}
 			best, bz = t/3, z
 		}
 	}
-	return best
+	return best, P3{(fx - ox) / ppu, (oy - fy) / ppu, bz}
 }
 
 // Normala in odmik ravnine trikotnika.
@@ -108,7 +117,7 @@ func (v *View) pickFace(x, y int) {
 	m := v.Model.M
 	t := v.triAt(x, y)
 	v.clearFace()
-	if t < 0 {
+	if t < 0 || v.naRezu(t) {
 		return
 	}
 	n, tris, ok := m.facePlane(t)

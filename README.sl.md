@@ -220,8 +220,16 @@ Sličice imajo omejitev 45 s. Datotek, večjih od nastavljene največje velikost
 
 Isti pregledovalnik za telefone in tablice (Android 8.0 ali novejši): CAD datoteko odpreš iz
 Datotek, Gmaila ali Drive z »Odpri s« ali »Deli« ali z gumbom **Odpri**. Iste vrste datotek,
-mere, surovec in razrez. En prst vrti, dva prsta povečata in premakneta, trije vrtijo
-okoli dela na sredini slike (za dolge modele), dvojni dotik ponastavi.
+mere, surovec in razrez.
+
+| Kretnja | Učinek |
+|---|---|
+| 1 prst | vrti okoli sredine kosa (risbo premika) |
+| 2 prsta | premik; skupaj ali narazen za povečavo |
+| 3 prsti, premikaš enega | vrti okoli ene osi: levo-desno X, gor-dol Y, poševno Z |
+| 4 prsti, premikaš enega | prerez po X, Y ali Z (iste smeri); zlati gumb ga izklopi |
+| dvojni dotik ploskve | pogled pravokotno nanjo |
+| trojni dotik | cel model |
 
 - **Brez dovoljenj, tudi brez dostopa do omrežja** – datoteke ostanejo v napravi.
 - `.apk` prenesi z [izdaj](https://github.com/luxtyum/3d-cad-preview/releases?q=android) in
