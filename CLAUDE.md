@@ -48,6 +48,7 @@ Windows vidi kot končnico `.5`.
   view.go, raster.go, scene.go, font.go   izris (lasten programski rasterizator, brez GPU)
   stock.go, cut.go, select.go, group.go   surovec, razrez, merjenje, izbor kontur
   face.go            surovec na kliknjeni ploskvi
+  os.go              središče vrtenja (kretnja s tremi prsti)
   i18n.go            prevodi (T), enota mm/in (palci, ln)
   win.go, win_text.go   okno Windows, nastavitve v registru, besedilo prek GDI (CJK, hindi, taj)
   occt.go          vmesnik embind za occt.wasm; occt_wazero.go (Windows/Linux) ali occt_splet.go (brskalnik)

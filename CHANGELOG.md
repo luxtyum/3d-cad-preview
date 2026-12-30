@@ -5,7 +5,7 @@ Every release lists what is new, what is fixed and the known limitations. The se
 version is used as the description of its release on GitHub.
 Vsaka izdaja navede novosti, popravke in znane omejitve; razdelek različice je opis izdaje.
 
-## Android 1.0.0 – 2026-12-30
+## Android 1.0.1 – 2026-12-30
 
 First version for phones and tablets (Android 8.0 or newer). The Windows program is unchanged
 (1.5.3) and has its own releases.
@@ -15,9 +15,12 @@ First version for phones and tablets (Android 8.0 or newer). The Windows program
   **Open** button: the same file types, dimensions, stock and cutting data as in Windows.
 - Drawn by the graphics chip (WebGL 2), smooth rotation. One finger rotates, two fingers zoom
   and move, double tap resets.
+- Three fingers rotate around the part in the middle of the screen: for long models when you
+  are zoomed in on one end. Some phones use a three-finger swipe for screenshots; turn that
+  off in the phone settings if it gets in the way.
 - No permissions at all, not even network access: your files stay on the device.
 
-**Install:** download `3D-CAD-Preview-Android-1.0.0.apk` below, open it on the phone and allow
+**Install:** download `3D-CAD-Preview-Android-1.0.1.apk` below, open it on the phone and allow
 installation from this source. Play Protect may warn about an unknown developer. The checksum is
 in `SHA256SUMS.txt`. The source code of the LGPL libraries (occt-import-js, Open CASCADE) is attached.
 
@@ -32,7 +35,7 @@ in `SHA256SUMS.txt`. The source code of the LGPL libraries (occt-import-js, Open
 Datotek, Gmaila, Drive … z istimi merami, surovcem in razrezom kot v Windows. Brez dovoljenj, tudi
 brez dostopa do omrežja.
 
-**Namestitev:** prenesi `3D-CAD-Preview-Android-1.0.0.apk`, ga odpri na telefonu in dovoli namestitev
+**Namestitev:** prenesi `3D-CAD-Preview-Android-1.0.1.apk`, ga odpri na telefonu in dovoli namestitev
 iz tega vira. Play Protect lahko opozori na neznanega razvijalca.
 
 **Znane omejitve:** STEP, IGES, Parasolid, SolidWorks in ACIS potrebujejo posodobljen Android System

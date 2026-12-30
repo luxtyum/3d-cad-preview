@@ -53,6 +53,7 @@ const izbJezik = document.getElementById("jezik");
 let jezik = "en", pripravljen = false, vLetu = 0, zadnjiPremik = null, odpiram = false;
 let zaOcct = false; // odprta datoteka potrebuje jedro OCCT
 let scip = null; // ščip z dvema prstoma, ki še ni poslan: { f, x, y, dx, dy }
+let vrti = null; // vrtenje s tremi prsti, ki še ni poslano: { dx, dy }
 let brezOcct = false; // brskalnik ne zna prevesti jedra OCCT (izjeme exnref)
 let cakaOdpri = null; // datoteka, ki čaka na zagon ali konec prejšnjega branja
 
@@ -102,6 +103,7 @@ delavec.onmessage = e => {
     if (cakaOdpri) { const [i, p] = cakaOdpri; cakaOdpri = null; odpri(i, p); }
   }
   if (vLetu === 0 && scip) posljiScip();
+  if (vLetu === 0 && vrti) posljiVrti();
   if (vLetu === 0 && zadnjiPremik) {
     const [a, s] = zadnjiPremik;
     zadnjiPremik = null;
@@ -151,6 +153,8 @@ function datoteka(f) {
 let vlecem = false, zadnjiDol = null;
 const prsti = new Map(); // dotiki zaslona: pointerId → [x, y]
 let dvaPrsta = false;    // ščip traja, dokler niso dvignjeni vsi prsti
+let triPrsti = false;    // vrtenje s tremi prsti, prav tako do zadnjega
+const premaknjen = new Map(); // pointerId → čas zadnjega premika prsta
 
 function sredina() {
   const [a, b] = [...prsti.values()];
@@ -160,6 +164,23 @@ function posljiScip() {
   const s = scip;
   scip = null;
   poslji("scip", [s.f, Math.round(s.x), Math.round(s.y), s.dx, s.dy], "hitro");
+}
+function posljiVrti() {
+  const s = vrti;
+  vrti = null;
+  poslji("vrti", [s.dx, s.dy], "hitro");
+}
+// Vrtenje je povprečje prstov, ki se premikajo; mirujoči prst ga ne upočasni.
+function premikTreh(e) {
+  const [x0, y0] = prsti.get(e.pointerId), [x, y] = xy(e);
+  prsti.set(e.pointerId, [x, y]);
+  if (x === x0 && y === y0) return;
+  premaknjen.set(e.pointerId, e.timeStamp);
+  let n = 0;
+  for (const id of prsti.keys()) if (e.timeStamp - (premaknjen.get(id) ?? -1e9) < 120) n++;
+  vrti = vrti || { dx: 0, dy: 0 };
+  vrti.dx += (x - x0) / n; vrti.dy += (y - y0) / n;
+  if (vLetu === 0) posljiVrti();
 }
 // Dvoklik oziroma dvojni dotik (pointerdown nima števca klikov).
 function dvojni(e, x, y) {
@@ -176,7 +197,7 @@ platno.addEventListener("pointerdown", e => {
   platno.setPointerCapture(e.pointerId);
   const [x, y] = xy(e), gumb = e.button === 2 || e.button === 1 ? 2 : 1;
   if (e.pointerType === "touch") {
-    if (e.isPrimary) { prsti.clear(); dvaPrsta = false; }
+    if (e.isPrimary) { prsti.clear(); dvaPrsta = triPrsti = false; }
     prsti.set(e.pointerId, [x, y]);
     if (prsti.size > 1) {
       if (!dvaPrsta) {
@@ -184,6 +205,12 @@ platno.addEventListener("pointerdown", e => {
         vlecem = false;
         zadnjiPremik = zadnjiDol = null;
         poslji("preklici", [], false);
+      }
+      if (prsti.size === 3 && !triPrsti) {
+        triPrsti = true;
+        premaknjen.clear();
+        if (scip) posljiScip();
+        poslji("vrtiOd", [], "hitro");
       }
       return;
     }
@@ -194,6 +221,10 @@ platno.addEventListener("pointerdown", e => {
 });
 platno.addEventListener("pointermove", e => {
   if (!pripravljen) return;
+  if (triPrsti) {
+    if (prsti.has(e.pointerId)) premikTreh(e);
+    return;
+  }
   if (dvaPrsta) {
     if (prsti.size !== 2 || !prsti.has(e.pointerId)) {
       if (prsti.has(e.pointerId)) prsti.set(e.pointerId, xy(e));
@@ -213,9 +244,10 @@ platno.addEventListener("pointermove", e => {
 platno.addEventListener("pointercancel", e => {
   if (!pripravljen) return;
   prsti.delete(e.pointerId);
-  if (prsti.size === 0) dvaPrsta = false;
+  if (prsti.size === 0) dvaPrsta = triPrsti = false;
   vlecem = false;
-  zadnjiPremik = null;
+  zadnjiPremik = vrti = null;
+  poslji("vrtiDo", [], false);
   poslji("preklici", [], false);
   poslji("premik", [-1, -1], "polno");
 });
@@ -225,8 +257,10 @@ platno.addEventListener("pointerup", e => {
   prsti.delete(e.pointerId);
   if (scipal) {
     if (prsti.size === 0) {
-      dvaPrsta = false;
+      dvaPrsta = triPrsti = false;
       if (scip) posljiScip();
+      if (vrti) posljiVrti();
+      poslji("vrtiDo", [], false);
       poslji("scip", [1, 0, 0, 0, 0], "polno"); // ostra slika po koncu
     }
     return;

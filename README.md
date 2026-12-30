@@ -220,7 +220,8 @@ not opened automatically; the pane offers “Open anyway”.
 
 The same viewer for phones and tablets (Android 8.0 or newer): open a CAD file from Files,
 Gmail or Drive with “Open with” or “Share”, or press **Open**. Same file types, dimensions,
-stock and cutting data. One finger rotates, two fingers zoom and move, double tap resets.
+stock and cutting data. One finger rotates, two fingers zoom and move, three fingers
+rotate around the part in the middle of the screen (for long models), double tap resets.
 
 - **No permissions, not even network access** — your files stay on the device.
 - Download the `.apk` from [Releases](https://github.com/luxtyum/3d-cad-preview/releases?q=android)

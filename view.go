@@ -62,6 +62,8 @@ type View struct {
 	face      *Box   // surovec na kliknjeni ploskvi (face.go)
 	faceOld   Mesh   // mreža pred obarvanjem izbrane ploskve
 	predDot   [2]int // Shape in Axis pred zadnjim dotikom ploskve (Dotik)
+	os        P3     // središče vrtenja v modelu (os.go); nič: središče modela
+	kaziOs    bool   // med kretnjo s tremi prsti
 }
 
 func newView(dark, edges bool) *View {
@@ -88,7 +90,7 @@ func (v *View) is3D() bool { return v.Model != nil && v.Model.M != nil }
 
 func (v *View) reset() {
 	v.zoom, v.cx, v.cy = 1, 0, 0
-	v.rot = viewIso
+	v.rot, v.os = viewIso, P3{}
 	if v.isImg() {
 		v.cx, v.cy = 0, 0
 	} else if v.Model != nil && v.Model.D != nil {
@@ -294,6 +296,7 @@ func (v *View) Render(fast bool) *Img {
 		v.drawStock(im, ppu, off)
 		v.drawGroup(im, ppu, off)
 		v.drawSel(im, ppu, off)
+		v.drawOs(im, ppu, off)
 	} else {
 		im = v.slika(w, h, bg)
 		msg := T("Nalagam …")
@@ -603,7 +606,7 @@ func (v *View) Move(x, y int) bool {
 		return true
 	}
 	if v.drag == 1 {
-		v.rot = axisQ(dx*0.5/v.DPI, 0, 1, 0).mul(axisQ(dy*0.5/v.DPI, 1, 0, 0)).mul(v.rot)
+		v.zasuk(axisQ(dx*0.5/v.DPI, 0, 1, 0).mul(axisQ(dy*0.5/v.DPI, 1, 0, 0)))
 	} else {
 		k := v.ppu()
 		v.cx -= dx / k
@@ -666,7 +669,7 @@ func (v *View) Key(k int) bool {
 	}
 	step := func(a, x, y float64) {
 		if v.is3D() {
-			v.rot = axisQ(a, x, y, 0).mul(v.rot)
+			v.zasuk(axisQ(a, x, y, 0))
 		} else {
 			p := v.ppu()
 			v.cx += y * a / 15 * 60 / p

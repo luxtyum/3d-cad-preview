@@ -62,6 +62,9 @@ func zazeniSplet() {
 		"scip": func(a []js.Value) any {
 			return v.Pinch(a[0].Float(), cel(a, 1), cel(a, 2), a[3].Float(), a[4].Float())
 		},
+		"vrtiOd":   func(a []js.Value) any { return v.VrtiOd() },
+		"vrti":     func(a []js.Value) any { return v.Vrti(a[0].Float(), a[1].Float()) },
+		"vrtiDo":   func(a []js.Value) any { return v.VrtiDo() },
 		"preklici": func(a []js.Value) any { return v.Cancel() },
 		// gpe(true): namesto slike vrača ukaze (prizor), riše jih web/izris.js.
 		"gpe": func(a []js.Value) any {
